@@ -87,7 +87,7 @@ To declare initial setup options such as lifecycle hook methods, vue component o
 
 The list above is non-exhaustive, but generally they are represented as Capitalized functions that can return the necessary Vue option parameter values dynamically. You can override them and return the necessary typed value, accordingly.
 
-### Defining Data
+## Defining Data
 
 If you implemented a Data type `D` that is not `NoneT` (eg. `MyClassData`, `MyTypeDefData`, `Dynamic`, etc.) the compiler will throw an error if you did not override the `GetData():D` method, which defines the initial data values.
 
@@ -106,6 +106,12 @@ Likely, a `GetDefaultProps():P` class method should be added instead.
 
 Also, typedefs cannot support metadata.
 Likely, a `GetDefaultPropSettings():VuePropSetting` class method should be added instead.
+
+## Defining Computed/Methods
+
+Standard Haxe class local function declarations will be compiled as Vue `methods:` definitions.
+Standard Haxe class getter/~~~setters~~~ (with their accompanying `get_` ~~~`set_`~~~ methods), will be compiled as Vue `computed:` definitions. 
+_TODO: Setter method support for "computed"
 
 ## Launching Vues
 
