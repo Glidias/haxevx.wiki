@@ -85,7 +85,7 @@ To declare initial setup options such as lifecycle hook methods, vue component o
 	}
 
 
-The list above is non-exhaustive, but generally they are represented as Capitalized functions that return the necessary Vue option parameter values. You can override them and return the necessary typed value, accordingly.
+The list above is non-exhaustive, but generally they are represented as Capitalized functions that can return the necessary Vue option parameter values dynamically. You can override them and return the necessary typed value, accordingly.
 
 ### Defining Data
 
