@@ -122,6 +122,6 @@ As of now, in order to convert your Haxe class to native Vue/Vuecomponent option
 
 Eg. `new Vue(new MyVueSetup()._toNative()) `  or `Vue.component("some-component", new MyVueComponentOfProps()._toNative() )`
 
-As of now, you should store the returned reference of _toNative(), if you wish to supply the actual native vue component instances to `createElement()` calls. eg. `var myVueComponentSetup = new MyVueComponentOfProps()._toNative();`  or `var vm = new MyVueSetup()._toNative()`
+As of now, you should store the returned reference of _toNative(), if you wish to supply the actual native vue component instances to `createElement()` calls.
 
 _Replacing the runtime `_toNative()` operation with a compile-time macro is part of the development [roadmap](https://github.com/Glidias/haxevx/issues/2) to ensure a more streamlined/robust approach to constructing your Vue/Vuex instances and components. Additionally, it'll prevent creating 2 duplicate instances (the native returned output object vs Haxe class instance), but stick to 1 singly-instantiated Haxe class instance that also acts as the Vue/VueComponent native reference itself. Also, runtime type reflection will be avoided, since the initialization setup can be pre-generated within the Haxe-based class via compile-time macro inspection._
