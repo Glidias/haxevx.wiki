@@ -1,0 +1,88 @@
+#Vue - HaxeVX Draft version guide
+
+## Creating a Haxe-based Vue Component class
+
+A Haxe-based Vue Component class, is a Haxe-based class powered by `@:autoBuild` macros to inject  the necessary combination of store reference/data/props as local class accessible fields with the correct contextual type/access control. It also facilitates the necessary initialization setup to correctly reflect the native Vue/Vue-Component options for VueJS.
+
+As of now, the only working approach is to create a some sort of eg.`CustomVueComponentClass` to either extend `VComponent<D,P>` (for standard Vue component) or extend `VxComponent<S,D,P>` (for Vuex component that contains an additional `store` property accessor reference).  The standard format is to create a basic class that extends either class with the necessary Type Params.
+
+Examples:
+
+- `class MyVueSetup extends VComponent<DataModelClass, NoneT>`
+- `class MyVueComponentOfProps extends VComponent<NoneT, MyComponentProps>`
+- `class MyVueComponentOfStoreDataProps extends VxComponent<MyAppStore, MyDataDef, MyComponentProps>`
+
+
+`NoneT` is an empty marker interface type which you can use to mark out Type Params which are Non-Applicable.
+
+Fields from your Data type definition and Props type definition will be automatically added to your class (in the same way Vue proxies all it's data/prop fields to the active Vue/VueComponent instance), ie. data fields that do not start with `_` underscore characters will be proxied into the instance, and you can access them within the local class with proper type-hinting/Intellisense. (Based on my experience in HaxeDevelop IDE.). 
+
+Additionally, the mixed-in fields will have the right access control within certain contexts. For example, all prop fields will be read-only within the local class context to conform to VueJS best practices, though you can still "force-set" a property using the `_props` getter field if you need to hack through something. Mixed-in data fields will use the correct access signatures from the data type definition itself. 
+
+Prop fields that start with underscores `_` are disallowed according to HaxeVX conventions.
+
+## Accessing the Vue instance API and declaring setup options
+
+You can quickly access Vue instance methods/fields (eg.  `this.$emit()`, `this.$data`, etc.) with the `_v` prefix instead (eg. `this._vEmit()`, `this._vData` within the class itself. However, you should not access these `_v` Vue API fields within the class constructor, because the Vue instance hasn't been initialized yet. The Vue API can only be accessed within your class methods, or overridden `VComponent` lifecycle methods, etc. _(Part of the development roadmap is a compile time build macro to check for invalid/null Vue API access at compile time._)
+
+For data fields that begin with `_` and aren't mixed into the local class, you can still access them through `this._vData` accessor. As long as your Data instance isn't re-serialized via JSON or some replaced through untyped javascript means, you can safely access the object-oriented methods from the `this._vData` reference as well, since it's strongly typed based on the Type Param you extended `VComponent` from. 
+
+To declare initial setup options such as lifecycle hook methods, vue component options, etc. you can override the following `VComponent` methods:
+	/**
+	 * Optionally override this to determine starting prop values for Unit Testing only!
+	 * @return
+	 */
+	function GetPropsData():P {
+		return null;
+	}
+	
+	/**
+	 * You must override this to determine starting data values if you explicitly specified a Data Type
+         * in your component Type Param definition
+	 * @return
+	 */
+	function GetData():D {
+		return null;
+	}
+
+        // Lifecycle hook methods
+	function Created():Void {}
+	function BeforeCreate():Void {}
+	function BeforeDestroy():Void {}
+	function Destroy():Void {}
+	function BeforeMount():Void {}
+	function Mounted():Void {}
+	function BeforeUpdate():Void {}
+	function Updated():Void {}
+	function Activated():Void {}
+	function Deactivated():Void {}
+
+        function El():Dynamic {  // String or HTMLElement
+		return null;
+	}
+	
+	// override this implementation to use a custom render method instead to render Virtual DOM
+	function Render(c:CreateElement):VNode {
+		return null;
+	}
+	// override this implementation to use a custom template string reference or markup
+	function Template():String {
+		return null;
+	}
+	
+	// override this register components locally
+	function Components():Dynamic<VComponent<Dynamic,Dynamic>>  {
+		return null;
+	}
+
+If you implemented a Data type `D` that is not `NoneT` (eg. `MyClassData`, `MyTypeDefData`, `Dynamic`, etc.) the compiler will throw an error if you did not override the `GetData():D` method.
+
+## Launching Vues
+
+As of now, in order to convert your Haxe class to native Vue/Vuecomponent options which you can supply to `new Vue(...options)` or `Vue.component("some-component", ...options)`, a runtime `_toNative()` method must be called. 
+
+Eg. `new Vue(new MyVueSetup()._toNative()) `  or `Vue.component("some-component", new MyVueComponentOfProps()._toNative() )`
+
+As of now, you should store the returned reference of _toNative(), if you wish to supply the actual native vue component instances to `createElement()` calls. eg. `var myVueComponentSetup = new MyVueComponentOfProps()._toNative();`  or `var vm = new MyVueSetup()._toNative()`
+
+_Replacing the runtime `_toNative()` operation with a compile-time macro is part of the development [roadmap](https://github.com/Glidias/haxevx/issues/2) to ensure a more streamlined/robust approach to constructing your Vue/Vuex instances and components. Additionally, it'll prevent creating 2 duplicate instances (the native returned output object vs Haxe class instance), but stick to 1 singly-instantiated Haxe class instance that also acts as the Vue/VueComponent native reference itself. Also, runtime type reflection will be avoided, since the initialization setup can be pre-generated within the Haxe-based class via compile-time macro inspection.
