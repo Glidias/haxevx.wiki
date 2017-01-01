@@ -17,9 +17,14 @@ Examples:
 
 Fields from your Data type definition and Props type definition will be automatically added to your class (in the same way Vue proxies all it's data/prop fields to the active Vue/VueComponent instance), ie. data fields that do not start with `_` underscore characters will be proxied into the instance, and you can access them within the local class with proper type-hinting/Intellisense. (Based on my experience in HaxeDevelop IDE.). 
 
-Additionally, the mixed-in fields will have the right access control within certain contexts. For example, all prop fields will be read-only within the local class context to conform to VueJS best practices, though you can still "force-set" a property using the `_props` getter field if you need to hack through something. Mixed-in data fields will use the original access signatures from the data type definition itself by default. 
+Additionally, the mixed-in fields will have the right access control within certain contexts. 
 
-Prop fields that start with underscores `_` are disallowed according to HaxeVX conventions.
+For props:
+- All prop fields will be read-only within the local class context to conform to VueJS best practices, though you can still "force-set" a property using the `_props` getter field if you need to hack through something. 
+- Prop fields that start with underscores `_` are disallowed according to HaxeVX conventions.
+
+For data:
+- Mixed-in data fields will use the original access signatures from the data type definition itself by default. 
 
 ## Accessing the Vue instance API and declaring setup options
 
@@ -78,10 +83,12 @@ To declare initial setup options such as lifecycle hook methods, vue component o
 		return null;
 	}
 
-If you implemented a Data type `D` that is not `NoneT` (eg. `MyClassData`, `MyTypeDefData`, `Dynamic`, etc.) the compiler will throw an error if you did not override the `GetData():D` method.
 
+The list above is non-exhaustive, but generally they are represented as Capitalized functions that return the necessary Vue option parameter values. You can override them and return the necessary typed value, accordingly.
 
 ### Defining Data
+
+If you implemented a Data type `D` that is not `NoneT` (eg. `MyClassData`, `MyTypeDefData`, `Dynamic`, etc.) the compiler will throw an error if you did not override the `GetData():D` method, which defines the initial data values.
 
 Basically, as per standard VueJS practice, leave no data field undefined (unless you wish to have a non-reactive property).
 
