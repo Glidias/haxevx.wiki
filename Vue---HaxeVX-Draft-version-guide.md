@@ -33,7 +33,7 @@ You can quickly access Vue instance methods/fields (eg.  `this.$emit()`, `this.$
 
 ### More on `_vData`
 
-For data fields that begin with `_` and aren't mixed into the local class, you can still access them through `this._vData` accessor. As long as your Data instance isn't re-serialized via JSON or some replaced through untyped javascript means, you can safely access the object-oriented methods from the `this._vData` reference as well, since it's strongly typed based on the Type Param you extended `VComponent` from. 
+For data fields that begin with `_` and aren't mixed into the local class, you can still access them through `this._vData` accessor. As long as your Data instance isn't re-serialized via JSON or some replaced through untyped javascript means, you can safely access the object-oriented methods from the `this._vData` reference as well, since it's strongly typed based on the `D` Type Param you extended `VComponent<D,P>` from. 
 
 To declare initial setup options such as lifecycle hook methods, vue component options, etc. you can override the following `VComponent` methods:
 
