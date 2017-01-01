@@ -17,7 +17,7 @@ Examples:
 
 Fields from your Data type definition and Props type definition will be automatically added to your class (in the same way Vue proxies all it's data/prop fields to the active Vue/VueComponent instance), ie. data fields that do not start with `_` underscore characters will be proxied into the instance, and you can access them within the local class with proper type-hinting/Intellisense. (Based on my experience in HaxeDevelop IDE.). 
 
-Additionally, the mixed-in fields will have the right access control within certain contexts. For example, all prop fields will be read-only within the local class context to conform to VueJS best practices, though you can still "force-set" a property using the `_props` getter field if you need to hack through something. Mixed-in data fields will use the correct access signatures from the data type definition itself. 
+Additionally, the mixed-in fields will have the right access control within certain contexts. For example, all prop fields will be read-only within the local class context to conform to VueJS best practices, though you can still "force-set" a property using the `_props` getter field if you need to hack through something. Mixed-in data fields will use the original access signatures from the data type definition itself by default. 
 
 Prop fields that start with underscores `_` are disallowed according to HaxeVX conventions.
 
@@ -28,6 +28,7 @@ You can quickly access Vue instance methods/fields (eg.  `this.$emit()`, `this.$
 For data fields that begin with `_` and aren't mixed into the local class, you can still access them through `this._vData` accessor. As long as your Data instance isn't re-serialized via JSON or some replaced through untyped javascript means, you can safely access the object-oriented methods from the `this._vData` reference as well, since it's strongly typed based on the Type Param you extended `VComponent` from. 
 
 To declare initial setup options such as lifecycle hook methods, vue component options, etc. you can override the following `VComponent` methods:
+
 	/**
 	 * Optionally override this to determine starting prop values for Unit Testing only!
 	 * @return
@@ -57,7 +58,7 @@ To declare initial setup options such as lifecycle hook methods, vue component o
 	function Activated():Void {}
 	function Deactivated():Void {}
 
-        function El():Dynamic {  // String or HTMLElement
+	function El():Dynamic {  // String or HTMLElement
 		return null;
 	}
 	
@@ -76,6 +77,25 @@ To declare initial setup options such as lifecycle hook methods, vue component o
 	}
 
 If you implemented a Data type `D` that is not `NoneT` (eg. `MyClassData`, `MyTypeDefData`, `Dynamic`, etc.) the compiler will throw an error if you did not override the `GetData():D` method.
+
+
+### Defining Data
+
+Basically, as per standard VueJS practice, leave no data field undefined (unless you wish to have a non-reactive property).
+
+If using classes as Data, ensure all class fields (that you intend to be re-active) **have their values pre-initialized beforehand** (even "empty" values should be set to `=null`), to allow Vue to pick those properties. 
+
+For using typedefs as Data, ensure all those fields are set beforehand as well...so it's better to not use `@:optional` for such cases in case you miss out defining a field within the typedef.
+
+## Defining Props
+
+...TBD
+ (Currently, you can define default values for props with by injecting the value within optional `@prop` settings metadata such as `@prop(required:true,default:...)` before the field declaration in the property field. 
+However, this method isn't very robust since only constant values are supported within metadata, which won't work in many "default" value cases. 
+Likely, a `GetDefaultProps():P` class method should be added instead.
+
+Also, typedefs cannot support metadata.
+Likely, a `GetDefaultPropSettings():VuePropSetting` class method should be added instead.
 
 ## Launching Vues
 
