@@ -109,9 +109,10 @@ Likely, a `GetDefaultProps():P` class method should be added instead.
 Also, typedefs cannot support metadata.
 Likely, a `GetDefaultPropSettings():VuePropSetting` class method should be added instead.
 
-## Defining Computed/Methods
+## Defining Methods and Computed properties
 
 Standard Haxe class local function declarations will be compiled as Vue `methods:` definitions.
+
 Standard Haxe class getter/~~~setters~~~ (with their accompanying `get_` ~~~`set_`~~~ methods), will be compiled as Vue `computed:` definitions. 
 _TODO: Setter method support for "computed"
 
