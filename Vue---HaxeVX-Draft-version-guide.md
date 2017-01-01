@@ -20,7 +20,7 @@ Fields from your Data type definition and Props type definition will be automati
 Additionally, the mixed-in fields will have the right access control within certain contexts. 
 
 For props:
-- All prop fields will be read-only within the local class context to conform to VueJS best practices, though you can still "force-set" a property using the `_props` getter field if you need to hack through something. (You should NOT  actually, and there is a compile-time optional flag `-D remove_props_accessor` that you can use to disable remove `_props` property access.
+- All prop fields will be read-only within the local class context to conform to VueJS best practices, though you can still "force-set" a property using the `_props` getter field if you need to hack through something. (You should NOT  actually, and there is a compile-time optional flag `-D remove_props_accessor` that you can use to remove the `_props` field.
 
 - Prop fields that start with underscores `_` are disallowed according to HaxeVX conventions.
 
