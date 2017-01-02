@@ -28,7 +28,10 @@ For props `P`:
 
 For data:
 - For classes, mixed-in data fields will still use the original read/write access signatures  (if any) from the `D` data type definition itself by default.  For typedefs, all mixed-in data fields will be both read/write.
- 
+
+For props/data:
+- By default, both props and data fields are mixed-in as `private` class fields, so they can't be accessed from outside except purely within the class context itself where macro access checks can be done. If you wish to mutate the data from outside of a given Vue/Vue-component, you might need to supply the data globally from outside first when initializing your Haxe Vue component class. (some features on the roadmap will be able to facilitate this approach...)
+
 ## Accessing the Vue instance API and declaring setup options
 
 You can quickly access Vue instance methods/fields (eg.  `this.$emit()`, `this.$data`, etc.) with `$` prefix replaced by a underscored `_v` camel-casing prefix instead (eg. `this._vEmit()`, `this._vData` within the class itself. However, you should not access these Vue API fields within the class constructor, because the Vue instance hasn't been initialized yet. The Vue API can only be accessed within your class methods, or overridden `VComponent` lifecycle methods, etc. _(Part of the development roadmap is a compile time build macro to check for invalid/potentially-null Vue API access at compile time._)
