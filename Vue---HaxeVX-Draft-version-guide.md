@@ -101,13 +101,24 @@ For using typedefs as Data, ensure all those fields are set beforehand as well..
 
 ## Defining Props
 
-...TBD
- (Currently, you can define default values for props with by injecting the value within optional `@prop` settings metadata such as `@prop(required:true,default:...)` before the field declaration in the property field. 
-However, this method isn't very robust since only constant values are supported within metadata, which won't work in many "default" value cases. 
-Likely, a `GetDefaultProps():P` class method should be added instead.
+### Reduced boilerplate and Lesser chances of mis-spellings
+Note that unlike regular VueJS, defining/listing every prop field manually in your Vue component definition isn't required in HaxeVX (unless you are defining a Dynamic data type for your props which will prevent the compile-time build macro from deriving fields). The compile-time build macro auto-detects the prop field names and their accompanying field-type signature in the P type  you supplied, and will reflect these props automatically in the codebase for VueJS to process. (Thus, the developer doesn't need to supply native js `type` settings per prop, since it's already done by the compile-time build macro.)
 
-Also, typedefs cannot support metadata.
-Likely, a `GetDefaultPropSettings():VuePropSetting` class method should be added instead.
+However, if you need further customization, this is still a WIP as listed below.
+
+### Setting up default prop values 
+
+(Currently, you can define default values for props including the values in your optional `@prop` settings metadata such as `@prop(required:true,default:...)` before each field declaration in the `P` type (if using classes for `P`). 
+However, this method isn't very robust since only constant values are supported within metadata, which won't work in many "default" value cases. Furthermore, you might want to overwrite the default class settings with your own context-specific application in your Vue components instead. This `@prop` spec is likely to be depreciated.
+
+Additionally, typedefs cannot support metadata. 
+
+(TBD)  Likely, a `GetDefaultPropValues():P` Haxe Vue component class method within your should be overridden instead to focus only on reflecting the default values setup.
+
+### Setting up default prop options  (TBD)
+
+Likely, a `GetDefaultPropSettings():Dynamic<VcPropSetting>`  Haxe VUe component  class method should be oeverriden instead to reflect custom settings to the HaxeVx compiler.
+Each `VcPropSetting`  is basically a subset typedef to the existing official Vue component prop settings. (eg. contains other api prop settings like "required", etc., but excludes `default` and `type`).  Compile-time macro checks are done to ensure each dynamic  `VCompPropSettings` field-name you defined, matches the field-names found in your P type.
 
 ## Defining Methods and Computed properties
 
