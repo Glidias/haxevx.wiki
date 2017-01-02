@@ -4,9 +4,9 @@
 
 A Haxe-based Vue Component class, is a Haxe-based class powered by `@:autoBuild` macros to inject  the necessary combination of store reference/data/props as local class accessible fields with the correct contextual type/access control. It also facilitates the necessary initialization setup to correctly reflect the native Vue/Vue-Component options for VueJS.
 
-As of now until the [#2](https://github.com/Glidias/haxevx/issues/2) roadmap is complete.., the only working approach is to create a some sort of eg.`CustomVueComponentClass` to either extend `VComponent<D,P>` (for standard Vue component) or extend `VxComponent<S,D,P>` (for Vuex component that contains an additional `store` accessor reference).  The standard format is to create a basic class that extends either class with the necessary Type Params.
+As of now until the [#2](https://github.com/Glidias/haxevx/issues/2) roadmap is complete.., the only working approach is to create a some sort of eg. CustomVueComponentClass  to either extend `VComponent<D,P>` (for standard Vue component) or extend `VxComponent<S,D,P>` (for Vuex component that contains an additional `store` accessor reference).  The standard format is to create a basic class that extends either class with the necessary Type Params.
 
-Examples:
+Mock Examples:
 
 - `class MyVueSetup extends VComponent<DataModelClass, NoneT>`
 - `class MyVueComponentOfProps extends VComponent<NoneT, MyComponentProps>`
@@ -33,7 +33,7 @@ You can quickly access Vue instance methods/fields (eg.  `this.$emit()`, `this.$
 
 ### More on `_vData`
 
-For data fields that begin with `_` and aren't mixed into the local class, you can still access them through `this._vData` accessor. As long as your Data instance isn't re-serialized via JSON or replaced through some other untyped javascript means, you can safely access the object-oriented methods from the `this._vData` reference as well (eg. `this._vData.myOwnCustomClassMethod([32,11])`, since it's strongly typed based on the `D` Type Param you extended `VComponent<D,P>` from. 
+For data fields that begin with `_` and aren't mixed into the local class, you can still access them through `this._vData` accessor. As long as your Data instance isn't re-serialized via JSON or replaced through some other untyped javascript means, you can safely access the object-oriented methods from the `this._vData` reference as well (eg. this._vData.myOwnCustomClassMethod([32,11]), since it's strongly typed based on the `D` Type Param you extended `VComponent<D,P>` from. 
 
 ### Setup options
 
