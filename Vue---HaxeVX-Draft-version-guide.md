@@ -20,7 +20,7 @@ All physical fields from your Data type definition `D` and Props type definition
 Additionally, the mixed-in fields will have the right access control within the local class. 
 
 For props `P`:
-- All prop fields will be read-only within the local class context to conform to VueJS best practices, though you can still "force-set" a property using the `_props` getter field if you need to hack through something. (You should NOT  actually, and there is a compile-time optional flag `-D remove_props_accessor` that you can use to remove the `_props` field. I might remove the `_props` getter entirely by default (though it's a great way to quickly access/inspect "props"), or give a compile-time warning if you mutated any field within it.
+- All prop fields will be read-only within the local class context to conform to VueJS best practices, though you can still "force-set" a property using the `_props:P` getter field if you need to hack through something. (You should NOT  actually, and there is a compile-time optional flag `-D remove_props_accessor` that you can use to remove the `_props` field. I might remove the `_props` getter entirely by default (though it's a great way to quickly access/inspect "props"), or give a compile-time warning if you mutated any field within it.
 
 - Prop fields that start with underscores `_` are disallowed according to HaxeVX conventions.
 
