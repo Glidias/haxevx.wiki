@@ -20,18 +20,18 @@ All physical fields from your Data type definition `D` and Props type definition
 Additionally, the mixed-in fields will have the right access control within the local class. 
 
 For props `P`:
-- All prop fields will be read-only within the local class context to conform to VueJS best practices, though you can still "force-set" a property using the `_props:P` getter field if you need to hack through something. (You should NOT  actually, and there is a compile-time optional flag `-D remove_props_accessor` that you can use to remove the `_props` field. I might remove the `_props` getter entirely by default (though it's a great way to quickly access/inspect "props"), or give a compile-time warning if you mutated any field within it.
+- All prop fields will be read-only within the local class context to conform to VueJS best practices, though you can still "force-set" a property using the `_props:P` getter field if you need to hack through something. (You should NOT  actually under normal circumstances, and there is a compile-time optional flag `-D remove_props_accessor` that you can use to remove the `_props` field. I might remove the `_props` getter entirely by default (though it's a great way to quickly access/inspect "props"), or give a compile-time warning if you mutated any field within it.
 
 - Prop fields that start with underscores `_` are disallowed according to HaxeVX conventions.
 
 - Prop type `P` must ONLY contain raw data physical fields. (ie. No methods/getters/setters are allowed, and the compiler will throw a warning/error if these are found.)
 
 For data:
-- For classes, mixed-in data fields will still use the original private/public access signatures from the `D` data type definition itself by default.  For typedefs, all mixed-in data fields will be public.
+- For classes, mixed-in data fields will still use the original read/write access signatures  (if any) from the `D` data type definition itself by default.  For typedefs, all mixed-in data fields will be both read/write.
  
 ## Accessing the Vue instance API and declaring setup options
 
-You can quickly access Vue instance methods/fields (eg.  `this.$emit()`, `this.$data`, etc.) with `$` prefix replaced by a underscored `_v` camel-casing prefix instead (eg. `this._vEmit()`, `this._vData` within the class itself. However, you should not access these Vue API fields within the class constructor, because the Vue instance hasn't been initialized yet. The Vue API can only be accessed within your class methods, or overridden `VComponent` lifecycle methods, etc. _(Part of the development roadmap is a compile time build macro to check for invalid/null Vue API access at compile time._)
+You can quickly access Vue instance methods/fields (eg.  `this.$emit()`, `this.$data`, etc.) with `$` prefix replaced by a underscored `_v` camel-casing prefix instead (eg. `this._vEmit()`, `this._vData` within the class itself. However, you should not access these Vue API fields within the class constructor, because the Vue instance hasn't been initialized yet. The Vue API can only be accessed within your class methods, or overridden `VComponent` lifecycle methods, etc. _(Part of the development roadmap is a compile time build macro to check for invalid/potentially-null Vue API access at compile time._)
 
 ### More on `_vData`
 
