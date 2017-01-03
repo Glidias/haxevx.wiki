@@ -108,7 +108,7 @@ For using typedefs as Data, ensure all those fields are set beforehand as well..
 ## Defining Props
 
 ### Reduced boilerplate and Lesser chances of mis-spellings
-Note that unlike regular VueJS, defining/listing every prop field manually in your Vue component definition isn't required in HaxeVX (unless you are defining a Dynamic data type for your props which will prevent the compile-time build macro from deriving fields). The compile-time build macro auto-detects the prop field names and their accompanying field-type signature in the P type  you supplied, and will reflect these props automatically in the codebase for VueJS to process. (Thus, the developer doesn't need to supply native js `type` settings per prop, since it's already done by the compile-time build macro.)
+Note that unlike regular VueJS, defining/listing every prop field manually in your Vue component definition isn't required in HaxeVX (unless you are defining a Dynamic data type for your props which will prevent the compile-time build macro from deriving fields). The compile-time build macro auto-detects the prop field names and their accompanying field-type signature in the `P` type  you supplied, and will reflect these props automatically in the codebase for VueJS to process. (Thus, the developer doesn't need to supply native js `type` settings per prop, since it's already done by the compile-time build macro.)
 
 However, if you need further customization, this is still a WIP as listed below.
 
@@ -124,7 +124,7 @@ Additionally, typedefs cannot support metadata.
 ### Setting up default prop options  (TBD)
 
 Likely, a `GetDefaultPropSettings():Dynamic<VcPropSetting>`  Haxe VUe component  class method should be overridden instead to reflect custom settings to the HaxeVx compiler.
-Each `VcPropSetting`  is basically a subset typedef to the existing official Vue component prop settings. (eg. contains other api prop settings like "required", etc., but excludes `default` and `type`).  Compile-time macro checks are done to ensure each dynamic  `VCompPropSettings` field-name you defined, matches the field-names found in your P type.
+Each `VcPropSetting`  is basically a subset typedef to the existing official Vue component prop settings. (eg. contains other api prop settings like "required", etc., but excludes `default` and `type`).  Compile-time macro checks are done to ensure each dynamic  `VCompPropSettings` field-name you defined, matches the field-names found in your `P` type.
 
 ## Defining Methods and Computed properties
 
