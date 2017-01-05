@@ -37,6 +37,8 @@ For props/data:
 
 You can quickly access Vue instance methods/fields (eg.  `this.$emit()`, `this.$data`, etc.) with `$` prefix replaced by a underscored `_v` camel-casing prefix instead (eg. `this._vEmit()`, `this._vData` within the class itself. However, you should not access these Vue API fields within the class constructor, because the Vue instance hasn't been initialized yet. The Vue API can only be accessed within your class methods, or overridden `VComponent` lifecycle methods, etc. _(Part of the development roadmap is a compile time build macro to check for invalid/potentially-null Vue API access at compile time._)
 
+`_v` Vue API fields are privately scoped for component definitions (under `VueBase` extern, which is tied to native Object in Javascript and has no specific constructor), but for `Vue`/`VueInstance` extern classes (all tied to native new Vue()..ie. they are the same thing, just different semantics), the Vue API fields are public and can be accessed from outside the instance itself. 
+
 ### More on `_vData`
 
 For data fields that begin with `_` and aren't mixed into the local class, you can still access them through `this._vData` accessor. As long as your Data instance isn't re-serialized via JSON or replaced through some other untyped javascript means, you can safely access the object-oriented methods from the `this._vData` reference as well (eg. _`this._vData.myOwnCustomClassMethod([32,11])`_ or any custom Haxe-based getters/setters within it, since it's strongly typed based on the `D` Type Param you extended `VComponent<D,P>` from. 
