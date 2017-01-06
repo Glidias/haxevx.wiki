@@ -1,4 +1,4 @@
-#Vue - HaxeVX Draft version guide
+#Vue - HaxeVX Draft version specs
 
 ## Creating a Haxe-based Vue Component class
 
