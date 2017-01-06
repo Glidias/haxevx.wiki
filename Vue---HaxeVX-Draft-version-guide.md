@@ -17,16 +17,16 @@ Mock Examples:
 
 All physical fields from your Data type definition `D` and Props type definition `P` will be automatically mixed into your class (in the same way Vue proxies all it's data/prop fields to the active Vue/VueComponent instance), ie. data fields that do not start with `_` underscore characters will be proxied into the instance, and you can access them within the local class context with proper type-hinting/Intellisense. (Based on my experience in HaxeDevelop IDE.). 
 
-Additionally, the mixed-in fields will have the right access control within the local class. 
+Additionally, the mixed-in fields will have the right access control both within and outside the local class context. 
 
 For props `P`:
-- All prop fields will be read-only within the local class context to conform to VueJS best practices, though you can still "force-set" a property using the `_props:P` getter field if you need to hack through something. (You should NOT  actually under normal circumstances, and there is a compile-time optional flag `-D remove_props_accessor` that you can use to remove the `_props` field. I might remove the `_props` getter entirely by default (though it's a great way to quickly access/inspect "props"), or give a compile-time warning if you mutated any field within it.
+- All prop fields will be read-only within the local class context to conform to VueJS best practices, though you can still "force-set" a property using the private `_props:P` getter field if you need to hack through something. (You should NOT  actually under normal circumstances, and there is a compile-time optional flag `-D remove_props_accessor` that you can use to remove the `_props` field. I might remove the `_props` getter entirely by default (though it's a great way to quickly access/inspect "props"), or give a compile-time warning if you mutated any field within it.
 
 - Prop fields that start with underscores `_` are disallowed according to HaxeVX conventions.
 
 - Prop type `P` must ONLY contain raw data physical fields. (ie. No methods/getters/setters are allowed, and the compiler will throw a warning/error if these are found.)
 
-- Props fields are mixed-in as `private` class fields, so they can't be accessed from outside except purely within the class context itself.
+- All props fields are mixed-in as `private` class fields, so they can't be accessed from outside except purely within the class context itself.
 
 For data:
 - For classes, mixed-in data fields will still use the original read/write access signatures  (if any) from the `D` data type definition itself by default.  For typedefs, all mixed-in data fields will be both read/write.
