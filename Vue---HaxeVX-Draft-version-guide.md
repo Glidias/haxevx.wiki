@@ -26,12 +26,10 @@ For props `P`:
 
 - Prop type `P` must ONLY contain raw data physical fields. (ie. No methods/getters/setters are allowed, and the compiler will throw a warning/error if these are found.)
 
+- Props fields are mixed-in as `private` class fields, so they can't be accessed from outside except purely within the class context itself.
+
 For data:
 - For classes, mixed-in data fields will still use the original read/write access signatures  (if any) from the `D` data type definition itself by default.  For typedefs, all mixed-in data fields will be both read/write.
-
-For props/data: (as of now, with `VComponent` being the only choice..)
-- Both props and data fields are mixed-in as `private` class fields, so they can't be accessed from outside except purely within the class context itself.
-- For data, if you wish to mutate the data from outside of a given Vue-component definition, you might need to supply the data globally from outside first (via dependency injection) when initializing your Haxe Vue component class (or initialize the data directly from a shared global source).  
 
 ## Accessing the Vue instance API and declaring setup options
 
