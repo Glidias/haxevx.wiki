@@ -35,7 +35,7 @@ For props/data:
 
 ## Accessing the Vue instance API and declaring setup options
 
-You can always access the Vue instance methods/fields (eg.  `this.$emit()`, `this.$data`, etc.) with `$` prefix replaced by a underscored `_v` camel-casing prefix instead (eg. `this._vEmit()`, `this._vData` within the class itself. However, you should not access these Vue API fields within the class constructor, because the Vue instance hasn't been initialized yet. The Vue API can only be accessed within your class methods, or overridden `VComponent` lifecycle methods, etc. _(Part of the development roadmap is a compile time build macro to check for invalid/potentially-null Vue API access at compile time._)
+You can always access the Vue instance methods/fields (eg.  `this.$emit()`, `this.$data`, etc.) with `$` prefix replaced by a underscored `_v` camel-casing prefix instead (eg. `this._vEmit()`, `this._vData` within the class itself. However, you should not access these Vue API fields within the class constructor, because the Vue instance hasn't been initialized yet. The Vue API can only be accessed within your class methods, or within the overridden `VComponent` lifecycle methods.
 
 ## Difference between VueBase and Vue instances.
 
