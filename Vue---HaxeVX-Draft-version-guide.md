@@ -2,7 +2,7 @@
 
 ## Creating a Haxe-based Vue Component class
 
-A Haxe-based Vue Component class, is a Haxe-based class powered by `@:autoBuild` macros to inject  the necessary combination of store reference/data/props as local class accessible fields with the correct contextual type/access control. It also facilitates the necessary initialization setup to correctly reflect the native Vue/Vue-Component options for VueJS. Finally, it has compile-time checks to ensure your Haxe class follows HaxeVx/VueJS conventions when it comes to accessing/declaring fields.
+A Haxe-based Vue Component class, is a Haxe-based class powered by `@:autoBuild` macros to inject  the necessary combination of data/props (or even `store` reference for Vuex)  as local class accessible fields with the correct contextual type/access control. It also facilitates the necessary initialization setup to correctly reflect the native Vue/Vue-Component options for VueJS. Finally, it has compile-time checks to ensure your Haxe class follows HaxeVx/VueJS conventions when it comes to accessing/declaring fields.
 
 As of now until the [#2](https://github.com/Glidias/haxevx/issues/2) roadmap is complete.., the only working approach is to create a some sort of eg. _`CustomVueComponentClass`_  to either extend `VComponent<D,P>` (for standard Vue component) or extend `VxComponent<S,D,P>` (for Vuex component that contains an additional `store` accessor reference).  The standard format is to create a basic class that extends either class with the necessary Type Params.
 
