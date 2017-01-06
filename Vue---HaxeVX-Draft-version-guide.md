@@ -31,7 +31,7 @@ For props `P`:
 For data:
 - For classes, mixed-in data fields will still use the original read/write access signatures  (if any) from the `D` data type definition itself by default.  For typedefs, all mixed-in data fields will be both read/write.
 
-- The mixed in data-fields may either be public/private, depending on the context. For a generic Vue object definition context, all mixed-in data fields will be private. For an explicit Vue instance context (ie. using native Vue constructor), all mixed-in data fields will keep the original public/private access signatures from the the data class (if using class-based Data), or will be mixed-in as public fields ( for typedef-based data).
+- The mixed in data-fields may either be public/private, depending on the context. For a generic Vue object definition context, all mixed-in data fields will be private. For an explicit Vue instance context (ie. using native Vue constructor), all mixed-in data fields will keep the original public/private access signatures from the the data `D` class (if using class-based Data), or will be mixed-in as public fields ( for typedef-based data).
 
 ## Accessing the Vue instance API and declaring setup options
 
