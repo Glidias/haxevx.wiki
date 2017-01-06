@@ -37,9 +37,9 @@ For props/data:
 
 You can always access the Vue instance methods/fields (eg.  `this.$emit()`, `this.$data`, etc.) with `$` prefix replaced by a underscored `_v` camel-casing prefix instead (eg. `this._vEmit()`, `this._vData` within the class itself. However, you should not access these Vue API fields within the class constructor, because the Vue instance hasn't been initialized yet. The Vue API can only be accessed within your class methods.
 
-## Difference between VueBase and Vue instances.
+## The difference between VueBase and Vue instances.
 
-The `_v` Vue API fields are privately scoped for component definitions (under `VueBase` extern class, which is tied to native Object in Javascript so it has no specific constructor, just like in VueJS when it comes to defining generic component definitions), but for `Vue`/`VueInstance` extern classes (all tied to the `@:native` `Vue`, which has a naive class constructor), the Vue API fields are public and can be accessed from outside a Vue instance itself.  The `VueInstance` class alias will (in the future) allow you to extend native Vue directly by extending the `VueInstance` class alias and calling `super(...{macro generated parameters from extended class})`.  Additionally, by extending `VueInstance` it will give you the freedom to define whether your typed `_vData` field (if any) is public or private.
+The `_v` Vue API fields are privately scoped for component definitions (under `VueBase` extern class, which is tied to native Object in Javascript so it has no specific constructor, just like in VueJS when it comes to defining generic component definitions), but for `Vue`/`VueInstance` extern classes (all tied to the `@:native` `Vue`, which has a naive class constructor), the Vue API fields are public and can be accessed from outside a Vue instance itself.  The `VueInstance` class alias will (in the future) allow you to extend native Vue directly by extending the `VueInstance` class alias and calling `super(...{macro generated parameters from extended class})`.
 
 ### More on `_vData`
 
