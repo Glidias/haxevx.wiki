@@ -35,9 +35,11 @@ For props/data:
 
 ## Accessing the Vue instance API and declaring setup options
 
-You can quickly access Vue instance methods/fields (eg.  `this.$emit()`, `this.$data`, etc.) with `$` prefix replaced by a underscored `_v` camel-casing prefix instead (eg. `this._vEmit()`, `this._vData` within the class itself. However, you should not access these Vue API fields within the class constructor, because the Vue instance hasn't been initialized yet. The Vue API can only be accessed within your class methods, or overridden `VComponent` lifecycle methods, etc. _(Part of the development roadmap is a compile time build macro to check for invalid/potentially-null Vue API access at compile time._)
+You can always access the Vue instance methods/fields (eg.  `this.$emit()`, `this.$data`, etc.) with `$` prefix replaced by a underscored `_v` camel-casing prefix instead (eg. `this._vEmit()`, `this._vData` within the class itself. However, you should not access these Vue API fields within the class constructor, because the Vue instance hasn't been initialized yet. The Vue API can only be accessed within your class methods, or overridden `VComponent` lifecycle methods, etc. _(Part of the development roadmap is a compile time build macro to check for invalid/potentially-null Vue API access at compile time._)
 
-`_v` Vue API fields are privately scoped for component definitions (under `VueBase` extern, which is tied to native Object in Javascript and has no specific constructor), but for `Vue`/`VueInstance` extern classes (all tied to native new Vue()..ie. they are the same thing, just different semantics), the Vue API fields are public and can be accessed from outside the instance itself. 
+## Difference between VueBase and Vue instances.
+
+The `_v` Vue API fields are privately scoped for component definitions (under `VueBase` extern class, which is tied to native Object in Javascript so it has no specific constructor, just like in VueJS when it comes to defining generic component definitions), but for `Vue`/`VueInstance` extern classes (all tied to the `@native` `Vue`, which has a naive class constructor), the Vue API fields are public and can be accessed from outside a Vue instance itself.  The `VueInstance` class alias will (in the future) allow you to extend native Vue directly by extending the `VueInstance` class alias and calling `super(...{macro generated parameters})`. 
 
 ### More on `_vData`
 
