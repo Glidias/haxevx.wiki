@@ -39,7 +39,7 @@ You can always access the Vue instance methods/fields (eg.  `this.$emit()`, `thi
 
 ## Difference between VueBase and Vue instances.
 
-The `_v` Vue API fields are privately scoped for component definitions (under `VueBase` extern class, which is tied to native Object in Javascript so it has no specific constructor, just like in VueJS when it comes to defining generic component definitions), but for `Vue`/`VueInstance` extern classes (all tied to the `@native` `Vue`, which has a naive class constructor), the Vue API fields are public and can be accessed from outside a Vue instance itself.  The `VueInstance` class alias will (in the future) allow you to extend native Vue directly by extending the `VueInstance` class alias and calling `super(...{macro generated parameters})`. 
+The `_v` Vue API fields are privately scoped for component definitions (under `VueBase` extern class, which is tied to native Object in Javascript so it has no specific constructor, just like in VueJS when it comes to defining generic component definitions), but for `Vue`/`VueInstance` extern classes (all tied to the `@native` `Vue`, which has a naive class constructor), the Vue API fields are public and can be accessed from outside a Vue instance itself.  The `VueInstance` class alias will (in the future) allow you to extend native Vue directly by extending the `VueInstance` class alias and calling `super(...{macro generated parameters from extended class})`.  Additionally, by extending `VueInstance` it will give you the freedom to define whether your typed `_vData` field (if any) is public or private.
 
 ### More on `_vData`
 
