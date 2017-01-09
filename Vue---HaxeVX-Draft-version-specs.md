@@ -134,7 +134,7 @@ Each `VcPropSetting`  is basically a subset typedef to the existing official Vue
 
 Standard Haxe class local function declarations will be compiled as Vue `methods:` definitions.
 
-Standard Haxe class getter/setters (with their accompanying `get_` `set_` methods), will be compiled to their respective Vue `computed:` definitions. As per VueJS convention, a computed field must always have `get` access always, and the Haxe compile-time macro checks to ensure this is the cas.
+Standard Haxe class getter/setters (with their accompanying `get_` `set_` methods), will be compiled to their respective Vue `computed:` definitions. As per VueJS convention, a computed field must always have `get` access always, and the Haxe compile-time macro checks to ensure this is the case.
 
 ## Launching Vues 
 
