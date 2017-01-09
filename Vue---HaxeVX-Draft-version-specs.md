@@ -154,6 +154,7 @@ where the mock classes represent extended `VComponent` instances.
 ## Launching Vues in Vuex
 
 Optional store (must be started beforehand), and mounted root Vue component via VxBoot. Mock eg.
+
 	VxBoot.startStore( new AppStore() );  // AppStore is a VxStore
 	VxBoot.startVueWithRootComponent("#app", new App() );   // App is the root VComponent
 
