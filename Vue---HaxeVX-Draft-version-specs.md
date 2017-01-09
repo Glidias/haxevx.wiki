@@ -53,7 +53,7 @@ To declare initial setup options such as lifecycle hook methods, vue component o
 	 * Optionally override this to determine starting prop values for Unit Testing only!
 	 * @return
 	 */
-	function GetPropsData():P {
+	function PropsData():P {
 		return null;
 	}
 	
@@ -62,7 +62,7 @@ To declare initial setup options such as lifecycle hook methods, vue component o
          * in your component Type Param definition
 	 * @return
 	 */
-	function GetData():D {
+	function Data():D {
 		return null;
 	}
 
@@ -97,11 +97,11 @@ To declare initial setup options such as lifecycle hook methods, vue component o
 	}
 
 
-The list above is non-exhaustive, but generally they are represented as Capitalized functions that can return the necessary Vue option parameter values dynamically. You can override them and return the necessary typed value, accordingly.
+The list above is non-exhaustive, but generally they are represented as Capitalized functions of the existing Vue API that can return the necessary Vue option parameter values dynamically. You can override them and return the necessary typed value, accordingly.
 
 ## Defining Data
 
-If you implemented a Data type `D` that is not `NoneT` (eg. `MyClassData`, `MyTypeDefData`, `Dynamic`, etc.) the compiler will throw an error if you did not override the `GetData():D` method, which defines the initial data values.
+If you implemented a Data type `D` that is not `NoneT` (eg. `MyClassData`, `MyTypeDefData`, `Dynamic`, etc.) the compiler will throw an error if you did not override the `Data():D` method, which defines the initial data values.
 
 Basically, as per standard VueJS practice, leave no data field undefined (unless you wish to have a non-reactive property).
 
@@ -134,15 +134,22 @@ Each `VcPropSetting`  is basically a subset typedef to the existing official Vue
 
 Standard Haxe class local function declarations will be compiled as Vue `methods:` definitions.
 
-Standard Haxe class getter/~~~setters~~~ (with their accompanying `get_` ~~~`set_`~~~ methods), will be compiled as Vue `computed:` definitions. 
-_TODO: Setter method support for "computed"
+Standard Haxe class getter/setters (with their accompanying `get_` `set_` methods), will be compiled to their respective Vue `computed:` definitions. As per VueJS convention, a computed field must always have `get` access always, and the Haxe compile-time macro checks to ensure this is the cas.
 
-## Launching Vues
+## Launching Vues 
 
-As of now, in order to convert your Haxe class to native Vue/Vuecomponent options which you can supply to `new Vue(...options)` or `Vue.component("some-component", ...options)`, a runtime `_toNative()` method must be called. 
+Standalone Vue instance. Mock eg.
+`new Vue(new MyVueSetup()) ` 
 
-Mock Eg. `new Vue(new MyVueSetup()._toNative()) `  or `Vue.component("some-component", new MyVueComponentOfProps()._toNative() )`
+Globalised Vue component. Mock eg.
+`Vue.component("some-component", new MyVueComponentOfProps() )`
 
-As of now, you should store the returned reference of _toNative(), if you wish to supply the actual native vue component instances to `createElement()` calls.
 
-_Replacing the runtime `_toNative()` operation with a compile-time macro is part of the development [roadmap](https://github.com/Glidias/haxevx/issues/2) to ensure a more streamlined/robust approach to constructing your Vue/Vuex instances and components. Additionally, it'll prevent creating 2 duplicate instances (the native returned output object vs Haxe class instance), but stick to 1 singly-instantiated Haxe class instance that also acts as the VueComponent native options reference itself. Also, runtime type reflection will be avoided, since the initialization setup can be pre-generated within the Haxe-based class at compile time itself._
+## Launching Vues in Vuex
+
+Optional store (must be started beforehand), and mounted root Vue component via VxBoot. Mock eg.
+	VxBoot.startStore( new AppStore() );
+	VxBoot.startVueWithRootComponent("#app", new App() );
+
+Warning: ensure Store is instantaited first via startStore(), before instantating any components!
+
