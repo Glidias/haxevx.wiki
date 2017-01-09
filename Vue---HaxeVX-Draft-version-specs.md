@@ -138,12 +138,13 @@ Standard Haxe class getter/setters (with their accompanying `get_` `set_` method
 
 ## Launching Vues 
 
-Standalone Vue instance. Mock eg.
-`new Vue(new MyVueSetup()) ` 
-
-Globalised Vue component. Mock eg.
+Registering a globalised Vue component. Mock eg.
 `Vue.component("some-component", new MyVueComponentOfProps() )`
 
+Standalone Vue instance. Mock eg.
+`new Vue(new MyVueSetup())`
+
+Because of the `@:autoBuild` macro to build components, classes extending VComponent classes, will act as both a reflection of it's own vue component options to `Vue.component` or `Vue` constructor calls, and also acts as the functional class itself.
 
 ## Launching Vues in Vuex
 
