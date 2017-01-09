@@ -136,6 +136,21 @@ Standard Haxe class local function declarations will be compiled as Vue `methods
 
 Standard Haxe class getter/setters (with their accompanying `get_` `set_` methods), will be compiled to their respective Vue `computed:` definitions. As per VueJS convention, a computed field must always have `get` access always, and the Haxe compile-time macro checks to ensure this is the case.
 
+## Defining Watchers
+
+Declare a method with `@:watch` metadata. (Note the colon to indicate it's a compile-time metadata)
+
+Below are some mock example formats of using the metadata to indicate watchers. `name:` parameter or a plain string value can be used for the 1st parameter to indicate the field name to watch. Optional 2nd parameter can be used for watcher parameters instead. 
+
+	@:watch({name:"a", deep:true}) function onABC_Change(newValue:Float, oldValue:Float):Void {}
+	@:watch("b") function onB_Change(newValue:Float, oldValue:Float):Void {}
+	@:watch("total", {deep:true}) function total_change(newValue:Float, oldValue:Float):Void {}
+	@:watch( {deep:true}) function watch_checkoutStatus(newValue:String, oldValue:String):Void {}
+
+If no valid field name could be found in the metadata parameters, convention may use the _`textAfterUnderscore`_  as the field name to link to. Only single field names (from data/computed) are supported (ie. no dot-access) to ensure strict typing. If you wish to access a specific deeply nested property via dot access, then create a computed property getter first representing to retrieve that nested property, and watch that computed property instead.
+
+The compiler macro ensures all watcher field names (and their types) match with those in your generated class' data/computed definition.
+
 ## Launching Vues 
 
 As of now, these are the only methods available:
