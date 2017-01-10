@@ -20,9 +20,10 @@ __________
 The generated Haxe css/scss file(s) will be located somewhere where it'll end up being listed in your own web build pipeline (whatever pipeline you're using, if any).
 
 // In your own SCSS, reference the component variable and perform your own custom skinning if needed
-#{$vue-component-a} {
-    border:1px solid red;
-}
+
+    #{$vue-component-a} {
+       border:1px solid red;
+    }
 
 Note that, without SCSS however (or some means of referencing variables), custom skinning may be hard, or may require manual copying+pasting of "ugly"" vue component ids. However, i can't imagine anyone not using something other than vanilla CSS in production contexts. 
 
