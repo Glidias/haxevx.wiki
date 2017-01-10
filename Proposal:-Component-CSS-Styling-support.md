@@ -1,6 +1,6 @@
 ### Supporting Vue component CSS styleing
 
-//  HaxeVx compile-time macro will also generate a single css/scss file consisting of all built components with their css stylings combined, ensuring that all default root class component .className selectors have unique suffix namespacings appended.
+The  HaxeVx buildComponent() compile-time macro will also generate a single css/scss file consisting of all built components with their css stylings combined, ensuring that all default root class component .className selectors have unique suffix namespacings appended.
 
      .component-a-x22arawru822 { 
        border:1px solid blue;
