@@ -71,6 +71,10 @@ Additionally, the conversion process should be smart enough to be able to name-s
 
 Resolution of prefix-addition replacements should occur in depth first manner for the stack (deepest entry first). Once prefixed, it should not be prefixed again.  Thus, only prefixing of classes should be only localised within each `v-namespace` block.
 
+Working on the recursion is being drafted:
+
+https://jsfiddle.net/b3no3sko/2/
+
 _______
 
 Gulpless SCSS: (ie. pure SCSS compile solution)
