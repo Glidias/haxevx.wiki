@@ -62,8 +62,11 @@ Additionally, the conversion process should be smart enough to be able to name-s
                       background-color:#aabbcc;
                   }
               }
+              .listitem-k {
+                 background-color:orange;
+              }
            }
        }
     }
 
-Resolution of replacements should occur in depth first manner for the stack (deepest entry first)
+Resolution of prefix-addition replacements should occur in depth first manner for the stack (deepest entry first). Once prefixed, it should not be prefixed again. 
