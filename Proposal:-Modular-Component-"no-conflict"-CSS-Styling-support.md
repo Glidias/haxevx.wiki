@@ -69,4 +69,4 @@ Additionally, the conversion process should be smart enough to be able to name-s
        }
     }
 
-Resolution of prefix-addition replacements should occur in depth first manner for the stack (deepest entry first). Once prefixed, it should not be prefixed again. 
+Resolution of prefix-addition replacements should occur in depth first manner for the stack (deepest entry first). Once prefixed, it should not be prefixed again.  Thus, only prefixing of classes should be only localised within each `v-namespace` block.
