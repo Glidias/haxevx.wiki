@@ -45,7 +45,25 @@ By using the above processes, end-users can also easily customize the Component 
               }
            }
        }
-
     }
 
 To prevent real-time SCSS Intellisense from complaining of any errors (eg. like in Visual Studio), a stub @mixin v-namespace($prefix) { @content; }` can also be created beforehand as a placeholder to avoid error complains from your IDE during development.
+
+Additionally, the conversion process should be smart enough to be able to name-space class declarations recursively via nested `@include`s.. For example:
+
+    #my-home-page {
+       .splash-container {
+           @include v-namespace($v-component-a) {
+              .listitem {
+                  background-color:#33141F;
+              }
+              @include v-namespace($v-component-b) {
+                  .listitem {
+                      background-color:#aabbcc;
+                  }
+              }
+           }
+       }
+    }
+
+Resolution of replacements should occur in depth first manner for the stack (deepest entry first)
