@@ -156,7 +156,7 @@ Below are some mock example formats of using the metadata to indicate watchers. 
 	@:watch("total", {deep:true}) function total_change(newValue:Float, oldValue:Float):Void {}
 	@:watch( {deep:true}) function watch_checkoutStatus(newValue:String, oldValue:String):Void {}
 
-If no valid field name could be found in the metadata parameters, convention may use the _`xxxx_textAfterUnderscore`_  as the field name to link to. Only single field names (from data/computed) are supported (ie. no dot-access) to ensure strict typing. If you wish to access a specific deeply nested property via dot access, then create a computed property getter first representing to retrieve that nested property, and watch that computed property instead.
+If no valid field name could be found in the metadata parameters, convention may use the _`xxxx_textAfterUnderscore`_  as the field name to link to. Only single field names (from data/computed/prop) are supported (ie. no dot-access) to ensure strict typing. If you wish to access a specific deeply nested property via dot access, then create a computed property getter first representing to retrieve that nested property, and watch that computed property instead.
 
 The compiler macro ensures any watcher field names (and their types) match with those in your generated class' data/computed/prop definition.
 
