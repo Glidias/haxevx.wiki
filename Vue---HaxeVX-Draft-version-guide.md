@@ -132,6 +132,17 @@ Standard Haxe class local function declarations will be compiled as Vue `methods
 
 Standard Haxe class getter/setters (with their accompanying `get_` `set_` methods), will be compiled to their respective Vue `computed:` definitions. As per VueJS convention, a computed field must always have `get` access always, and the Haxe compile-time macro checks to ensure this is the case.
 
+	// Computed
+	var products(get, never):Array<ProductInStore>;
+	public function get_products():Array<ProductInStore> {
+		return store.products.allProducts;
+	}
+	
+	// Methods
+	function addToCart(p:ProductInStore):Void {
+		actionDispatcher.addToCart(p);
+	}
+
 ## Defining Watchers
 
 Declare a method with `@:watch` metadata. (Note the colon to indicate it's a compile-time metadata)
