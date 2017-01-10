@@ -1,32 +1,32 @@
 ### Supporting modular "no-conflict" Vue component CSS styling
 
-When using a "Full build" flag, the HaxeVx buildComponent() compile-time macro will also generate a single css/scss file consisting of all built components with their css stylings (if any, defined within the class metadata) combined. But in order to scope it in a full-proof manner that will absolutely have ZERO chance of conflicting with any other CSS styles, it'll ensure that all  .className selectors within the component have unique prefix namespacings appended by wrapping the entire component css content with a special pre-processing bracket zone per component.
+When using a "Full build" flag, the HaxeVx buildComponent() compile-time macro will also generate a single css/scss file consisting of all built components with their css stylings (if any, defined within the class metadata) combined. But in order to scope it in a full-proof manner that will absolutely have ZERO chance of conflicting with any other CSS styles, it'll ensure that all '.className(s)' within the component have unique prefix namespacings includedd by wrapping the entire component css content with a special pre-processing bracket zone per component.
 
-   @include v-namespace('someUniqueId24251-') {
-     .component-a { 
-       border:1px solid blue;
+     @include v-namespace('someUniqueId24251-') {
+       .component-a { 
+         border:1px solid blue;
+       }
+       .component-a .listitem { 
+         background-color:green;
+       }
      }
-     .component-a .listitem { 
-       background-color:green;
-     }
-   }
 
-and any Template() root class string references or Render() syntxax references will have the respective namespace appended to all classNames within the component at compile-time, assuming some conventions are to be followed (this has to be worked out, hmm..).
+and any Template() root class string references or Render() syntax references will have the respective prefix namespace prepended to all .className(s)' within the component at compile-time, assuming some conventions are to be followed (this has to be worked out, hmm..).
 
-Another variable reference file .scss will be generated. Within equivalent `v-json` comment blocks that may be referenced if needed.
+Another variable reference file .scss will be generated. Within equivalent `v-json` comment blocks that may be referenced as well if needed (by Javascript engines).
 
-   $v-component-a: 'someUniqueId24251-';
+    $v-component-a: 'someUniqueId24251-';
 
-   /* v-json
-      {
-         "v-component-a": "someUniqueId24251-";
-      }
-   */
+    /* v-json
+       {
+          "v-component-a": "someUniqueId24251-";
+       }
+    */
 __________
 
 The generated Haxe css/scss file(s) will be located somewhere in the file system where it'll end up running through a gulp pipe process that will perform the following conversion:
 
-CONVERSION: It'll replace all opening/closing instances of `@include v-namespace('...') {`/`}`'s inner body in any SCSS/CSS file with prefixed CSS classNames instead.
+CONVERSION: It'll replace all opening/closing instances of `@include v-namespace('...') {}`'s inner body in any SCSS/CSS file with prefixed CSS classNames instead.
 
 The 2 utilities (which should come in useful) are:
 
@@ -37,15 +37,15 @@ ____
 
 By using the above processes, end-users can also easily customize the Component skins within different parts of their site/app's CSS/SCSS. For example, in SCSS:
 
-   #my-home-page {
-      .splash-container {
-          @include v-namespace($v-component-a) {
-             .listitem {
-                 background-color:#33141F;
-             }
-          }
-      }
+    #my-home-page {
+       .splash-container {
+           @include v-namespace($v-component-a) {
+              .listitem {
+                  background-color:#33141F;
+              }
+           }
+       }
 
-   }
+    }
 
 To prevent real-time SCSS Intellisense from complaining of any errors (eg. like in Visual Studio), a stub @mixin v-namespace($prefix) { @content; }` can also be created beforehand as a placeholder to avoid error complains from your IDE during development.
