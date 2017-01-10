@@ -83,7 +83,7 @@ ANother way without having to rely on `@include v-namespace` pipe replacements, 
 	       	.#{$v_}listitem {
 	           	background-color:#33141F;
 	      	}
-	          	$v2_: $v-component-a;
+	           $v2_: $v-component-b;
 	           .#{$v2_}listitem {
 	               background-color:#aabbcc;
 	           	}
