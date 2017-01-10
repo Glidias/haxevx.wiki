@@ -145,6 +145,10 @@ Examples..
 		actionDispatcher.addToCart(p);
 	}
 
+> _On lazy vs non-lazy computed properties_ For the example above, instead of accessing the getter property `products`, you can call `get_products()` directly to retrieve an uncached version of the value is also possible (ie. compiler will deem it to be ok.). This allows you to access both the `lazy` (by default) version of the computed property and the `lazy:false` version of the computed property by calling the get_method directly, if you need to. Currently, for flexibility, I don't support configuration metadata to explicitly define a computed property as `lazy`:false, so if you wish to access the property uncached, call the getter method directly instead.
+
+> Inlining of methods is also possible, though it means you won't call the methods directly if accessed explicitly within your Haxe code.
+
 ## Defining Watchers
 
 Declare a method with `@:watch` metadata. (Note the colon to indicate it's a compile-time metadata)
