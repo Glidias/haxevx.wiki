@@ -1,6 +1,6 @@
 ### Supporting modular "no-conflict" Vue component CSS styling
 
-When using a "Full build" flag, the HaxeVx buildComponent() compile-time macro will also generate a single css/scss file consisting of all built components with their css stylings (if any, defined within the class metadata) combined. But in order to scope it in a full-proof manner that will absolutely have ZERO chance of conflicting with any other CSS styles (that may not be namespaced), it'll ensure that all '.className(s)' within the component itself have their own unique prefix namespacings included in by wrapping the entire component css content with a special pre-processing bracket zone per component.
+When using a "Full build" flag, the HaxeVx buildComponent() compile-time macro will also generate a single css/scss file consisting of all built components with their css stylings (if any, defined within their class metadata) combined. But in order to scope it in a full-proof manner that will absolutely have ZERO chance of conflicting with any other CSS styles (that may not be namespaced), it'll ensure that all '.className(s)' within the component itself have their own unique prefix namespacings included in by wrapping the entire component css content with a special pre-processing bracket zone per component.
 
      @include v-namespace('someUniqueId24251-') {
        .component-a { 
