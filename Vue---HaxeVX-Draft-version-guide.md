@@ -114,8 +114,8 @@ However, if you need further customization, this is still a WIP as listed below.
 
 ### Setting up default prop values 
 
-(Currently, you can define default values for props including the values in your optional `@prop` settings metadata such as `@prop(required:true,default:...)` before each field declaration in the `P` type (if using classes for `P`). 
-However, this method isn't very robust since only constant values are supported within metadata, which won't work in many "default" value cases. Furthermore, you might want to overwrite the default class settings with your own context-specific application in your Vue components instead. This `@prop` spec is likely to be depreciated.
+(Currently, you can define default values for props including the values in your optional `@:prop` settings metadata such as `@:prop(required:true,default:...)` before each field declaration in the `P` type (if using classes for `P`). 
+However, this method isn't very robust since only constant values are supported within metadata, which won't work in many "default" value cases. Furthermore, you might want to overwrite the default class settings with your own context-specific application in your Vue components instead. This `@:prop` spec is likely to be depreciated.
 
 Additionally, typedefs cannot support metadata. 
 
