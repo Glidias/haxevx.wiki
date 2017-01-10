@@ -132,6 +132,8 @@ Standard Haxe class local function declarations will be compiled as Vue `methods
 
 Standard Haxe class getter/setters (with their accompanying `get_` `set_` methods), will be compiled to their respective Vue `computed:` definitions. As per VueJS convention, a computed field must always have `get` access always, and the Haxe compile-time macro checks to ensure this is the case.
 
+Examples..
+
 	// Computed
 	var products(get, never):Array<ProductInStore>;
 	public function get_products():Array<ProductInStore> {
