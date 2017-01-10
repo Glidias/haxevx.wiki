@@ -15,7 +15,7 @@ Mock Examples:
 
 `NoneT` is an empty marker interface type which you can use to mark out Type Params which are Non-Applicable.
 
-All physical fields from your Data type definition `D` and Props type definition `P` will be automatically mixed into your class (in the same way Vue proxies all it's data/prop fields to the active Vue/VueComponent instance), ie. data fields that do not start with `_` underscore characters will be proxied into the instance, and you can access them within the local class context with proper type-hinting/Intellisense. (Based on my experience in HaxeDevelop IDE.). 
+All physical fields from your Data type definition `D` and Props type definition `P` will be automatically mixed into your class (in the same way Vue proxies all it's data/prop fields to the active Vue/VueComponent instance), ie. data fields that do not start with `_` underscore characters will be proxied into the instance, and you can access them within the local class context with proper type-hinting/Intellisense.
 
 Additionally, the mixed-in fields will have the right access control both within and outside the local class context. 
 
