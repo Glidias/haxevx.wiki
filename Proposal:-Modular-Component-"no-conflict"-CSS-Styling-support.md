@@ -73,14 +73,16 @@ Resolution of prefix-addition replacements should occur in depth first manner fo
 
 Working on the recursion is being drafted:
 
-https://jsfiddle.net/b3no3sko/2/
+PIPE from Src:
 
-https://jsfiddle.net/b3no3sko/3/
+1. Strip comments: https://www.npmjs.com/package/strip-comments
+2. Conversion: https://jsfiddle.net/b3no3sko/9/
+
 _______
 
 Gulpless SCSS: (ie. pure SCSS compile solution)
 
-ANother way without having to rely on `@include v-namespace` pipe replacements, is to simply do manual prefixing of all '.className' declarations under the given relavant nested component (albeit this may be prone to typos..):
+ANother way without having to rely on `@include v-namespace` pipe replacements, is to simply do manual prefixing of all '.className' declarations under the given relavant nested component via the variable names (albeit this may be prone to typos..):
 
 	#my-home-page {
 	  	.splash-container {
