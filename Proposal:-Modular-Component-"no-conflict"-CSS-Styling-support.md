@@ -1,6 +1,6 @@
 ### Supporting modular "no-conflict" Vue component CSS styling
 
-When using a "Full build" flag, the HaxeVx buildComponent() compile-time macro will also generate a single css/scss file consisting of all built components with their css stylings (if any, defined within their class metadata) combined. But in order to scope it in a full-proof manner that will absolutely have ZERO chance of conflicting with any other CSS styles (that may not be namespaced), it'll ensure that all '.className(s)' within the component itself have their own unique prefix namespacings included in by wrapping the entire component css content with a special pre-processing bracket zone per component.
+When using a "Full build" flag, the HaxeVx buildComponent() compile-time macro will also generate a single css/scss file consisting of all built components with their css stylings (if any, defined within their class metadata) combined. But in order to scope it in a full-proof manner that will absolutely have ZERO chance of conflicting with any other CSS className styles (that may not be namespaced), it'll ensure that all '.className(s)' within the component itself have their own unique prefix namespacings included in by wrapping the entire component css content with a special pre-processing bracket zone per component.
 
      @include v-namespace('someUniqueId24251-') {
        .component-a { 
@@ -9,6 +9,9 @@ When using a "Full build" flag, the HaxeVx buildComponent() compile-time macro w
        .component-a .listitem { 
          background-color:green;
        }
+       .col-md-8 {
+           // my own component-specific grid-framework  style that won't conflict with vanilla Bootstrap, etc.
+        }
      }
 
 and any Template() root class string references or Render() syntax references will have the respective prefix namespace prepended to all .className(s)' within the component at compile-time, assuming some conventions are to be followed (this has to be worked out, hmm..).
@@ -76,7 +79,7 @@ Working on the conversion is being drafted:
 PIPE from Src:
 
 1. Strip comments: https://www.npmjs.com/package/strip-comments
-2. Conversion: https://jsfiddle.net/b3no3sko/10/
+2. Conversion draft: https://jsfiddle.net/b3no3sko/10/
 
 _______
 
@@ -100,3 +103,5 @@ ANother way without having to rely on `@include v-namespace` pipe replacements, 
 			}
 		}
 	}
+
+Obviously, multiple namespace blocks hook to perform localized pre-processing within the SCSS file (before actually compiling SCSS) would be good. It would also allow for an easy way to extend SCSS functionalities with native Javascript by linking any content chunks within specific `@include` blocks to specific replacement operations (not that i'm aware of any compile-time AST macroing support for SCSS??).
