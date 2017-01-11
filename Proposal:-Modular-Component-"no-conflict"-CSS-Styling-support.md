@@ -76,7 +76,7 @@ Working on the recursion is being drafted:
 PIPE from Src:
 
 1. Strip comments: https://www.npmjs.com/package/strip-comments
-2. Conversion: https://jsfiddle.net/b3no3sko/9/
+2. Conversion: https://jsfiddle.net/b3no3sko/10/
 
 _______
 
