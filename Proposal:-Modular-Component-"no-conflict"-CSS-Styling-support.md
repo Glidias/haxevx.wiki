@@ -69,9 +69,9 @@ Additionally, the conversion process should be smart enough to be able to name-s
        }
     }
 
-Resolution of prefix-addition replacements should occur in depth first manner for the stack (deepest entry first). Once prefixed, it should not be prefixed again.  Thus, only prefixing of classes should be only localised within each `v-namespace` block.
+Resolution of prefix-addition replacements could occur recursively in a depth first manner for the stack (deepest entry first). Once prefixed, it should not be prefixed again.  Thus, only prefixing of classes should be only localised within each `v-namespace` block.
 
-Working on the recursion is being drafted:
+Working on the conversion is being drafted:
 
 PIPE from Src:
 
@@ -82,7 +82,7 @@ _______
 
 Gulpless SCSS: (ie. pure SCSS compile solution)
 
-ANother way without having to rely on `@include v-namespace` pipe replacements, is to simply do manual prefixing of all '.className' declarations under the given relavant nested component via the variable names (albeit this may be prone to typos..):
+ANother way without having to rely on `@include v-namespace` pipe replacements, is to simply do manual prefixing of all '.className' declarations under the given relavant nested component via the variable names (albeit, this will be prone to typos...., as you can see below):
 
 	#my-home-page {
 	  	.splash-container {
