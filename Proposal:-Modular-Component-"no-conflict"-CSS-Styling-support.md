@@ -59,7 +59,7 @@ Value:
 	// Defines namespace generation config
 	{	
 		"haxevx":"vx-",
-		"haxevx.components.*: "^",		// will equate to "vx-"
+		"haxevx.components.**: "^",		// will equate to "vx-"
 		"haxevx.examples": "vxe-"		
 		"haxevx.examples.path.BSpec": "^",		// will equate to "vxe-"
 		"haxevx.components.proxy.SpecificClass": "${className}-${hash}-",
