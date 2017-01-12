@@ -53,7 +53,6 @@ Value:
 - `${hash}` - Token to generate a numeric (or may include letters) hash to give a "random" id. For namespacing conventions, (ie. no numbers allowed for first character), if hash token is applied in front, it'll prepend a `v` character beforehand to avoid the chance of numbers appearing as first charcter in namespace. The hash is generated from the full package path.
 - `${className}` - Token to generate class name as snakecase-lowercase-letters.
 
-
 ### Example config
 
 	// Defines namespace generation config
@@ -82,7 +81,7 @@ Will be another set of key value pairs in JSON format for variable reference ass
 		"v-shortestClassOrPackageName-auto-generated": "resultingNamespaceGeneratedForClass"
 	}
 
-If a class/package key has a unique namespace defined for himself in the config (ie. not applied with `^`, `*` or `**`), it will use it's class/package name as the basis for the newly auto-generated key reference variable. However, you could adjust the config to define your own custom variable key instead.
+If a class/package key has a unique namespace defined for himself in the config (ie. not applied with `^`, `*` or `**`), it will use it's class/package name as the basis for the newly auto-generated key reference variable. However, you could adjust the config to define your own custom variable key instead (as an Object-based `{key??:, value:??}` value)
 
 	// Defines namespace generation config
 	{	
