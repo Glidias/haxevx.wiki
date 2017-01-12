@@ -87,7 +87,7 @@ If a class/package key has a unique namespace defined for himself in the config 
 	// Defines namespace generation config
 	{	
 		"haxevx": {key:"hvx", value:"vx-" } ,
-		"haxevx.components.*: "^",		// will equate to { "hvx": "vx-" } in output
+		"haxevx.components.**: "^",		// will equate to { "hvx": "vx-" } in output
 	}
 	
 For the variable key, Only the `${className}` token is usable. `${hash}` cannot be used (for obvious reasons, since the variable key is meant to be "meaningful").
