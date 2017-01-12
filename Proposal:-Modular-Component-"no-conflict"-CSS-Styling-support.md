@@ -42,10 +42,11 @@ Of course, this would require an accompanying configuration file to define names
 Define an object with key/value pairs for configuring your class/package namespaces for components (and their quick-variable reference naming conventions..). This would likely be stored in a seperate JSON file. It will influence whether the compiled components classes will be using namespaces, and will generate a reference variable list of all the generated namespaces for end-users.
 
 Key:
-_`ClassName`_ or `*` or `**`: Applies namespace to a class/given set of classes. Listed in order of priority, earlier ones (being more specific) taking precedence over the subsequent ones (eg. `ClassName` has highest priority).
-_`package.*`_: Only involves current classes under package (immediate children of package).
-_`package.**`_: Recursively involves all classes under package. (children and descendents of package) 
-_`package`_: To set a namespace for given package (passively assigned).
+
+- _`ClassName`_ or `*` or `**`: Applies namespace to a class/given set of classes. Listed in order of priority, earlier ones (being more specific) taking precedence over the subsequent ones (eg. `ClassName` has highest priority).
+- _`package.*`_: Only involves current classes under package (immediate children of package).
+- _`package.**`_: Recursively involves all classes under package. (children and descendents of package) 
+- _`package`_: To set a namespace for given package (passively assigned).
 
 Value:
 - `^` Uses the available (passively assigned) namespace starting from current package (if current key is a Class) or starting from parent package (if current key is a Package) and searching for nearest available parent package that has such a namespace.
