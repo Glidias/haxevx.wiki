@@ -87,7 +87,12 @@ To declare initial setup options such as lifecycle hook methods, vue component o
 		return null;
 	}
 	
-	// override this register components locally
+	/**
+	 * Override this to register components locally. 
+	 * You can optionally return an inline StringMap declaration like: `return [  'someKey'=>value1, '$someTokenisedKey'=>value2 ]` as well,
+	 * which will allow you to tokenise your string-based component keys to any variables you declared, to avoid mispellings. 
+	 * Remember, tokenisation isn't available for regular Dynamic object.
+	 */
 	function Components():Dynamic<VComponent<Dynamic,Dynamic>>  {
 		return null;
 	}
