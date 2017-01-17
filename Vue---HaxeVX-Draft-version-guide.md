@@ -113,24 +113,24 @@ For using typedefs as Data, ensure all those fields are set beforehand as well..
 ## Defining Props
 
 ### Reduced boilerplate and Lesser chances of mis-spellings
-Note that unlike regular VueJS, defining/listing every prop field manually in your Vue component definition isn't required in HaxeVX (unless you are defining a Dynamic data type for your props which will prevent the compile-time build macro from deriving fields). The compile-time build macro auto-detects the prop field names and their accompanying field-type signature in the `P` type  you supplied, and will reflect these props automatically in the codebase for VueJS to process. (Thus, the developer doesn't need to supply native js `type` settings per prop, since it's already done by the compile-time build macro.)
+Note that unlike regular VueJS, defining/listing every prop field manually in your Vue component definition isn't required in HaxeVX (unless you are defining a Dynamic data type for your props which will prevent the compile-time build macro from deriving fields). The compile-time build macro auto-detects the prop field names and their accompanying field-type signature in the `P` type  you supplied, and will reflect these props (as a base-set of prop settings) automatically in the codebase for VueJS to process. (Thus, the developer doesn't need to supply native js `type` settings per prop, since it's already done by the compile-time build macro.)
 
 However, if you need further customization, there are various ways.
 
-You can do so by injecting compile-time prop metadata into your `P` class/typedef:
+You can do so by injecting compile-time prop metadata into your `P` class/typedef to modify the base-set of prop settings:
 
 	typedef CartProps = {
 		@:prop({required:true, "default":0}) var a:Float;
 		var b:Float;
 	}
 
-The disadvantage of using metadata though, is that you won't get compile-time type-checking with the `"default"` value, and the values are restricted to constant values. However, using it to supply property settings like `required`, is quite common.
+The disadvantage of using metadata though, is that you won't get compile-time type-checking with the `"default"` value (as of now, this is on low-priority list), and the values are restricted to constant values. However, using it to supply common property settings like `required`, may be done.
 
-For more control, you can supply additional property settings to the above set of props via overriding the below 2 methods.
+For more control and better type-safety (and generally a better practice to define prop settings within specific component context), you can supply additional property settings to the base set of props via overriding the below 2 methods.
 
 Example via overrides:
 
-### Setting up default prop option overrides (excluding default values)
+### Setting up default prop option overrides 
 
 	override function GetDefaultPropSettings():Dynamic<VcPropSetting> {
 		return {
