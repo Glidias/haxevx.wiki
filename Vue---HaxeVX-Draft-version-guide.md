@@ -142,7 +142,7 @@ Example via overrides:
 
 Each `VcPropSetting` is basically a subset typedef to the existing official Vue component prop settings. (eg. contains other api prop settings like `required`, `type` etc., but excludes `default`). You may also force-set the `type` to an array of types  via an array of Native JS extern or an array of `untyped __js__` to overwrite a `Dynamic` typed props and allow these props to be validated over multiple types similar to VueJS. 
 
-Technical note: If you returned a single plain object in the function body without any other statements, inlining of property assignments will be performed, and compile-time macro checks will be done to ensure each dynamic  `VCompPropSettings` field-name you defined, matches the field-names found in your `P` type. If the above inlining can't be performed, reflection and iteration will be executed to merge the prop settings.
+Technical note: If you returned a single plain object in the function body without any other statements, inlining of property assignments will be performed, and compile-time macro checks will be done to ensure each dynamic  `VCompPropSettings` field-name you defined, matches the field-names found in your `P` type. If the above inlining can't be performed, reflection and iteration will be executed to merge the prop settings and compile-time checking will be foregoed.
 
 
 ### Setting up default prop value overrides 
