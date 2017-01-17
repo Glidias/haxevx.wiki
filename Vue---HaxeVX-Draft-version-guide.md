@@ -136,7 +136,7 @@ Example via overrides:
 		return {
 			a:{required:true},  // will produce final merged result of a:{required:true, "default":0} from base props
 			//b:null	// Compiler produces "Null supplied. Ignored" warning.
-			// zz:{required:true}  // Compiler produces "Unknown prop" warning, but will still force-set this
+			// zz:{required:true}  // Compiler produces "Unknown prop" warning, but will still force-set "zz" as  a prop
 		};
 	}
 
