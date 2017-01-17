@@ -117,17 +117,36 @@ Note that unlike regular VueJS, defining/listing every prop field manually in yo
 
 However, if you need further customization, there are various ways.
 
-Example via inline prop metadata in your `P` class/typedef:
+You can do so by injecting compile-time prop metadata into your `P` class/typedef:
 
 	typedef CartProps = {
 		@:prop({required:true, "default":0}) var a:Float;
 		var b:Float;
 	}
 
-This will add additional property settings to the base prop settings per field.
+The disadvantage of using metadata though, is that you won't get compile-time type-checking with the `"default"` value, and the values are restricted to constant values. However, using it to supply property settings like `required`, is quite common.
+
+For more control, you can supply additional property settings to the above set of props via overriding the below 2 methods.
 
 Example via overrides:
-	
+
+### Setting up default prop option overrides (excluding default values)
+
+	override function GetDefaultPropSettings():Dynamic<VcPropSetting> {
+		return {
+			a:{required:true},  // will produce final merged result of a:{required:true, "default":0} from base props
+			//b:null	// Compiler produces "Null supplied. Ignored" warning.
+			// zz:{required:true}  // Compiler produces "Unknown prop" warning, but will still force-set this
+		};
+	}
+
+Each `VcPropSetting` is basically a subset typedef to the existing official Vue component prop settings. (eg. contains other api prop settings like `required`, `type` etc., but excludes `default`). You may also force-set the `type` to an array of types  via an array of Native JS extern or an array of `untyped __js__` to overwrite a `Dynamic` typed props and allow these props to be validated over multiple types similar to VueJS. 
+
+Technical note: If you returned a single plain object in the function body without any other statements, inlining of property assignments will be performed, and compile-time macro checks will be done to ensure each dynamic  `VCompPropSettings` field-name you defined, matches the field-names found in your `P` type. If the above inlining can't be performed, reflection and iteration will be executed to merge the prop settings.
+
+
+### Setting up default prop value overrides 
+
 	override function GetDefaultPropValues():CartProps {
 		return {
 			a:2,
@@ -135,25 +154,9 @@ Example via overrides:
 		};
 	}
 
-	override function GetDefaultPropSettings():Dynamic<VcPropSetting> {
-		return {
-			a:{required:true},
-			//b:null	// Compiler produces "Null supplied. Ignored" warning.
-			// zz:{required:true}  // Compiler produces "Unknown prop" warning,
-		};
-	}
-
-### Setting up default prop value overrides  `GetDefaultPropValues()`
-
-Just return a sample of the `P` data type.
+Just return a sample of the `P` data type. These props will be override the default value setups inn metadata (if any).
 
 Technical note:  If you returned a single plain object in the function body without any other statements, inlining of property assignments will be performed to override the base prop settings. Otherwise, reflection and iteration will be executed to merge the prop settings. In this way, it's may be advantageous to use plain typedef for Props `P`, instead of classes.
-
-### Setting up default prop option overrides `GetDefaultPropSettings()`
-
-Each `VcPropSetting` is basically a subset typedef to the existing official Vue component prop settings. (eg. contains other api prop settings like `required`, `type` etc., but excludes `default`). You may also force-set the `type` to an array of types  via an array of Native JS extern or an array of `untyped __js__` to overwrite a `Dynamic` typed props and allow these props to be validated over multiple types similar to VueJS. 
-
-Technical note: If you returned a single plain object in the function body without any other statements, inlining of property assignments will be performed, and compile-time macro checks will be done to ensure each dynamic  `VCompPropSettings` field-name you defined, matches the field-names found in your `P` type. If the above inlining can't be performed, reflection and iteration will be executed to merge the prop settings.
 
 ## Defining Methods and Computed properties
 
