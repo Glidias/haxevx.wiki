@@ -158,6 +158,25 @@ Just return a sample of the `P` data type. These props will be override any base
 
 Technical note:  If you returned a single plain object in the function body without any other statements, inlining of property assignments will be performed to override the base prop settings. Otherwise, reflection and iteration will be executed to merge the prop settings. In this way, it's may be advantageous to use plain typedef for Props `P`, instead of classes.
 
+
+### Setting up custom validation of props
+
+The `validator` setting in VueJS component props can be set using `@:propValidate` metadata.
+
+Just declare a method with `@:propValidate` metadata. (Note the colon to indicate it's a compile-time metadata)
+
+Below are some mock example formats of using the metadata to indicate validator functions. `name:` parameter or a plain string value can be used for the 1st parameter to indicate the prop name to watch. 
+
+	@:propValidate({name:"a"}) function a_Change(value:Float):Bool { return value >0 }
+	@:propValidate("a") function onA_Change(value:Float) {  return value >0 }
+	@:propValidate("a") function a_change(value:Float):Bool {  return value >0  }
+	@:propValidate() function validate_a(value:Float){  return value >0 }
+
+
+If no valid prop name could be found in the metadata parameters, convention may use the _`xxxx_textAfterUnderscore`_  as the prop name to link to.
+
+The compiler macro ensures any prop names (and their value parameter type) match with those in your `P` definition.
+
 ## Defining Methods and Computed properties
 
 Standard Haxe class local function declarations will be compiled as Vue `methods:` definitions.
