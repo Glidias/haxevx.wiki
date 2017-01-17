@@ -115,21 +115,45 @@ For using typedefs as Data, ensure all those fields are set beforehand as well..
 ### Reduced boilerplate and Lesser chances of mis-spellings
 Note that unlike regular VueJS, defining/listing every prop field manually in your Vue component definition isn't required in HaxeVX (unless you are defining a Dynamic data type for your props which will prevent the compile-time build macro from deriving fields). The compile-time build macro auto-detects the prop field names and their accompanying field-type signature in the `P` type  you supplied, and will reflect these props automatically in the codebase for VueJS to process. (Thus, the developer doesn't need to supply native js `type` settings per prop, since it's already done by the compile-time build macro.)
 
-However, if you need further customization, this is still a WIP as listed below.
+However, if you need further customization, there are various ways.
 
-### Setting up default prop values 
+Example via inline prop metadata in your `P` class/typedef:
 
-(Currently, you can define default values for props including the values in your optional `@:prop` settings metadata such as `@:prop(required:true,default:...)` before each field declaration in the `P` type (if using classes for `P`). 
-However, this method isn't very robust since only constant values are supported within metadata, which won't work in many "default" value cases. Furthermore, you might want to overwrite the default class settings with your own context-specific application in your Vue components instead. This `@:prop` spec is likely to be depreciated.
+	typedef CartProps = {
+		@:prop({required:true, "default":0}) var a:Float;
+		var b:Float;
+	}
 
-Additionally, typedefs cannot support metadata. 
+This will add additional property settings to the base prop settings per field.
 
-(TBD)  Likely, a `GetDefaultPropValues():P` Haxe Vue component class method within your should be overridden instead to focus only on reflecting the default values setup.
+Example via overrides:
+	
+	override function GetDefaultPropValues():CartProps {
+		return {
+			a:2,
+			b:4
+		};
+	}
 
-### Setting up default prop options  (TBD)
+	override function GetDefaultPropSettings():Dynamic<VcPropSetting> {
+		return {
+			a:{required:true},
+			//b:null	// Compiler produces "Null supplied. Ignored" warning.
+			// zz:{required:true}  // Compiler produces "Unknown prop" warning,
+		};
+	}
 
-Likely, a `GetDefaultPropSettings():Dynamic<VcPropSetting>`  Haxe VUe component  class method should be overridden instead to reflect custom settings to the HaxeVx compiler.
-Each `VcPropSetting`  is basically a subset typedef to the existing official Vue component prop settings. (eg. contains other api prop settings like "required", etc., but excludes `default` and `type`).  Compile-time macro checks are done to ensure each dynamic  `VCompPropSettings` field-name you defined, matches the field-names found in your `P` type.
+### Setting up default prop value overrides  `GetDefaultPropValues()`
+
+Just return a sample of the `P` data type.
+
+Technical note:  If you returned a single plain object in the function body without any other statements, inlining of property assignments will be performed to override the base prop settings. Otherwise, reflection and iteration will be executed to merge the prop settings. In this way, it's may be advantageous to use plain typedef for Props `P`, instead of classes.
+
+### Setting up default prop option overrides `GetDefaultPropSettings()`
+
+Each `VcPropSetting` is basically a subset typedef to the existing official Vue component prop settings. (eg. contains other api prop settings like `required`, `type` etc., but excludes `default`). You may also force-set the `type` to an array of types  via an array of Native JS extern or an array of `untyped __js__` to overwrite a `Dynamic` typed props and allow these props to be validated over multiple types similar to VueJS. 
+
+Technical note: If you returned a single plain object in the function body without any other statements, inlining of property assignments will be performed, and compile-time macro checks will be done to ensure each dynamic  `VCompPropSettings` field-name you defined, matches the field-names found in your `P` type. If the above inlining can't be performed, reflection and iteration will be executed to merge the prop settings.
 
 ## Defining Methods and Computed properties
 
