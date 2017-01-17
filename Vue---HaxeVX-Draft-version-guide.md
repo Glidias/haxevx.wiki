@@ -182,7 +182,7 @@ where the mock classes represent extended `VComponent` instances.
 
 ## Launching Vues in Vuex
 
-Generally, optional store (must be started beforehand), before starting the root Vue. Mock eg.
+Generally, optional store (should be started beforehand), before starting the root Vue. Mock eg.
 
 	// something = new App();   // instantiating component specs beforehand is also fine.
 	VxBoot.startStore( new AppStore() );  // AppStore is a VxStore
