@@ -184,8 +184,8 @@ where the mock classes represent extended `VComponent` instances.
 
 Generally, optional store (must be started beforehand), before starting the root Vue. Mock eg.
 
-        // something = new App();   // instantiating component specs beforehand is also fine.
+	// something = new App();   // instantiating component specs beforehand is also fine.
 	VxBoot.startStore( new AppStore() );  // AppStore is a VxStore
 	VxBoot.startVueWithRootComponent("#app", new App() );   
 
-As of now, this is the only documented method. On the roadmap, will include other (standalone) ways to launch Vuex without relying on VxBoot class.
+As of now, this is the only documented method. On the roadmap, will document/test other (standalone) ways to launch Vuex without relying on VxBoot class.
