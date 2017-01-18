@@ -167,9 +167,9 @@ Just declare a method with `@:propValidate` metadata. (Note the colon to indicat
 
 Below are some mock example formats of using the metadata to indicate validator functions. `name:` parameter or a plain string value can be used for the 1st parameter to indicate the prop name to watch. 
 
-	@:propValidate({name:"a"}) function a_Change(value:Float):Bool { return value >0 }
-	@:propValidate("a") function onA_Change(value:Float) {  return value >0 }
-	@:propValidate("a") function a_change(value:Float):Bool {  return value >0  }
+	@:propValidate({name:"a"}) function a_isValid(value:Float):Bool { return value >0 }
+	@:propValidate("a") function aValid(value:Float) {  return value >0 }
+	@:propValidate("a") function a_checkValidity(value:Float):Bool {  return value >0  }
 	@:propValidate() function validate_a(value:Float){  return value >0 }
 
 
