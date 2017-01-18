@@ -1,4 +1,4 @@
-#Vue - HaxeVX User Manual /specs
+#Vue - HaxeVX User Manual
 
 ## Creating a Haxe-based Vue Component class
 
