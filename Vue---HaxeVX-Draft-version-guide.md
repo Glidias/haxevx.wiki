@@ -193,7 +193,7 @@ Examples..
 	
 	// Methods
 	function addToCart(p:ProductInStore):Void {
-		actionDispatcher.addToCart(p);
+		actionDispatcher.addToCart(store, p);
 	}
 
 ## Defining Watchers
