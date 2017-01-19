@@ -9,13 +9,15 @@ to facilitate code build generation.
 
 IMutator/IAction
 -----------------
-Will generate internal `public static function _setInto(obj:Dynamic, namespace:String)`  // to inject into obj definition of mutators:{}/actions:{} respectively.
+Will generate internal :
+
+public static function _setInto(obj:Dynamic, namespace:String) // to inject into obj definition of mutators:{}/actions:{} respectively.
 
 IModule/IGetters
 ------------------
 Getters are defined as private static function format as below:
 
-`static function Get_getterName(state:T):? {  return state.blabhlabh }`
+	`static function Get_getterName(state:T):? {  return state.blabhlabh }`
 
 They can be defined in IModule classes or IGetters classes.
 
