@@ -17,7 +17,7 @@ IModule/IGetters
 ------------------
 Getters are defined as private static function format as below:
 
-	`static function Get_getterName(state:T):? {  return state.blabhlabh }`
+	static function Get_getterName(state:T):? {  return state.blabhlabh }
 
 They can be defined in IModule classes or IGetters classes.
 
