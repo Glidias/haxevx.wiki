@@ -25,6 +25,8 @@ They can be defined in IModule classes or IGetters classes.
 // For VxStore getter class  (ie. none-namespaced getter definitions under root store ), use marker interface:
 `IGetters<T>`  // which will generate Haxe `var getterName(default, never)` access. This will result in a literal direct`$store.getters.getterName` access at runtime.
 
+           public var blahblah(default, never):?
+
 // For modules under VxStore marked as `@:module`, use marker interface: `IModule<T>`
 
 which will generate:
