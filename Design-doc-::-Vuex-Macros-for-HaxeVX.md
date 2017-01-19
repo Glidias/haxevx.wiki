@@ -58,8 +58,8 @@ Internal initialization/injection functions will be generated for the following:
 
 		  
 	   // if got getters,  set up parameters over def with given namespace to static getter functions
-		d = {}; untyped this.getters = d;
-
+		d = {}; untyped this.getters = d; 
+		
 		untyped d[ns+"getterField"] = cls.Get_getterField;  // getters will be by default namespaced
 		// register globally to GetterCache or something?
 
@@ -79,9 +79,9 @@ Internal initialization/injection functions will be generated for the following:
 	   // ...
 
 		// if got mutators, set up parameters over def with given namespace 
-		d = {}; untyped this.mutators = d;
-		ClassOfMutator._setInto(d, ns); // to namespace or not namespace mutators? Default not namespaced unless got @:namespaced metadata on function build-field, or `nsMutators` is set to true (will be the case if module field is from 
-parent is marked as  `@:namespaced` ).  If left empty parameter, will be treated as "all" mutators + actions will be namespaced, otherwise can specify a string of "mutators" or "actions" to target 1 case specifically. eg. `@:namespaced ("mutators")`. 
+		d = {}; untyped this.mutators = d; ClassOfMutator._setInto(d, ns); // to namespace or not namespace mutators? Default not namespaced unless got @:namespaced metadata on function build-field, or `nsMutators` is set to true (will be the case if module field is from parent is marked as  `@:namespaced` ).  If left empty parameter, will be treated as "all" mutators + actions will be namespaced, otherwise can specify a string of "mutators" or "actions" to target 	1 case specifically. eg. `@:namespaced
+
+	("mutators")`. 
 	   // ...
 
 		 // if got actions, set up parameters over def with given namespace 
