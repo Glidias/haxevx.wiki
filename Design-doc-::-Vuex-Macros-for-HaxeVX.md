@@ -44,7 +44,7 @@ When you call `store.someModule.path.blahblah`, this will call method $store.som
 
 
 All IModule/VxStore
- ---------
+-----------------
  
 Internal initialization/injection functions will be generated for the following:
 
