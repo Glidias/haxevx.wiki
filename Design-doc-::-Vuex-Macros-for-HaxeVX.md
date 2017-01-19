@@ -20,20 +20,21 @@ Getters are defined as private static function format as below:
 They can be defined in IModule classes or IGetters classes.
 
 
-// For Root store getter classes  (ie. none-namespaced getter definitions under root store ), use marker interface:
+// For VxStore getter class  (ie. none-namespaced getter definitions under root store ), use marker interface:
 `IGetters<T>`  // which will generate Haxe `var getterName(default, never)` access. This will result in a literal direct`$store.getters.getterName` access at runtime.
 
-// For modules under Root store, (to support namespacing) use marker interface: `IModule<T>`
-a
-which will generate 
+// For modules under VxStore marked as `@:module`, use marker interface: `IModule<T>`
 
-var _:String; //  macro-generated field for namespace prefix reference of module.
+which will generate:
+
+	var _:String; //  macro-generated field for namespace prefix reference of module.
 
 Haxe getter fields with  get_ function call prop that performs namespaced getter request.
-function get_blahblah():? {  
-   return untyped this._stg[_+"blahblah"]; // "_stg is injected as store.getters, once nativeStore is created for "store".
-}
-public var blahblah(get, never):?
+
+	function get_blahblah():? {  
+	   return untyped this._stg[_+"blahblah"]; // "_stg is injected as store.getters, once nativeStore is created for "store".
+	}
+	public var blahblah(get, never):?
 
 When you call `store.someModule.path.blahblah`, this will call method $store.someModule.path.get_blahblah() at runtime. All namespacing is done behind the scenes already.
 
@@ -41,7 +42,7 @@ When you call `store.someModule.path.blahblah`, this will call method $store.som
 All IModule/VxStore
  ---------
  
- Internal initialization/injection functions will be generated for the following:
+Internal initialization/injection functions will be generated for the following:
 
 	// For IModule, namespace `ns` will be availble. For root VxStore, function is similar, but without the `ns` consideration (can treat is as empty string ""):
 	public function _Init(ns:String,  nsMutators:Bool, nsActions:Bool ) {
