@@ -48,7 +48,7 @@ All IModule/VxStore
  
 Internal initialization/injection functions will be generated for the following:
 
-	// For IModule, namespace `ns` will be availble. For root VxStore, function is similar, but without the `ns` consideration (can treat is as empty string ""):
+	// For IModule, namespace `ns` will be availble. For VxStore, function is similar, but without the `ns` consideration (can treat is as empty string ""):
 	public function _Init(ns:String,  nsMutators:Bool, nsActions:Bool ) {
 	   _ = ns;
 
