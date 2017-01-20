@@ -26,7 +26,7 @@ Within the class, your context-specific getters are declared as static functions
     }  	
 
     //   max 3 parameters by default for regular modules, it's assumed getters is refering to the root $store.getters
-    public static function Get_somethingsWhileRefering(state:{macro-checked against S}, getters:???, rootState:??) {
+    public static function Get_somethingsWhileReferingToRoot(state:{macro-checked against S}, getters:???, rootState:??) {
        
     }  	
 
