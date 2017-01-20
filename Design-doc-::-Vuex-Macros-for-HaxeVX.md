@@ -25,12 +25,14 @@ Within the class, your context-specific getters are declared as static functions
        
     }  	
 
-    //   max 3 parameters by default for regular modules, it's assumed getters is refering to the root $store.getters
+    //   max 3 parameters by default for regular modules, 
+    // it's assumed getters is refering to the root $store.getters
     public static function Get_somethingsWhileReferingToRoot(state:{macro-checked against S}, getters:???, rootState:??) {
        
     }  	
 
-    // but valid to have all 4 parameters if VModule/IModule class for module is explcitly marked as @:namespaced
+    // but valid to have all 4 parameters if VModule/IModule class for module 
+     //   is explcitly marked as @:namespaced
     public static function Get_somethingNamespaced(state:{macro-checked against S}, getters:{macro-generated anon typedef}, rootState:??, rootGetters:??) {
        
     }   	
@@ -73,7 +75,8 @@ examples:
 
     public function doSomethingComplex(context:IVxContext3<S,G?,RS?>, ?>payload:???) {}  	
 
-    // IVxContext4 is considered a valid declaration type if the IAction class is marked as @:namespaced.
+    // IVxContext4 is considered a valid declaration type
+       //  if the IAction class is marked as @:namespaced.
     public function doSomethingNamespaced(context:IVxContext4<S,G?,RS?,RG?>, ?>payload:???) { }   
 
 
@@ -92,7 +95,8 @@ IMutator/IAction
 -----------------
 Will generate internal :
 
-	public static function _setInto(obj:Dynamic, namespace:String) // to inject into obj definition of mutators:{}/actions:{} respectively.
+	// to inject into obj definition of mutators:
+	public static function _setInto(obj:Dynamic, namespace:String){}/actions:{} respectively.
 
 IModule/VModule
 ------------------
