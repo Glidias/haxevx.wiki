@@ -32,7 +32,7 @@ Within the class, your context-specific getters are declared as static functions
     // but valid to have all 4 parameters if VModule/IModule class is explcitly marked as @:namespaced
     public static function Get_somethingNamespaced(state:{macro-checked against S}, getters:???, rootState:??, rootGetters:??) {
        
-    }  	
+    }   	
 
 Type-limitation Caveats:
 
@@ -58,7 +58,7 @@ Within `IMutator<S>` classes
 Within `IAction<S>` classes
 ---------------------------
 
-- `IVxContext` is the base interface with the basic store 'commit' and 'dispatch' functions.
+- `IVxContext` is the base interface with the basic store `commit` and `dispatch` functions.
 - `IVxContext1 extends IVxContext` supports additional `S` type parameter for current context state.
 - `IVxContext2 extends IVxContext1` supports additional `G` type parameter for currenct context getters (if `@:namespaced`) or it'll refer to the root store getters (if not `@:namespaced`).
 - `IVxContext3 extends IVxContext2` supports additional `RS` type parameter for root state.
@@ -73,14 +73,14 @@ Within `IAction<S>` classes
         
     }  	
 
-    public static function doSomethingComplex(context:IVxContext3<S,G?,RS?>, ?>payload:???) {
+    public static function doSomethingComplex(context:IVxContext3<S,G,RS>, ?>payload:???) {
         
     }  	
 
     // IVxContext4 is considered a valid declaration type if the IAction class is marked as @:namespaced.
-    public function doSomethingNamespaced(context:IVxContext4<S,G?,RS?,RG?>, ?>payload:???) {
+    public function doSomethingNamespaced(context:IVxContext4<S,G,RS,RG>, ?>payload:???) {
         
-    }  
+    }   
 
 Type-limitation Caveats:
 
