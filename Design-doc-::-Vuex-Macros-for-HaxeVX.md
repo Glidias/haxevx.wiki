@@ -40,7 +40,7 @@ In various cases, 2nd, 3rd and 4th parameters... getters, rootState and rootGett
 
 However for 2nd parameter getters, if IModule/VModule local class context has `@:namespaced` metadata (a recent Vuex feature with namespaced modules...), type-completion can still be done by macro as the module will always be registered as a native Vuex namespaced module, so the Getter type fields can be dynamically derived based on the current local module class context itself. However, this will only work for getter functions declared within the IModule/VModule class itself. 
 
-Modules classes with `@:namespaced` metadata can `@:getter` class-based field add-ons for the getter methods (HaxeVX only feature..), but these fields will not be found in 2nd parameter of "getters".
+Modules classes with `@:namespaced` metadata can include `@:getter` class-based fields to add additional getter methods (HaxeVX only feature..), but the matching getter fields will not be found in 2nd parameter of "getters"s.
 
 If you annotate your IModule/VModule class with `@:root`, the class is deemed ONLY to be allowed to be used under a given VxStore as a set of pure getter functions only (for `$store.getters`), and will not work as a Vuex module!
 All other metadata like `@:namespaced`, `@:module`, `@:mutator` `@:getter`, `@:action` are disallowed and no longer applicable. Your getter functions can only accept 2 parameters at the most, but the 2nd parameter will always be typed to `this` class (ie. the current local class context).
