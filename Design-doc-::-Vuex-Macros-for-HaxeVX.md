@@ -29,7 +29,7 @@ Within the class, your context-specific getters are declared as static functions
        
     }  	
 
-    // but valid to have all 4 parameters if VModule/IModule class is explcitly marked as @:namespaced
+    // but valid to have all 4 parameters if VModule/IModule class for module is explcitly marked as @:namespaced
     public static function Get_somethingNamespaced(state:{macro-checked against S}, getters:{macro-generated anon typedef}, rootState:??, rootGetters:??) {
        
     }   	
