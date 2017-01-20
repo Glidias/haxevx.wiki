@@ -117,10 +117,10 @@ or
 But if not annoated as `@:root` store getter class, it's assumed there'll be module namespacing involved. So, the following will be generated.
 
 	
-	function get_blahblah():? {  
-	   return untyped this._stg[_+"blahblah"]; // "_stg is injected as store.getters, once nativeStore is created for "store".
+	function get_getterName():? {  
+	   return untyped this._stg[_+"getterName"]; // "_stg is injected as store.getters, once nativeStore is created for "store".
 	}
-	public var blahblah(get, never):?
+	public var getterName(get, never):?
 
 together with:
 
@@ -129,7 +129,7 @@ together with:
 
 The Haxe getter fields with  get_ function calls will perform namespaced getter request using `_` namespace reference and locally injected native Vuex `$store.getters`.
 	
-When you call `store.someModule.path.blahblah`, this will call method `this.$store.someModule.path.get_blahblah()` at runtime. All namespacing is done behind the scenes already.
+When you call `store.someModule.path.getterName`, this will call method `this.$store.someModule.path.get_getterName()` at runtime. All namespacing is done behind the scenes already.
 
 
 
