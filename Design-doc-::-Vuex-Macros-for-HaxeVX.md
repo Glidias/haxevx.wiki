@@ -10,7 +10,7 @@ However, due to the dynamic nature of Vuex applications, not everything can be t
 In those cases: RTTI (Run-time type information) scaffolding has to be done. These are recursively scanned type-checks made during app-initialization/module registration to ensure the types you defined in Haxe are correctly assumed within the current runtime application context. Because RTTI will bloat your code and add additional runtime processes (module tree scanning) during initialization of Vuex store/modules, such type-checkings will only be done if you compile HaxeVx with -D vue_rtti flag turned on. This is done mainly during a test-run of app only, and not meant to be deployed in actual production.
 
 
-Within IModule<S>/VModule<S>, 
+Within `IModule<S>/VModule<S>`
 -----------------------------------------
 Used for getters within modules or store getters classes.
 
@@ -47,7 +47,7 @@ All other metadata like `@:namespaced`, `@:module`, `@:mutator` `@:getter`, `@:a
 
 
 
-Within IMutator<S> classes
+Within `IMutator<S>` classes
 ---------------------------
 
     public function setSomething(state:{macro-checked against S}, ?>payload??) {
@@ -55,7 +55,7 @@ Within IMutator<S> classes
     }  	
 
 
-Within IAction<S> classes
+Within `IAction<S>` classes
 ---------------------------
 
 IVxContext is the base interface with the basic store 'commit' and 'dispatch' functions.
