@@ -64,23 +64,17 @@ Within `IAction<S>` classes
 - `IVxContext3 extends IVxContext2` supports additional `RS` type parameter for root state.
 - `IVxContext4 extends IVxContext3` supports additional `RG` type parameter for root getters. Only allowed in  `@:namespaced` modules.
 
+examples:
 
-    public static function doSomethingVerySimple(context:IVxContext, ?>payload:???) {
-        
-    }  	
+    public static function doSomethingVerySimple(context:IVxContext, ?>payload:???) {}  	
 
-    public static function doSomethingReferCurState(context:IVxContext3<S>, ?>payload:???) {
-        
-    }  	
+    public static function doSomethingReferCurState(context:IVxContext3<S>, ?>payload:???) { }  	
 
-    public static function doSomethingComplex(context:IVxContext3<S,G,RS>, ?>payload:???) {
-        
-    }  	
+    public static function doSomethingComplex(context:IVxContext3<S,G,RS>, ?>payload:???) {}  	
 
     // IVxContext4 is considered a valid declaration type if the IAction class is marked as @:namespaced.
-    public function doSomethingNamespaced(context:IVxContext4<S,G,RS,RG>, ?>payload:???) {
-        
-    }   
+    public function doSomethingNamespaced(context:IVxContext4<S,G,RS,RG>, ?>payload:???) { }   
+
 
 Type-limitation Caveats:
 
