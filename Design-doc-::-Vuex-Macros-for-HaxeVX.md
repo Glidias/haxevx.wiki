@@ -4,7 +4,7 @@ NOTE: This is a design doc of mocked-up/proposed features, and may not fully ref
 
 HaxeVx for Vuex :: Interfaces that generate types and validates classes  by macro:
 
-For functions with arguments enclosed with {}, type signatures should be manually left out in function arguments, so that macro will inject in specific types manually (typing it out manually is possible but will be checked against expected types, anyway)
+In pseudo code examples, for functions with arguments enclosed with {}, type signatures should be manually left out in function arguments, so that macro will inject in specific types manually (typing it out manually is possible but will be checked against expected types, anyway)
 
 However, due to the dynamic and flexible nature of Vuex applications, not everything can (or should be)  typed-checked at compile time, especially if you include modules into a Vuex store, or modules within moduless.
 
