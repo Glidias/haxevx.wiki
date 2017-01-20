@@ -78,9 +78,7 @@ examples:
 
     // IVxContext4 is considered a valid declaration type if
     // the IAction class is marked as @:namespaced.
-       // When @:namespaced, rootContext:IVxContext can also be provided if
-       // you somehow need to dispatch/commit via root context
-    public function doSomethingNamespaced(context:IVxContext4<S,G?,RS?,RG?>, ?>payload:???, rootContext:IVxContext ) { }   
+    public function doSomethingNamespaced(context:IVxContext4<S,G?,RS?,RG?>, ?>payload:???) { }   
 
 
 Type-limitation Caveats:
