@@ -6,7 +6,7 @@ HaxeVx for Vuex :: Interfaces that generate types and validates classes  by macr
 
 In pseudo code examples, for functions with arguments enclosed with {}, type signatures should be manually left out in function arguments, so that macro will inject in specific types manually (typing it out manually is possible but will be checked against expected types, anyway)
 
-However, due to the dynamic and flexible nature of Vuex applications, not everything can (or should be)  typed-checked at compile time, especially if you include modules into a Vuex store, or modules within moduless.
+However, due to the dynamic and flexible nature of Vuex applications, not everything can (or should be)  typed-checked at compile time, especially if you include modules into a Vuex store, or modules within modules.
 
 In those cases: RTTI (Run-time type information) scaffolding has to be done. These are recursively scanned type-checks made during app-initialization/module registration to ensure the types you defined in Haxe are correctly assumed within the current runtime application context. Because RTTI will bloat your code and add additional runtime processes (module tree scanning) during initialization of Vuex store/modules, such type-checkings will only be done if you compile HaxeVx with `-D vue_rtti` flag turned on. This is done mainly during a test-run of app only, and not meant to be deployed in actual production.
 
