@@ -132,10 +132,12 @@ All IModule/VModule/VxStore
  
 Internal initialization/injection functions will be generated for the following:
 
-For IModule/VModule, namespace `ns` will be availble. For VxStore, function is similar, but without the `ns` consideration (can treat is as empty string "")..
+For IModule/VModule, namespace `ns` will be availble. For VxStore or IModule/VModule using `@:namespaced` class annotation to indicate using Vuex style of namespacing, function is similar, but without the `ns` consideration (can treat is as empty string "" when passed into various `_SetInto` methods or prepended into strings)..
 
 	public function _Init(ns:String,  nsMutators:Bool, nsActions:Bool ) {
 	   _ = ns;
+
+          var useNS:String = gotLocalClassMetadata("@:namespaced") ? "" :  ns;
 
 		var d;
 		var cls:Dynamic = ThisClass;
@@ -145,7 +147,7 @@ For IModule/VModule, namespace `ns` will be availble. For VxStore, function is s
 	   // if got getters,  set up parameters over def with given namespace to static getter functions
 		d = {}; untyped this.getters = d; 
 		
-		untyped d[ns+"getterField"] = cls.Get_getterField;  // getters will be by default namespaced
+		untyped d[useNS+"getterField"] = cls.Get_getterField;  // getters will be by default namespaced
 		// register globally to GetterCache or something?
 
 
@@ -162,13 +164,13 @@ For IModule/VModule, namespace `ns` will be availble. For VxStore, function is s
 
 		// if got mutators, set up parameters over def with given namespace 
 		d = {}; untyped this.mutators = d; 
-		ClassOfMutator._setInto(d, ns); // to namespace or not namespace mutators? Depends on function parameters passed in from macro code, or whether the current module class has `@:namespaced` annotation.
+		ClassOfMutator._setInto(d, useNS); // to namespace or not namespace mutators? Depends on function parameters passed in from macro code
 
 	   // ...
 
 		 // if got actions, set up parameters over def with given namespace 
 		d = {}; untyped this.actions = d;
-		ClassOfAction._setInto(d, ns); // to namespace or not namespace action? Same as described above.
+		ClassOfAction._setInto(d, useNS); // to namespace or not namespace action? Same as described above.
 	   // ...
 
 		// if got modules, set up parameters over def with given namespace 
