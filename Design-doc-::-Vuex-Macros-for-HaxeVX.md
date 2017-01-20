@@ -187,6 +187,12 @@ For IModule/VModule, namespace `ns` will be availble. For VxStore, function is s
 	  untyped this._stg = nativeStoreGetter;
 	}
 
+Module Namespaced Actions/Mutators:
+------------------------------------
+
+Recorded namespace of module can be easily accessed from with underscore property of module, like `store.someModule.aModule.bModule._`, etc.
+
+Namespace can be used as last parameter in macro-generated inline `(Action/Mutator instance)._commitStr(store, {?payload:?}, useNamespace:Bool=false, namespace:String=""})` function. This allows you to commit mutations or dispatch  actions with module namespaces in a strict typed manner elegantly. (eg. `(Action/Mutator instance)._commitStr(store, true, store.someModule.aModule.bModule._)`  ), and is good for specifically targeting mutations/actions that will definitely only affect a certain module.
 
 ## Post-Vuex.Store instantiation dependency injection. (only 2 things required..)
 
@@ -205,11 +211,3 @@ Of course, more runtime checks will be done in development mode:
 
 - All mutators/action classes will be regsitered as singletons when initializing VxStore as well during _Init of VxStore and it's  modules recursively.
 - Component requesting mutators/action classes via @:mutator/@:action metadata will attempt to request for singleton, and will show a warning if singleton not found in registry. 
-
-
-Module Namespaced Actions/Mutators:
-------------------------------------
-
-Recorded namespace of module can be easily accessed from with underscore property of module, like `store.someModule.aModule.bModule._`, etc.
-
-Namespace can be used as last parameter in macro-generated inline `(Action/Mutator instance)._commitStr(store, {?payload:?}, useNamespace:Bool=false, namespace:String=""})` function. This allows you to commit mutations or dispatch  actions with module namespaces in a strict typed manner elegantly. (eg. `(Action/Mutator instance)._commitStr(store, true, store.someModule.aModule.bModule._)`  ), and is good for specifically targeting mutations/actions that will definitely only affect a certain module.
