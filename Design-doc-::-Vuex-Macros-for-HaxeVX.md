@@ -122,7 +122,7 @@ But if not annoated as `@:root` store getter class, it's assumed there'll be mod
 
 together with:
 
-	public var _:String; //  macro-generated field for namespace prefix reference of module.
+	public var _(default,never):String; //  macro-generated field for namespace prefix reference of module.
 
 
 The Haxe getter fields with  get_ function calls will perform namespaced getter request using `_` namespace reference and locally injected native Vuex `$store.getters`.
