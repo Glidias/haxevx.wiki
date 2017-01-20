@@ -89,7 +89,7 @@ As of now, I don't intend to have the compiler check whether you made an express
 
 An alternative to Vuex getters:
 
-For `getters` types, an alternative approach for Haxe is to simply call ANY class's static Getter functions for Haxe and pass in the relavant state parameter.  In fact, doing so might  yield better performance (particular if the static functions are inlined) instead of relying on the  dynamic ES5 getter approach from Vuex getters. 
+For `getters` `G`/`RG` types , an alternative approach for Haxe is to simply call ANY class's static Getter functions for Haxe and pass in the relavant state parameter.  In fact, doing so might  yield better performance (particular if the static functions are inlined) instead of relying on the  dynamic ES5 getter approach from Vuex getters. In fact, why do we really need dynamically registered Vuex-style getters anyway in a Haxe environment, when you already have static inlinable class functions?
 
 _____________
 
