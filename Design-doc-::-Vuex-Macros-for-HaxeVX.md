@@ -72,7 +72,7 @@ examples:
 
     public function doSomethingVerySimple(context:IVxContext, ?>payload:???) {}  	
 
-    public function doSomethingReferCurState(context:IVxContext3<S>, ?>payload:???) { }  	
+    public function doSomethingReferCurState(context:IVxContext1<S>, ?>payload:???) { }  	
 
     public function doSomethingComplex(context:IVxContext3<S,G?,RS?>, ?>payload:???) {}  	
 
