@@ -127,7 +127,7 @@ together with:
 
 The Haxe getter fields with  get_ function calls will perform namespaced getter request using `_` namespace reference and locally injected native Vuex `$store.getters`.
 	
-When you call `store.someModule.path.blahblah`, this will call method `$store.someModule.path.get_blahblah()` at runtime. All namespacing is done behind the scenes already.
+When you call `store.someModule.path.blahblah`, this will call method `this.$store.someModule.path.get_blahblah()` at runtime. All namespacing is done behind the scenes already.
 
 
 
