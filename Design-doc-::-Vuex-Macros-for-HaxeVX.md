@@ -37,6 +37,8 @@ Within the class, your context-specific getters are declared as static functions
        
     }   	
 
+Such static functions can be public as well in order to be used in other contexts. Furthermore, you can also declare them as `inline`.
+
 Type-limitation Caveats:
 
 In various cases, 2nd, 3rd and 4th parameters... getters, rootState and rootGetters cannot be explicitly type-checked to anything else at compile-time, due to the way modules are dynamically initialized in Vuex. (rootState and rootGetters appear to be impossible to detect at compile-time, for obvious reasons...). Use RTTI scafolding instead to be able to check that your assumed types are wired correctly.
@@ -47,7 +49,6 @@ Modules classes with `@:namespaced` metadata can include external `@:getter` cla
 
 If you annotate your IModule/VModule class with `@:root`, the class is deemed ONLY to be allowed to be used under a given VxStore as a set of pure getter functions only (for `$store.getters`), and will not work as a Vuex module!
 All other metadata like `@:namespaced`, `@:module`, `@:mutator` `@:getter`, `@:action` are disallowed and no longer applicable. Your getter functions can only accept 2 parameters at the most, but the 2nd parameter will always be typed to `this` class (ie. the current local class context).
-
 
 
 Within `IMutator<S>` classes
@@ -86,6 +87,9 @@ Type-limitation Caveats:
 
 As of now, I don't intend to have the compiler check whether you made an expression that sets something on a `context.state` or `context.rootState`. Only Vuex in runtime dev mode will be able to detect this if you accidentally mutated the state while running an action handler, ie. you should commit mutations instead. Technically, it may be possible (but RATHER hard) for the compiler AST macro to detect if you "accidentally" set something on `context.state=`/`context.rootState=`, espcially if you do so through other var declarations so the expression can't be detected explicitly? Anyone up for such a challenge?
 
+An alternative to Vuex getters:
+
+For `getters` types, an alternative approach for Haxe is to simply call ANY class's static Getter functions for Haxe and pass in the relavant state parameter.  In fact, doing so might  yield better performance (particular if the static functions are inlined) instead of relying on the  dynamic ES5 getter approach from Vuex getters. 
 
 _____________
 
