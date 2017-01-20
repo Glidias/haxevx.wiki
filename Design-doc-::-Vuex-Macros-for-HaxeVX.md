@@ -13,7 +13,7 @@ In those cases: RTTI (Run-time type information) scaffolding has to be done. The
 
 Within `IModule<S>/VModule<S>`
 -----------------------------------------
-The naming of this interface/boiler-class is a misnomer. Because in HaxeVX, is is both used to define a set of getters (via `Get_...` static function declarations), or anything else ( `@:mutator`, `@:action`, `@:module`, etc. ) if it's a Vuex module definition.
+The naming of this interface/boiler-class is a misnomer. Because in HaxeVX, is is both used to define a set of vuex getters (via `Get_...` static function declarations), or anything else ( `@:mutator`, `@:action`, `@:module`, etc. ) if it's a vuex module definition.
 
 `S`: The local state type
 
