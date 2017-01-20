@@ -95,8 +95,8 @@ IMutator/IAction
 -----------------
 Will generate internal :
 
-	// to inject into obj definition of mutators:
-	public static function _setInto(obj:Dynamic, namespace:String){}/actions:{} respectively.
+	// to inject into obj definition of mutators/actions:{} respectively:
+	public static function _setInto(obj:Dynamic, namespace:String){}
 
 IModule/VModule
 ------------------
