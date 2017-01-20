@@ -47,7 +47,7 @@ However for 2nd parameter getters, if IModule/VModule local class context has `@
 
 Modules classes with `@:namespaced` metadata can include external `@:getter` class-based fields to add additional getter methods (HaxeVX only feature..), but the matching getter fields will not be found in 2nd function parameter of "getters" (ie. no type-hinting, due to field name string naming convention (illegal var characters) that won't play nice with the Haxe compiler. Note that this limitation might change in the future, but for now, it is what is.).
 
-If you annotate your IModule/VModule class with `@:root`, the class is deemed ONLY to be allowed to be used under a given VxStore as a set of pure getter functions only (for `$store.getters`), and will not work as a Vuex module!
+If you annotate your IModule/VModule class with `@:root`, the class is deemed ONLY to be allowed to be used under a given VxStore as a set of pure getter functions only (for `$store.getters`), and will not work as a Vuex module! So, if you declare a `@:module var moduleName:SomeGetters` while SomeGetters is annotated with `@:root`, you will get a compile-time error!
 All other metadata like `@:namespaced`, `@:module`, `@:mutator` `@:getter`, `@:action` are disallowed and no longer applicable. Your getter functions can only accept 2 parameters at the most, but the 2nd parameter will always be typed to `this` class (ie. the current local class context), so you get full typehinting with the 2nd parameter for `@:root` annotated `IModule/VModule` classes.
 
 
