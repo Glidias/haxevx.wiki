@@ -80,9 +80,7 @@ Type-limitation Caveats:
 
 `G`, `RS`, and `RG` cannot be explicitly typed-checked to anything at compile-time. Use RTTI scaffolding to validate you are coding against the correctly assumed types.
 
-As of now, I don't intend to have the compiler check whether you made an expression that sets something on a `context.state` or `context.rootState`. 
-(Only Vuex in runtime dev mode will be able to detect this if you accidentally mutated the state while running an action handler, ie. you should commit mutations instead).
-Technically, it may be possible (but RATHER hard) for the compiler AST macro to detect if you "accidentally" set something on `context.state=`/`context.rootState=`, espcially if you do so through other var declarations so the expression can't be detected explicitly? Anyone up for such a challenge?
+As of now, I don't intend to have the compiler check whether you made an expression that sets something on a `context.state` or `context.rootState`. Only Vuex in runtime dev mode will be able to detect this if you accidentally mutated the state while running an action handler, ie. you should commit mutations instead. Technically, it may be possible (but RATHER hard) for the compiler AST macro to detect if you "accidentally" set something on `context.state=`/`context.rootState=`, espcially if you do so through other var declarations so the expression can't be detected explicitly? Anyone up for such a challenge?
 
 
 _____________
