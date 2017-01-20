@@ -14,7 +14,7 @@ Within `IModule<S>/VModule<S>`
 -----------------------------------------
 Used for getters within modules or store getters classes.
 
-S: The local state type
+`S`: The local state type
 
 Within the class, your context-specific getters are declared as static functions to retrieve given value from state parameter.
 
