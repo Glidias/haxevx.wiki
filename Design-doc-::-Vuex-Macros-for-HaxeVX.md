@@ -58,11 +58,11 @@ Within `IMutator<S>` classes
 Within `IAction<S>` classes
 ---------------------------
 
-IVxContext is the base interface with the basic store 'commit' and 'dispatch' functions.
-IVxContext1 extends IVxContext supports additional `S` type parameter for current context state.
-IVxContext2 extends IVxContext1 supports additional `G` type parameter for currenct context getters (if `@:namespaced`) or it'll refer to the root store getters (if not `@:namespaced`).
-IVxContext3 extends IVxContext2 supports additional `RS` type parameter for root state.
-IVxContext4 extends IVxContext3 supports additional `RG` type parameter for root getters. Only allowed in  `@:namespaced` modules.
+- IVxContext is the base interface with the basic store 'commit' and 'dispatch' functions.
+- IVxContext1 extends IVxContext supports additional `S` type parameter for current context state.
+- IVxContext2 extends IVxContext1 supports additional `G` type parameter for currenct context getters (if `@:namespaced`) or it'll refer to the root store getters (if not `@:namespaced`).
+- IVxContext3 extends IVxContext2 supports additional `RS` type parameter for root state.
+- IVxContext4 extends IVxContext3 supports additional `RG` type parameter for root getters. Only allowed in  `@:namespaced` modules.
 
 
     public static function doSomethingVerySimple(context:IVxContext, ?>payload:???) {
