@@ -188,15 +188,20 @@ For IModule/VModule, namespace `ns` will be availble. For VxStore, function is s
 	}
 
 
-Post-Vuex.Store instantiation dependency injection. (only 2 things required..)
+## Post-Vuex.Store instantiation dependency injection. (only 2 things required..)
+
+By default, the intention is to keep HaxeVx+Vuex runtime initialization to the minimum in production/deployment mode.
+
+These are the only 2 processes required:
 
 1. Once native Vuex.Store is created from Store definition instance, run through list of required getters instances and set up the getterInstances_InjNative(nativeStore.getters).  This will inject the native store.getters reference as a  `this._stg` property.
 2. Also, inject modules from Store definition instance into Native store, so module getter helper  methods can be accessed from Native store itself.
 
-
+Note that if you dynamically register a module, something like Step 1-2 would  happen as well to link those modules up.
 
 Debug/development mode (ie. non-production compile):
 --------------------------
+Of course, more runtime checks will be done in development mode:
 
 - All mutators/action classes will be regsitered as singletons when initializing VxStore as well during _Init of VxStore and it's  modules recursively.
 - Component requesting mutators/action classes via @:mutator/@:action metadata will attempt to request for singleton, and will show a warning if singleton not found in registry. 
