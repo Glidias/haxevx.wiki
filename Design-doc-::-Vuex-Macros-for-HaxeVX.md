@@ -121,9 +121,9 @@ together with:
 	public var _:String; //  macro-generated field for namespace prefix reference of module.
 
 
-The Haxe getter fields with  get_ function call prop will performs namespaced getter request using `_` namespace reference and locally injected native Vuex `$store.getters`.
+The Haxe getter fields with  get_ function calls will perform namespaced getter request using `_` namespace reference and locally injected native Vuex `$store.getters`.
 	
-When you call `store.someModule.path.blahblah`, this will call method $store.someModule.path.get_blahblah() at runtime. All namespacing is done behind the scenes already.
+When you call `store.someModule.path.blahblah`, this will call method `$store.someModule.path.get_blahblah()` at runtime. All namespacing is done behind the scenes already.
 
 
 
