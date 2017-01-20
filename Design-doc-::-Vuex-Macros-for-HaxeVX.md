@@ -106,6 +106,10 @@ All getters are are defined as private static function format as below:
 
 	static function Get_getterName(state:T):? {  return state.blabhlabh }
 
+or
+
+	@:get("getterName") static function someGetterOf(state:T):? {  return state.blabhlabh }
+
 `@:root` annotated IModule/VModule classes  will generate the following fields by macro:
 
 	public var getterName(default, never):?
