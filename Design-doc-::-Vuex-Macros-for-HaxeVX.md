@@ -211,8 +211,8 @@ By default, the intention is to keep HaxeVx+Vuex runtime initialization to the m
 
 These are the only 2 processes required:
 
-1. Once native Vuex.Store is created from Store definition instance, run and clear through linear stack of required getters instances and set up the getterInstances_InjNative(nativeStore.getters).  This will inject the native store.getters reference as a  `this._stg` property. 
-2. Also, inject modules from Store definition instance into Native store, so module getter helper methods and namespace helper `_` variables can be accessed from Native store itself.
+1. Once native Vuex.Store is created from `VxStore` definition instance, run and clear through linear stack of required getters instances and set up the getterInstances_InjNative(nativeStore.getters).  This will inject the native store.getters reference as a  `this._stg` property. 
+2. Also, inject modules from `VxStore` definition instance into native Vuex store instance, so module getter helper methods and  helper `_` namespace variables can be accessed from the native Vuex store itself.
 
 Note that if you dynamically register a module, something like Step 1-2 would  happen as well to link those modules up.
 
