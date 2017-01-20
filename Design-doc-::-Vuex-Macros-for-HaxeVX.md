@@ -161,9 +161,9 @@ For IModule/VModule, namespace `ns` will be availble. For VxStore, function is s
 	   // ...
 
 		// if got mutators, set up parameters over def with given namespace 
-		d = {}; untyped this.mutators = d; ClassOfMutator._setInto(d, ns);
+		d = {}; untyped this.mutators = d; 
+		ClassOfMutator._setInto(d, ns); // to namespace or not namespace mutators? Depends on function parameters passed in from macro code, or whether the current module class has `@:namespaced` annotation.
 
-	("mutators")`. 
 	   // ...
 
 		 // if got actions, set up parameters over def with given namespace 
