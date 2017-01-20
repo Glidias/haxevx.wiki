@@ -1,5 +1,6 @@
 Design doc: How Vuex store/modules macro-generation work?
 -----------------------------------------------
+NOTE: This is a design doc of mocked-up/proposed features, and may not fully reflect the current state of Vuex in HaxeVx.
 
 HaxeVx for Vuex :: Interfaces that generate types and validates classes  by macro:
 
@@ -7,7 +8,7 @@ For functions with arguments enclosed with {}, type signatures should be manuall
 
 However, due to the dynamic and flexible nature of Vuex applications, not everything can (or should be)  typed-checked at compile time, especially if you include modules into a Vuex store, or modules within moduless.
 
-In those cases: RTTI (Run-time type information) scaffolding has to be done. These are recursively scanned type-checks made during app-initialization/module registration to ensure the types you defined in Haxe are correctly assumed within the current runtime application context. Because RTTI will bloat your code and add additional runtime processes (module tree scanning) during initialization of Vuex store/modules, such type-checkings will only be done if you compile HaxeVx with -D vue_rtti flag turned on. This is done mainly during a test-run of app only, and not meant to be deployed in actual production.
+In those cases: RTTI (Run-time type information) scaffolding has to be done. These are recursively scanned type-checks made during app-initialization/module registration to ensure the types you defined in Haxe are correctly assumed within the current runtime application context. Because RTTI will bloat your code and add additional runtime processes (module tree scanning) during initialization of Vuex store/modules, such type-checkings will only be done if you compile HaxeVx with `-D vue_rtti` flag turned on. This is done mainly during a test-run of app only, and not meant to be deployed in actual production.
 
 
 Within `IModule<S>/VModule<S>`
