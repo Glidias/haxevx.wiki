@@ -36,7 +36,7 @@ Within the class, your context-specific getters are declared as static functions
 
 Type-limitation Caveats:
 
-By default, 2nd, 3rd and 4th parameters... getters, rootState and rootGetters cannot be explicitly type-checked to anything else at compile-time, due to the way modules are dynamically initialized in Vuex. Use RTTI scafolding instead to be able to check that your assumed types are wired correctly.
+In various cases, 2nd, 3rd and 4th parameters... getters, rootState and rootGetters cannot be explicitly type-checked to anything else at compile-time, due to the way modules are dynamically initialized in Vuex. (rootState and rootGetters appear to be impossible to detect at compile-time, for obvious reasons...). Use RTTI scafolding instead to be able to check that your assumed types are wired correctly.
 
 However for 2nd parameter getters, if IModule/VModule local class context has `@:namespaced` metadata (a recent Vuex feature with namespaced modules...), type-completion can still be done by macro as the module will always be registered as a native Vuex namespaced module, so the Getter type fields can be dynamically derived based on the current local module class context itself. However, this will only work for getter functions declared within the IModule/VModule class itself. 
 
