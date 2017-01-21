@@ -10,7 +10,11 @@ For class/interface type-parameters (those in capitalized letters) that are non-
 
 Within `IModule<S,RS>/VModule<S,RS>`
 -----------------------------------------
+An IModules class includes a compile-time macro that consolidates any relavant static class methods as getter functions for Vuex, including it's `state` reference and any other annotated fields for `@:mutator`, `@:action` `@:module`, etc..
+
 Note that `VModule` is simply a bare-bones boilerplate class that implements `IModule`.
+
+Required type parameters:
 
 - `S`: The local state type
 - `RS`: The root state type
@@ -54,6 +58,9 @@ Type limitation caveats:
 
 Within `IGetters<S, RS>` classes
 --------------------------------
+An IGetter class includes a compile-time macro that consolidates all it's  static class methods as getter functions for Vuex.
+
+Required type parameters:
 
 - `S`: The local state type
 - `RS`: The root state type
@@ -62,6 +69,11 @@ The static Getter functions are defined in similar format to IModule/VModule. On
 
 Within `IMutator<S>` classes
 ------------------------------
+An IMutatorclass includes a compile-time macro that consolidates any relavant static class methods as mutator function handlers for Vuex.
+
+Required type parameters:
+
+- `S`: The local state type
 
     public function setSomething(state:{macro-checked against S}, ?>payload??) {
        
@@ -70,10 +82,11 @@ Within `IMutator<S>` classes
 
 Within `IAction<S, RS>` classes
 ---------------------------
+An IAction class includes a compile-time macro that consolidates all it's local methods as action handlers for Vuex, and auto-generates the matching helper public inline functions to dispatch the given actions.
 
 - `IVxContext` is the base interface with the basic store `commit` and `dispatch` functions.
 - `IVxContext1 extends IVxContext` supports additional `S` type parameter for current context state.
-- `IVxContext2 extends IVxContext1` supports additional `G` type parameter for current context getters, which might refer to the current module's getters if the module registered with `namespaced:true`, or root getters if the module isn't namespaced (by default).
+- `IVxContext2 extends IVxContext1` supports additional `G` type parameter for current context getters, which might refer to the current module's getters if the module registering this action instance is using `namespaced:true` option, or root getters if the module isn't namespaced (by default).
 - `IVxContext3 extends IVxContext2` supports additional `RS` type parameter for root state.
 - `IVxContext4 extends IVxContext3` supports additional `RG` type parameter for root getters. 
 
