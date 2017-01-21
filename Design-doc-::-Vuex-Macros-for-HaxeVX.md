@@ -267,23 +267,25 @@ For IModule/VModule, namespace `ns` will be availble. For VxStore or IModule/VMo
 	  untyped this._stg = nativeStoreGetter;
 	}
 
-Module Namespaced Actions/Mutators:
-------------------------------------
+(HaxeVx only feature) Module Namespaced Actions/Mutator/Getters:
+--------------------------------------------------
+This feature is only available in HaxeVx, and not in regular Vuex ie. the ability to access modules' namespaces and getters directly from the given store reference while coding within components, with full strict-typed Intellisense.
 
-Recorded namespace of module can be easily accessed from with underscore property of module, like `store.someModule.aModule.bModule._`, etc.
+A module getter can be quickly accessed from store via something like `store.someModule.aModule.bModule.getterName`.
+
+Likewise, it's recorded namespace of module can be easily accessed with underscore property of module, like `store.someModule.aModule.bModule._`.
 
 Namespace can be used as last parameter in macro-generated inline `(Action/Mutator reference)._commitStr(store, {?payload:?}, useNamespace:Bool=false, namespace:String=""})` function. This allows you to commit mutations or dispatch  actions with module namespaces in a strict typed manner elegantly. (eg. `(Action/Mutator reference)._commitStr(store, true, store.someModule.aModule.bModule._)`  ), and is good for specifically targeting mutations/actions that will definitely only affect a certain module. Also note that due to Haxe inlining, the `(Action/Mutator reference)` can also be null, it won't matter anyway as no instance function is actually called anyway.
 
-## Post-Vuex.Store instantiation dependency injection. (only 2 things required..)
+## Post-Vuex.Store instantiation dependency injection. 
 
-By default, the intention is to keep HaxeVx+Vuex runtime initialization to the minimum in production/deployment mode.
+By default, the intention is to keep HaxeVx+Vuex runtime initialization to the minimum in production/deployment mode. But with the HaxeVx-only features mentioned above, 
+these are the only 2 additional post-construct processes required :
 
-These are the only 2 processes required:
-
-1. Once native Vuex.Store is created from `VxStore` definition instance, run through Module tree (if any modules are registered), and call their InjNative(nativeStore.getters).  This will inject the native store.getters reference as a  `this._stg` property. 
+1. Once native Vuex.Store is created from `VxStore` definition instance, run through global linear stack of collected initialized modules, and call their InjNative(nativeStore.getters) functions.  This will inject the native store.getters reference as a  `this._stg` property. Clear the stack to an empty array so it can be re-used later for any dynamically registered modules. 
 2. Also, inject modules from `VxStore` definition instance into native Vuex store instance, so module getter helper methods and  helper `_` namespace variables can be accessed from the native Vuex store itself.
 
-Note that if you dynamically register a module, something like Step 1-2 would  happen as well to link those newly added modules up.
+Note that if you dynamically register a module, something like Step 1-2 would  happen as well to link those newly added modules up to Vuex.
 
 Debug/development mode (ie. non-production compile):
 --------------------------
