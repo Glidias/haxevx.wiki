@@ -12,7 +12,9 @@ Note: Haxe build/autoBuild macros are executed live while coding in your editor 
 
 Within `IModule<S,RS>/VModule<S,RS>`
 -----------------------------------------
-An IModules class includes a macro that consolidates any relavant static class methods as getter functions for Vuex, including it's `state` reference and any other annotated fields for `@:mutator`, `@:action` `@:module`, etc. and It also auto-generates public read-only property fields from the static getter methods, with matching types.
+An IModules class includes a macro that consolidates any relavant static class methods as getter functions for Vuex, including it's `state` reference and any other annotated fields for `@:mutator`, `@:action` `@:module`, etc. 
+
+It also auto-generates the public read-only getter fields from the static getter methods, with matching types.
 
 Note that `VModule` is simply a bare-bones boilerplate class that implements `IModule`.
 
