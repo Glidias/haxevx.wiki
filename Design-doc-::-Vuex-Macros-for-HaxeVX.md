@@ -88,7 +88,7 @@ Required type parameters:
 
 Within `IMutator<S>` classes
 ------------------------------
-An IMutatorclass includes a macro that consolidates all it's local class prototype methods as mutator function handlers for Vuex, and auto-generates the matching helper public inline functions to commit the given mutations.
+An IMutatorclass includes a macro that consolidates all it's local class prototype private methods as mutator function handlers for Vuex, and auto-generates the matching helper public inline functions to commit the given mutations.
 
 Required type parameters:
 
@@ -96,13 +96,27 @@ Required type parameters:
 
 Mutators are as simple as it gets.
 
-    public function setSomething(state:{macro-checked against S}, ?>payload??) {
+    function setSomething(state:{macro-checked against S}, ?>payload??) {
        
     }  	
 
+And auto-generates the following matching helper method that is underscore `_` prefixed:
+
+    public inline function _setSomething(context:IVxContext, payload??, useNamespacing:Bool=false, namespace:String="")
+    {
+        if (useNamespacing) {
+             context.commit(namespace+"macroGeneratedStringFromClass", payload);
+        }
+        else {
+            context.commit("macroGeneratedStringFromClass", payload);
+        }
+    }
+
+Since the method is inlined, it doesn't actually gets called at runtime. `useNamespacing` is a Boolean constant flag to determine which inlined output branch to use, and so long as you supplied an explicit constant `true`/`false` in your function call) , the Haxe compiler can skip the `if (useNamespacing)` check. If you assigned a boolean variable (instead of constant) for `useNamespacing`, though, it'll intelligently make the inlined `if` consideration based off the variable.
+
 Within `IAction<S, RS>` classes
 ---------------------------
-An IAction class includes a macro that consolidates all it's local class prototype methods as action handlers for Vuex, and auto-generates the matching helper public inline functions to dispatch the given actions.
+An IAction class includes a macro that consolidates all it's local class prototype private methods as action handlers for Vuex, and auto-generates the matching helper public inline functions to dispatch the given actions.
 
 - `IVxContext` is the base interface with the basic store `commit` and `dispatch` functions.
 - `IVxContext1 extends IVxContext` supports additional `S` type parameter for current context state.
@@ -112,15 +126,16 @@ An IAction class includes a macro that consolidates all it's local class prototy
 
 examples:
 
-    public function doSomethingVerySimple(context:IVxContext, ?>payload:???) {}  	
+    function doSomethingVerySimple(context:IVxContext, ?>payload:???) {}  	
 
-    public function doSomethingReferCurState(context:IVxContext1{<S>}, ?>payload:???) { }  	
+    function doSomethingReferCurState(context:IVxContext1{<S>}, ?>payload:???) { }  	
 
-    public function doSomethingComplex(context:IVxContext3{<S,G?,RS>}, ?>payload:???) {}  	
+    function doSomethingComplex(context:IVxContext3{<S,G?,RS>}, ?>payload:???) {}  	
 
     
-    public function doSomethingNamespaced(context:IVxContext4{<S,G,RS,RG?>>}payload:???) { }   
+    function doSomethingNamespaced(context:IVxContext4{<S,G,RS,RG?>>}payload:???) { }   
 
+The inline helper `_` methods 
 
 Type limitation caveats:
 
