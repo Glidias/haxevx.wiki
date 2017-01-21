@@ -8,9 +8,11 @@ In pseudo code examples, for functions with arguments enclosed with {}, type sig
 
 For class/interface type-parameters (those in capitalized letters) that are non-applicable in certain cases, you can mark them with a `NoneT` empty marker class, in order to prevent any form of direct access on those types.
 
+Note: Haxe build/autoBuild macros are executed live while coding in your editor When such Haxe macros run, any generated fields by the macros are reflected in Intellisense immediately, giving you full-type hinting support right off the bat, not just compile-time checking.
+
 Within `IModule<S,RS>/VModule<S,RS>`
 -----------------------------------------
-An IModules class includes a compile-time macro that consolidates any relavant static class methods as getter functions for Vuex, including it's `state` reference and any other annotated fields for `@:mutator`, `@:action` `@:module`, etc. and It also auto-generates public read-only property fields from the static getter methods, with matching types.
+An IModules class includes a macro that consolidates any relavant static class methods as getter functions for Vuex, including it's `state` reference and any other annotated fields for `@:mutator`, `@:action` `@:module`, etc. and It also auto-generates public read-only property fields from the static getter methods, with matching types.
 
 Note that `VModule` is simply a bare-bones boilerplate class that implements `IModule`.
 
@@ -59,7 +61,7 @@ Type limitation caveats:
 
 Within `IGetters<S, RS>` classes
 --------------------------------
-An IGetter class includes a compile-time macro that consolidates all it's  static class methods as getter functions for Vuex/HaxeVx, and auto-generates public read-only getter fields from them with matching types.
+An IGetter class includes a macro that consolidates all it's  static class methods as getter functions for Vuex/HaxeVx, and auto-generates public read-only getter fields from them with matching types.
 
 Required type parameters:
 
@@ -74,7 +76,7 @@ It actually extends from `IGetters` via:
 
 `interface IStoreGetters extends IGetters<S, NoneT>`
 
-An IStoreGetters class includes a compile-time macro that consolidates all it's  static class methods as getter functions for Vuex stores only (at root-level), and auto-generates plain public read-only property fields from them with matching types. If you are sure that your `IGetters` will only be used on the root store itself, use `IStoreGetters` instead for better optimization and brevity.
+An IStoreGetters class includes a macro that consolidates all it's  static class methods as getter functions for Vuex stores only (at root-level), and auto-generates plain public read-only property fields from them with matching types. If you are sure that your `IGetters` will only be used on the root store itself, use `IStoreGetters` instead for better optimization and brevity.
 
 Required type parameters:
 
@@ -84,7 +86,7 @@ Required type parameters:
 
 Within `IMutator<S>` classes
 ------------------------------
-An IMutatorclass includes a compile-time macro that consolidates all it's local class prototype methods as mutator function handlers for Vuex, and auto-generates the matching helper public inline functions to commit the given mutations.
+An IMutatorclass includes a macro that consolidates all it's local class prototype methods as mutator function handlers for Vuex, and auto-generates the matching helper public inline functions to commit the given mutations.
 
 Required type parameters:
 
@@ -96,10 +98,9 @@ Mutators are as simple as it gets.
        
     }  	
 
-
 Within `IAction<S, RS>` classes
 ---------------------------
-An IAction class includes a compile-time macro that consolidates all it's local class prototype methods as action handlers for Vuex, and auto-generates the matching helper public inline functions to dispatch the given actions.
+An IAction class includes a macro that consolidates all it's local class prototype methods as action handlers for Vuex, and auto-generates the matching helper public inline functions to dispatch the given actions.
 
 - `IVxContext` is the base interface with the basic store `commit` and `dispatch` functions.
 - `IVxContext1 extends IVxContext` supports additional `S` type parameter for current context state.
