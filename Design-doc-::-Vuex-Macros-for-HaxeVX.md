@@ -114,13 +114,15 @@ And auto-generates the following matching helper method that is underscore `_` p
 
 Since the method is inlined, it doesn't actually gets called at runtime. `useNamespacing` is a Boolean constant flag to determine which inlined output branch to use, and so long as you supplied an explicit constant `true`/`false` in your function call) , the Haxe compiler can skip the `if (useNamespacing)` check. If you assigned a boolean variable (instead of constant) for `useNamespacing`, though, it'll intelligently make the inlined `if` consideration based off the variable.
 
+The only external dependency required to be supplied to the inlined method, is a relevant IVxContext parameter, (which is available within component classes as `store` reference, or action handler functions as `context` parameter ). 
+
 Within `IAction<S, RS>` classes
 ---------------------------
 An IAction class includes a macro that consolidates all it's local class prototype private methods as action handlers for Vuex, and auto-generates the matching helper public inline functions to dispatch the given actions.
 
 - `IVxContext` is the base interface with the basic store `commit` and `dispatch` functions.
-- `IVxContext1 extends IVxContext` supports additional `S` type parameter for current context state.
-- `IVxContext2 extends IVxContext1` supports additional `G` type parameter for current context getters, which might refer to the current module's getters if the module registering this action instance is using `namespaced:true` option, or root getters if the module isn't namespaced (by default).
+- `IVxContext1 extends IVxContext` supports additional `S` type parameter for current context state. This interfaces is also implemented by `VxStore` by default.
+- `IVxContext2 extends IVxContext1` supports additional `G` type parameter for current context getters, which might refer to the current module's getters if the module registering this action instance is using `namespaced:true` option, or root getters if the module isn't namespaced (by default). 
 - `IVxContext3 extends IVxContext2` supports additional `RS` type parameter for root state.
 - `IVxContext4 extends IVxContext3` supports additional `RG` type parameter for root getters. 
 
