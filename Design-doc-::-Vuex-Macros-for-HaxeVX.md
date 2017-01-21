@@ -13,20 +13,25 @@ In those cases: RTTI (Run-time type information) scaffolding has to be done. The
 
 Within `IModule<S,RS>/VModule<S,RS>`
 -----------------------------------------
-The naming of this interface/boiler-class is a misnomer. Because in HaxeVX, is is both used to define a set of vuex getters (via `Get_...` static function declarations), or anything else ( `@:mutator`, `@:action`, `@:module`, etc. ) if it's a vuex module definition.
+Note that `VModule` is simply a boilerplate class extension of `IModule` that can be optionally used or not.
 
 - `S`: The local state type
 - `RS`: The root state type
 
-Within the class, your context-specific getters are declared as static functions to retrieve given value from state parameter.
+Within the `IModule`/`VModule` class, your context-specific getters are declared as static functions to retrieve given value from state parameter.
 
+    var state:S;
+    
+    // min 1 parameter required for Getter functions.
+    public static function Get_someValue(state:{macro-checked against S}) {
+       
+    }  	
 
-    //   max 2 parameters only for root store getters
      public static function Get_something(state:{macro-checked against S}, getters:{macro-generated anon typedef from RS}?) {
        
     }  	
 
-    //   max 3 parameters by default for regular modules, 
+    //   up to max 3 parameters by default for regular modules, 
     // it's assumed getters is refering to the root $store.getters
     public static function Get_somethingsWhileReferingToRoot(state:{macro-checked against S}, getters:{macro-generated anon typedef from RS}, rootState:{macro-checked against RS}) {
        
@@ -40,12 +45,15 @@ Within the class, your context-specific getters are declared as static functions
 
 Such static functions can be public as well in order to be used in other contexts. Furthermore, you can also declare them as `inline`.
 
+In cases where the module doesn't have a root state involved or is not applicable, you can mark it with a `NoneT` empty marker class. 
+
 Within `IGetters<S, RS>` classes
 --------------------------------
 
 - `S`: The local state type
 - `RS`: The root state type
 
+The static Getter functions are defined in similar format to IModule/VModule. Only such functions can be declared and nothing else. (ie. no state:S. `@:mutator`, `@:action`, `@:module` fields, etc.)
 
 Within `IMutator<S>` classes
 ------------------------------
