@@ -107,22 +107,14 @@ Will generate internal :
 	// to inject into obj definition of mutators/actions:{} respectively:
 	public static function _setInto(obj:Dynamic, namespace:String){}
 
+
 IModule/VModule
 ------------------
 All getters are are defined as private static function format as below:
 
 	static function Get_getterName(state:T):? {  return state.blabhlabh }
 
-or
-
-	@:get("getterName") static function someGetterOf(state:T):? {  return state.blabhlabh }
-
-`@:root` annotated IModule/VModule classes  will generate the following fields by macro:
-
-	public var getterName(default, never):?
-
-But if not annoated as `@:root` store getter class, it's assumed there'll be module namespacing involved. So, the following will be generated.
-
+Which will generate the following fields by macro:
 	
 	function get_getterName():? {  
 	   return untyped this._stg[_+"getterName"]; // "_stg is injected as store.getters, once nativeStore is created for "store".
@@ -220,10 +212,10 @@ By default, the intention is to keep HaxeVx+Vuex runtime initialization to the m
 
 These are the only 2 processes required:
 
-1. Once native Vuex.Store is created from `VxStore` definition instance, run and clear through linear stack of required getters instances and set up the getterInstances_InjNative(nativeStore.getters).  This will inject the native store.getters reference as a  `this._stg` property. 
+1. Once native Vuex.Store is created from `VxStore` definition instance, run through Module tree (if any modules are registered), and call their InjNative(nativeStore.getters, namespaceStackString).  This will inject the native store.getters reference as a  `this._stg` property and set their namespaces to match where they are located within the module tree. 
 2. Also, inject modules from `VxStore` definition instance into native Vuex store instance, so module getter helper methods and  helper `_` namespace variables can be accessed from the native Vuex store itself.
 
-Note that if you dynamically register a module, something like Step 1-2 would  happen as well to link those modules up.
+Note that if you dynamically register a module, something like Step 1-2 would  happen as well to link those newly added modules up.
 
 Debug/development mode (ie. non-production compile):
 --------------------------
