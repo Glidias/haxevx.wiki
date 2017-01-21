@@ -135,7 +135,7 @@ examples:
     
     function doSomethingNamespaced(context:IVxContext4{<S,G,RS,RG?>>}payload:???) { }   
 
-The public inline `_` helper  methods are generated in similar fashion to `IMutator` implementation, but uses `context.dispatch(..)` instead.
+The auto-generated public inline `_` helper  methods are spawned in similar fashion to `IMutator` implementation, but uses `context.dispatch(..)` instead.
 
 Type limitation caveats:
 
