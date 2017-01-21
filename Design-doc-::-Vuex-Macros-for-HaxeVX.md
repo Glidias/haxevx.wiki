@@ -45,7 +45,7 @@ Such static functions can be public as well in order to be used in other context
 
 If you use the `@:namespaced` metadata on the given module class, Haxe will ALWAYS have such a module registered  with the vuex setting `namespaced:true`, always.  This might be severely limiting for the class though, compared to letting "outside" external situations determine if the module ends up getting registered as namespaced or not.
 
-To support dynamic modules injected at runtime, it'll also  have to inject a `@namespace` (without colon) metadata tag for the given class.
+To support dynamic modules injected at runtime, it'll also  have to inject a `@namespaced` (without colon, ie. runtime) metadata tag for the given class.
 
 Type limitation caveats:
 
