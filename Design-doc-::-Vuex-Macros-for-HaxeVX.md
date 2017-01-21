@@ -76,10 +76,11 @@ It actually extends from IGetters via:
 
 An IStoreGetters class includes a compile-time macro that consolidates all it's  static class methods as getter functions for Vuex stores only (at root-level), and auto-generates plain public read-only property fields from them with matching types. If you are sure that your `IGetters` will only be used on the root store itself, use `IStoreGetters` instead for better optimization and brevity.
 
+Required type parameters:
+
 - `S`: The local state type
 
-`IStoreGetters` can only be declared on `VxStore` classes and no where else.
-
+`IStoreGetters` can only be declared on `VxStore` classes as the store `getters` field, and no where else.
 
 Within `IMutator<S>` classes
 ------------------------------
