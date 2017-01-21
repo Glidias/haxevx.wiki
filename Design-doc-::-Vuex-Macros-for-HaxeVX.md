@@ -19,36 +19,34 @@ Within the `IModule`/`VModule` class, your context-specific getters are declared
 
     var state:S;
     
-    // min 1 parameter required for Getter functions.
+    // min 1 parameter required for all Getter functions.
     public static function Get_someValue(state:{macro-checked against S}) {
        
     }  	
 
-     public static function Get_something(state:{macro-checked against S}, getters:{macro-generated anon typedef from RS}?) {
+     public static function Get_something(state:{macro-checked against S}, getters:???) {
        
     }  	
 
-    //   up to max 3 parameters by default for regular modules, 
-    // it's assumed getters is refering to the root $store.getters
-    public static function Get_somethingsWhileReferingToRoot(state:{macro-checked against S}, getters:{macro-generated anon typedef from RS}, rootState:{macro-checked against RS}) {
+    public static function Get_somethingsWhileReferingToRoot(state:{macro-checked against S}, getters:???, rootState:{macro-checked against RS}) {
        
     }  	
 
-    // @:namespaced style declarations below.
+    // @:namespaced class style declarations below.
 
-    // But valid to have all 4 parameters if VModule/IModule class for module is explcitly marked as @:namespaced
-    // due to vuex module @:namespaced setting, getters automatically refer to local module context.
-    public static function Get_somethingNamespaced(state:{macro-checked against S}, getters:{macro-generated anon typedef of localised getter fields}, rootState:{macro-checked against RS}, rootGetters:{macro-checked against RS})) {
+    // If VModule/IModule class for module is explcitly marked as @:namespaced,
+    // due to enforced vuex module @:namespaced setting for this class, getters can automatically refer to local module context.
+    public static function Get_somethingNamespaced(state:{macro-checked against S}, getters:{macro-generated anon typedef of localised getter fields}, rootState:{macro-checked against RS}, rootGetters:???)) {
        
     }   	
 
-    //   Also, if @:namespaced is used for module, the 2nd parameter will generate getter fields from local class context instead of from `RS`.
-    public static function Get_somethingsWhileReferingToRoot(state:{macro-checked against S}, getters:{macro-generated anon typedef of localised getter fields}, rootState:{macro-checked against RS}) {
-       
-    }  	
-
 
 Such static functions can be public as well in order to be used in other contexts. Furthermore, you can also declare them as `inline`.
+
+Type limitation caveats:
+
+- The type for `getters` parameter in  modules that aren't forced `@:namespaced` (and respectively. `rootGetters` parameters in all circumstances) cannot be explicitly determined.
+
 
 Within `IGetters<S, RS>` classes
 --------------------------------
@@ -81,12 +79,15 @@ examples:
 
     public function doSomethingReferCurState(context:IVxContext1{<S>}, ?>payload:???) { }  	
 
-    public function doSomethingComplex(context:IVxContext3{<S,G,RS>}, ?>payload:???) {}  	
+    public function doSomethingComplex(context:IVxContext3{<S,G?,RS>}, ?>payload:???) {}  	
 
-    // IVxContext4 is considered a valid declaration type if
-    // the IAction class is marked as @:namespaced.
-    public function doSomethingNamespaced(context:IVxContext4{<S,G,RS,RG>}payload:???) { }   
+    
+    public function doSomethingNamespaced(context:IVxContext4{<S,G,RS,RG>>}payload:???) { }   
 
+
+Type limitation caveats:
+
+- The types for getters `G` parameter and  rootGetters `RG` parameters in all circumstances cannot be explicitly determined.
 
 An alternative to Vuex getters:
 
