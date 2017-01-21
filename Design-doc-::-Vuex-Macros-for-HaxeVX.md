@@ -109,7 +109,8 @@ Type limitation caveats:
 
 - The types for getters `G` parameter and  rootGetters `RG` parameters in all circumstances cannot be explicitly determined.
 
-- Be aware that there is no compile-time macro to detect whether you accidentally set something on `context.state` or `context.rootState` within the action handler (this is hard to determine/write). This can only be detected effeciently at runtime if running Vuex in development (strict?) mode, which will check that you **only** commit mutations while processing actions. Of course, within Haxe, It's possible to scan for AST expressions to determine if a `=` assignment is done on `context.state` or `context.rootState`, but doing so indirectly through another variable reference can be used to circumvent such checks and would require further (non-trivial) logic processing within the AST itself (i think..). Anyone here knows if this can be done, easily?
+- Be aware that there is no compile-time macro to detect whether you accidentally set something on `context.state` or `context.rootState` within the action handler (this is hard to determine/write). This can only be detected effeciently at runtime if running Vuex in development (strict?) mode, which will check that you **only** commit mutations while processing actions. 
+It's possible within Haxe to scan for AST expressions to determine if a `=` assignment is done on `context.state` or `context.rootState`, but doing so indirectly through another variable reference (or another "magic" function within context.state) can be used to circumvent such checks and would require further (non-trivial) logic processing within the AST itself (i think..).
 
 An alternative to Vuex getters:
 ------------------------------
