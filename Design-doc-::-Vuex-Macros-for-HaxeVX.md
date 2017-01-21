@@ -43,7 +43,7 @@ Within the `IModule`/`VModule` class, your context-specific getters are declared
 
 Such static functions can be public as well in order to be used in other contexts. Furthermore, you can also declare them as `inline`.
 
-If you use the `@:namespaced` metadata on the given module class, Haxe will ALWAYS have such a module registered  with the vuex setting `namespaced:true`, always.  This might be severely limiting though, compared to letting "outside" external cases determine if the module ends up getting registered as namespaced or not.
+If you use the `@:namespaced` metadata on the given module class, Haxe will ALWAYS have such a module registered  with the vuex setting `namespaced:true`, always.  This might be severely limiting for the class though, compared to letting "outside" external situations determine if the module ends up getting registered as namespaced or not.
 
 To support dynamic modules injected at runtime, it'll also  have to inject a `@namespace` (without colon) metadata tag for the given class.
 
@@ -73,7 +73,7 @@ Within `IAction<S, RS>` classes
 
 - `IVxContext` is the base interface with the basic store `commit` and `dispatch` functions.
 - `IVxContext1 extends IVxContext` supports additional `S` type parameter for current context state.
-- `IVxContext2 extends IVxContext1` supports additional `G` type parameter for current context getters (if `@:namespaced`) or it'll refer to the root store getters (if not `@:namespaced`).
+- `IVxContext2 extends IVxContext1` supports additional `G` type parameter for current context getters, which might refer to the current module's getters if the module registered with `namespaced:true`, or root getters if the module isn't namespaced (by default).
 - `IVxContext3 extends IVxContext2` supports additional `RS` type parameter for root state.
 - `IVxContext4 extends IVxContext3` supports additional `RG` type parameter for root getters. 
 
