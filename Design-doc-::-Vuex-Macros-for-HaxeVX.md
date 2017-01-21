@@ -42,8 +42,8 @@ Such static functions can be public as well in order to be used in other context
 Within `IGetters<S, RS>` classes
 --------------------------------
 
-`S`: The local state type
-`RS`: The root state type
+- `S`: The local state type
+- `RS`: The root state type
 
 
 Within `IMutator<S>` classes
