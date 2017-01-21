@@ -11,7 +11,7 @@ However, due to the dynamic and flexible nature of Vuex applications, not everyt
 In those cases: RTTI (Run-time type information) scaffolding has to be done. These are recursively scanned type-checks made during app-initialization/module registration to ensure the types you defined in Haxe are correctly assumed within the current runtime application context. Because RTTI will bloat your code and add additional runtime processes (module tree scanning) during initialization of Vuex store/modules, such type-checkings will only be done if you compile HaxeVx with `-D vue_rtti` flag turned on. This is done mainly during a test-run of app only, and not meant to be deployed in actual production.
 
 
-Within `IModule<S>/VModule<S>`
+Within `IModule<S,RS>/VModule<S,RS>`
 -----------------------------------------
 The naming of this interface/boiler-class is a misnomer. Because in HaxeVX, is is both used to define a set of vuex getters (via `Get_...` static function declarations), or anything else ( `@:mutator`, `@:action`, `@:module`, etc. ) if it's a vuex module definition.
 
@@ -27,37 +27,34 @@ Within the class, your context-specific getters are declared as static functions
 
     //   max 3 parameters by default for regular modules, 
     // it's assumed getters is refering to the root $store.getters
-    public static function Get_somethingsWhileReferingToRoot(state:{macro-checked against S}, getters:???, rootState:??) {
+    public static function Get_somethingsWhileReferingToRoot(state:{macro-checked against S}, getters:{macro-generated anon typedef from RS}, rootState:{macro-checked against RS}) {
        
     }  	
 
     // but valid to have all 4 parameters if VModule/IModule class for module is explcitly marked as @:namespaced
     // due to vuex module @:namespaced setting, getters automatically refer to local module context.
-    public static function Get_somethingNamespaced(state:{macro-checked against S}, getters:{macro-generated anon typedef of local getter fields}, rootState:??, rootGetters:??) {
+    public static function Get_somethingNamespaced(state:{macro-checked against S}, getters:{macro-generated anon typedef of local getter fields}, rootState:{macro-checked against RS}, rootGetters:{macro-checked against RS})) {
        
     }   	
 
 Such static functions can be public as well in order to be used in other contexts. Furthermore, you can also declare them as `inline`.
 
-Type-limitation Caveats:
+Within `IGetters<S, RS>` classes
+--------------------------------
 
-In various cases, 2nd, 3rd and 4th parameters... `getters`, `rootState` and `rootGetters` cannot be explicitly type-checked to anything else at compile-time, due to the way modules are dynamically initialized in Vuex. (`rootState` and `rootGetters` appear to be impossible to detect at compile-time, for obvious reasons...). Use RTTI scafolding instead to be able to check that your assumed types are wired correctly.
-
-However for 2nd parameter getters, if IModule/VModule local class context has `@:namespaced` metadata (a recent Vuex feature with namespaced modules...), type-completion can still be done by macro as the module will always be registered as a native Vuex namespaced module, so the `getters` argument type can be dynamically derived based on the current local module class context itself.
-
-**Defining type for root `store.getters`:** If you annotate your IModule/VModule class with `@:root`, the class is deemed ONLY to be allowed to be used under a given VxStore as a set of pure getter functions only (for `$store.getters`), and will not work as a Vuex module! So, if you declare a `@:module var moduleName:SomeGetters` while SomeGetters is annotated with `@:root`, you will get a compile-time error!
-All other metadata like `@:namespaced`, `@:module`, `@:mutator` `@:getter`, `@:action` are disallowed and no longer applicable. Your getter functions can only accept 2 parameters at the most, but the 2nd parameter will always be typed to `this` class (ie. the current local class context), so you get full typehinting with the 2nd parameter for `@:root` annotated `IModule/VModule` classes.
+`S`: The local state type
+`RS`: The root state type
 
 
 Within `IMutator<S>` classes
----------------------------
+------------------------------
 
     public function setSomething(state:{macro-checked against S}, ?>payload??) {
        
     }  	
 
 
-Within `IAction<S>` classes
+Within `IAction<S, RS>` classes
 ---------------------------
 
 - `IVxContext` is the base interface with the basic store `commit` and `dispatch` functions.
@@ -70,20 +67,14 @@ examples:
 
     public function doSomethingVerySimple(context:IVxContext, ?>payload:???) {}  	
 
-    public function doSomethingReferCurState(context:IVxContext1<S>, ?>payload:???) { }  	
+    public function doSomethingReferCurState(context:IVxContext1{<S>}, ?>payload:???) { }  	
 
-    public function doSomethingComplex(context:IVxContext3<S,G?,RS?>, ?>payload:???) {}  	
+    public function doSomethingComplex(context:IVxContext3{<S,G,RS>}, ?>payload:???) {}  	
 
     // IVxContext4 is considered a valid declaration type if
     // the IAction class is marked as @:namespaced.
-    public function doSomethingNamespaced(context:IVxContext4<S,G?,RS?,RG?>, ?>payload:???) { }   
+    public function doSomethingNamespaced(context:IVxContext4{<S,G,RS,RG>}payload:???) { }   
 
-
-Type-limitation Caveats:
-
-`G`, `RS`, and `RG` cannot be explicitly typed-checked to anything at compile-time. Use RTTI scaffolding to validate you are coding against the correctly assumed types.
-
-As of now, I don't intend to have the compiler check whether you made an expression that sets something on a `context.state` or `context.rootState`. Only Vuex in runtime dev mode will be able to detect this if you accidentally mutated the state while running an action handler, ie. you should commit mutations instead. Technically, it may be possible (but RATHER hard) for the compiler AST macro to detect if you "accidentally" set something on `context.state=`/`context.rootState=`, espcially if you do so through other var declarations so the expression can't be detected explicitly? Anyone up for such a challenge?
 
 An alternative to Vuex getters:
 
