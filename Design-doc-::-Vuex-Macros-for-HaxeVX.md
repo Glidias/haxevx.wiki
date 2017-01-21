@@ -6,6 +6,7 @@ HaxeVx for Vuex :: Interfaces that generate types and validates classes  by macr
 
 In pseudo code examples, for functions with arguments enclosed with {}, type signatures should be manually left out in function arguments, so that macro will inject in specific types manually (typing it out manually is possible but will be checked against expected types, anyway)
 
+For class/interface type-parameters (those in capitalized letters) that are non-applicable in certain cases, you can mark them with a `NoneT` empty marker class, in order to prevent any form of direct access on those types.
 
 Within `IModule<S,RS>/VModule<S,RS>`
 -----------------------------------------
@@ -40,8 +41,6 @@ Within the `IModule`/`VModule` class, your context-specific getters are declared
     }   	
 
 Such static functions can be public as well in order to be used in other contexts. Furthermore, you can also declare them as `inline`.
-
-In cases where the module doesn't have a root state involved or is not applicable, you can mark it with a `NoneT` empty marker class. 
 
 Within `IGetters<S, RS>` classes
 --------------------------------
