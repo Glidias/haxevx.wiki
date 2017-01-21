@@ -70,7 +70,7 @@ The static Getter functions are defined in similar format to IModule/VModule. On
 
 Within `IStoreGetters<S>` classes
 --------------------------------
-It actually extends from IGetters via:
+It actually extends from `IGetters` via:
 
 `interface IStoreGetters extends IGetters<S, NoneT>`
 
@@ -80,7 +80,7 @@ Required type parameters:
 
 - `S`: The local state type
 
-`IStoreGetters` can only be declared on `VxStore` classes as the store `getters` field, and no where else.
+`IStoreGetters` can only be declared on `VxStore` classes under the `store.getters` field, and no where else.
 
 Within `IMutator<S>` classes
 ------------------------------
