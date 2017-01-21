@@ -43,6 +43,10 @@ Within the `IModule`/`VModule` class, your context-specific getters are declared
 
 Such static functions can be public as well in order to be used in other contexts. Furthermore, you can also declare them as `inline`.
 
+If you use the `@:namespaced` metadata on the given module, Haxe will always have such a module registered  with the vuex setting `namespaced:true`, always. 
+
+To support dynamic modules injected at runtime, it'll also  have to inject a `@namespace` (without colon) metadata tag for the given class.
+
 Type limitation caveats:
 
 - The type for `getters` parameter in  modules that aren't forced `@:namespaced` (and respectively. `rootGetters` parameters in all circumstances) cannot be explicitly determined.
