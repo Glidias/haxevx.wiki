@@ -199,8 +199,9 @@ For IModule/VModule, namespace `ns` will be availble. For VxStore or IModule/VMo
 	}
 
 
-	public inline function _InjNative(nativeStoreGetter:Dynamic) {
+	public inline function _InjNative(nativeStoreGetter:Dynamic, path:String) {
 	  untyped this._stg = nativeStoreGetter;
+          untyped this._ = path;
 	}
 
 Module Namespaced Actions/Mutators:
