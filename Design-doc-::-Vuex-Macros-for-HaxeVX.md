@@ -10,7 +10,7 @@ For class/interface type-parameters (those in capitalized letters) that are non-
 
 Within `IModule<S,RS>/VModule<S,RS>`
 -----------------------------------------
-Note that `VModule` is simply a boilerplate class that implements `IModule`.
+Note that `VModule` is simply a bare-bones boilerplate class that implements `IModule`.
 
 - `S`: The local state type
 - `RS`: The root state type
