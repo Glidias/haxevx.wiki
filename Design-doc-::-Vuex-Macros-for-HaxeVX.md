@@ -22,7 +22,7 @@ Within the class, your context-specific getters are declared as static functions
 
 
     //   max 2 parameters only for root store getters
-     public static function Get_something(state:{macro-checked against S}, getters:???) {
+     public static function Get_something(state:{macro-checked against S}, getters:{macro-generated anon typedef from RS}?) {
        
     }  	
 
