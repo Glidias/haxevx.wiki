@@ -82,7 +82,7 @@ examples:
     public function doSomethingComplex(context:IVxContext3{<S,G?,RS>}, ?>payload:???) {}  	
 
     
-    public function doSomethingNamespaced(context:IVxContext4{<S,G,RS,RG>>}payload:???) { }   
+    public function doSomethingNamespaced(context:IVxContext4{<S,G,RS,RG?>>}payload:???) { }   
 
 
 Type limitation caveats:
