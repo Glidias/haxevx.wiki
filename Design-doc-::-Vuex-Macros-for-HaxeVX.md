@@ -114,7 +114,7 @@ For situations within  `G`/`RG` getters types which can't resolve their given ty
 
 Also, this same practice can be adopted in regular Javascript by importing/refering to whatever handy getter functions you have in your code library to retrieve values from a given state.
 
-In short, it might be a better practice to enforce either `Dynamic` or `NoneT` types for unknown types of getter/rootGetter, rather than assume with a given type, which might lead to runtime errors if you assumed the wrong type in your Haxe codebase. The current Typescript definitions for VUex has "getters"-related fields typed to Dynamic `any`.by default. For HaxeVx, might consider an optional compile flag like `D vue_no_untyped_getters` to use `NoneT` instead on such unknown getters, forcing coders to rely on actual `Getter(state)` functions instead. 
+In short, it might be a better practice to enforce either `Dynamic` or `NoneT` types for unknown types of getter/rootGetter, rather than assume with a given type, which might lead to runtime errors if you assumed the wrong type in your Haxe codebase. The current Typescript definitions for VUex has "getters"-related fields typed to Dynamic `any` by default. For HaxeVx, might consider an optional compile flag like `D vue_no_untyped_getters` to use `NoneT` instead on such unknown getters, forcing coders to rely on actual _`Getter(state)`_ functions instead. 
 
 _____________
 
