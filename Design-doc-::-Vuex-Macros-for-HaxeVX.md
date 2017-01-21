@@ -96,7 +96,7 @@ Required type parameters:
 
 Mutators are as simple as it gets.
 
-    function setSomething(state:{macro-checked against S}, ?>payload??) {
+    function setSomething(state:{S}, payload??) {
        
     }  	
 
