@@ -114,7 +114,7 @@ And auto-generates the following matching helper method that is underscore `_` p
 
 Since the method is inlined, it doesn't actually gets called at runtime. `useNamespacing` is a Boolean constant flag to determine which inlined output branch to use, and so long as you supplied an explicit constant `true`/`false` in your function call) , the Haxe compiler can skip the `if (useNamespacing)` check. If you assigned a boolean variable (instead of constant) for `useNamespacing`, though, it'll intelligently make the inlined `if` consideration based off the variable.
 
-The only external dependency required to be supplied to the inlined method, is a relevant IVxContext parameter, (which is available within component classes as `store` reference, or action handler functions as `context` parameter ). 
+The only external dependency required to be supplied to the inlined method, is the current `IVxContext`, (which is available within component classes as `store` reference, or action handler functions as `context` parameter ). 
 
 Within `IAction<S, RS>` classes
 ---------------------------
