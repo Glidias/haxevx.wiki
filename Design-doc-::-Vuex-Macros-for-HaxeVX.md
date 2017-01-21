@@ -8,7 +8,7 @@ In pseudo code examples, for functions with arguments enclosed with {}, type sig
 
 For class/interface type-parameters (those in capitalized letters) that are non-applicable in certain cases, you can mark them with a `NoneT` empty marker class, in order to prevent any form of direct access on those types.
 
-Note: Haxe build/autoBuild macros are executed live while coding in your editor When such Haxe macros run, any generated fields by the macros are reflected in Intellisense immediately, giving you full-type hinting support right off the bat, not just compile-time checking.
+Note: Haxe build/autoBuild macros are executed live while coding in your editor When such Haxe macros run, any generated fields/methods by the macros are reflected in Intellisense immediately, giving you full-type hinting support right off the bat, not just compile-time checking.
 
 Within `IModule<S,RS>/VModule<S,RS>`
 -----------------------------------------
