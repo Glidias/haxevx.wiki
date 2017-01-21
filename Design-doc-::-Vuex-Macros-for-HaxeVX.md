@@ -76,6 +76,8 @@ Required type parameters:
 
 - `S`: The local state type
 
+Mutators are as simple as it gets.
+
     public function setSomething(state:{macro-checked against S}, ?>payload??) {
        
     }  	
