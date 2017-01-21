@@ -15,7 +15,8 @@ Within `IModule<S,RS>/VModule<S,RS>`
 -----------------------------------------
 The naming of this interface/boiler-class is a misnomer. Because in HaxeVX, is is both used to define a set of vuex getters (via `Get_...` static function declarations), or anything else ( `@:mutator`, `@:action`, `@:module`, etc. ) if it's a vuex module definition.
 
-`S`: The local state type
+- `S`: The local state type
+- `RS`: The root state type
 
 Within the class, your context-specific getters are declared as static functions to retrieve given value from state parameter.
 
