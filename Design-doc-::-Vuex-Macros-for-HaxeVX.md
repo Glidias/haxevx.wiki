@@ -53,7 +53,8 @@ To support dynamic modules injected at runtime, it'll also  have to inject a `@n
 
 Type limitation caveats:
 
-- The type for `getters` parameter in  modules that aren't forced `@:namespaced` (and respectively. `rootGetters` parameters in all circumstances) cannot be explicitly determined.
+- The type for `getters` parameter in  modules that aren't forced `@:namespaced` cannot be explicitly determined.
+- The types for `rootGetters` cannot be explicitly determined in all circumstances.
 
 
 Within `IGetters<S, RS>` classes
@@ -112,6 +113,8 @@ An alternative to Vuex getters:
 For situations within  `G`/`RG` getters types which can't resolve their given types , an alternative approach  is to simply call ANY class's static Getter functions and pass in the relavant state parameter.  In fact, doing so might  yield better performance (particular if the static functions are inlined) instead of relying on the  dynamic ES5 getter approach from Vuex getters. In fact, why do we really need dynamically registered Vuex-style getters anyway in a Haxe environment, when you already have static inlinable class functions?
 
 Also, this same practice can be adopted in regular Javascript by importing/refering to whatever handy getter functions you have in your code library to retrieve values from a given state.
+
+In short, it might be a better practice to enforce either `Dynamic` or `NoneT` types for unknown types of getter/rootGetter, rather than assume with a given type, which might lead to runtime errors if you assumed the wrong type in your Haxe codebase.
 
 _____________
 
