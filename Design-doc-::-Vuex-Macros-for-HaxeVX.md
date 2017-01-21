@@ -70,7 +70,7 @@ The static Getter functions are defined in similar format to IModule/VModule. On
 
 Within `IMutator<S>` classes
 ------------------------------
-An IMutatorclass includes a compile-time macro that consolidates any relavant static class methods as mutator function handlers for Vuex.
+An IMutatorclass includes a compile-time macro that consolidates all it's local class prototype methods as mutator function handlers for Vuex.
 
 Required type parameters:
 
@@ -83,7 +83,7 @@ Required type parameters:
 
 Within `IAction<S, RS>` classes
 ---------------------------
-An IAction class includes a compile-time macro that consolidates all it's local methods as action handlers for Vuex, and auto-generates the matching helper public inline functions to dispatch the given actions.
+An IAction class includes a compile-time macro that consolidates all it's local class prototype methods as action handlers for Vuex, and auto-generates the matching helper public inline functions to dispatch the given actions.
 
 - `IVxContext` is the base interface with the basic store `commit` and `dispatch` functions.
 - `IVxContext1 extends IVxContext` supports additional `S` type parameter for current context state.
