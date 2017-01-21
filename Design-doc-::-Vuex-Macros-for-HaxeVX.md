@@ -10,7 +10,7 @@ For class/interface type-parameters (those in capitalized letters) that are non-
 
 Within `IModule<S,RS>/VModule<S,RS>`
 -----------------------------------------
-An IModules class includes a compile-time macro that consolidates any relavant static class methods as getter functions for Vuex, including it's `state` reference and any other annotated fields for `@:mutator`, `@:action` `@:module`, etc..
+An IModules class includes a compile-time macro that consolidates any relavant static class methods as getter functions for Vuex, including it's `state` reference and any other annotated fields for `@:mutator`, `@:action` `@:module`, etc. and It also auto-generates public read-only property fields from the static getter methods, with matching types.
 
 Note that `VModule` is simply a bare-bones boilerplate class that implements `IModule`.
 
@@ -59,7 +59,7 @@ Type limitation caveats:
 
 Within `IGetters<S, RS>` classes
 --------------------------------
-An IGetter class includes a compile-time macro that consolidates all it's  static class methods as getter functions for Vuex.
+An IGetter class includes a compile-time macro that consolidates all it's  static class methods as getter functions for Vuex/HaxeVx, and auto-generates public read-only getter fields from them with matching types.
 
 Required type parameters:
 
@@ -68,9 +68,22 @@ Required type parameters:
 
 The static Getter functions are defined in similar format to IModule/VModule. Only such functions can be declared and nothing else. (ie. no state:S. `@:mutator`, `@:action`, `@:module` fields, etc.)
 
+Within `IStoreGetters<S>` classes
+--------------------------------
+It actually extends from IGetters via:
+
+`interface IStoreGetters extends IGetters<S, NoneT>`
+
+An IStoreGetters class includes a compile-time macro that consolidates all it's  static class methods as getter functions for Vuex stores only (at root-level), and auto-generates plain public read-only property fields from them with matching types. If you are sure that your `IGetters` will only be used on the root store itself, use `IStoreGetters` instead for better optimization and brevity.
+
+- `S`: The local state type
+
+`IStoreGetters` can only be declared on `VxStore` classes and no where else.
+
+
 Within `IMutator<S>` classes
 ------------------------------
-An IMutatorclass includes a compile-time macro that consolidates all it's local class prototype methods as mutator function handlers for Vuex.
+An IMutatorclass includes a compile-time macro that consolidates all it's local class prototype methods as mutator function handlers for Vuex, and auto-generates the matching helper public inline functions to commit the given mutations.
 
 Required type parameters:
 
@@ -133,7 +146,7 @@ Will generate internal :
 	public static function _SetInto(obj:Dynamic, namespace:String){}
 
 
-IModule/VModule
+IModule/VModule/IGetters
 ------------------
 All getters are are defined as private static function format as below:
 
@@ -155,6 +168,15 @@ The Haxe getter fields with  get_ function calls will perform namespaced getter 
 	
 When you call `store.someModule.path.getterName`, this will call method `this.$store.someModule.path.get_getterName()` at runtime. All namespacing is done behind the scenes already.
 
+All IStoreGetters
+----------------
+All store-only getters are are defined as private static function format as below:
+
+	static function Get_getterName(state:T):? {  return state.blabhlabh }
+
+Which will generate the following field by macro:
+	
+	public var getterName(default,never):?;  // direct access
 
 
 All IModule/VModule/VxStore
