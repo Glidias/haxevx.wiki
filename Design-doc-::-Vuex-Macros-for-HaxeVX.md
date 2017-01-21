@@ -199,9 +199,8 @@ For IModule/VModule, namespace `ns` will be availble. For VxStore or IModule/VMo
 	}
 
 
-	public inline function _InjNative(nativeStoreGetter:Dynamic, path:String) {
+	public inline function _InjNative(nativeStoreGetter:Dynamic) {
 	  untyped this._stg = nativeStoreGetter;
-          untyped this._ = path;
 	}
 
 Module Namespaced Actions/Mutators:
@@ -217,7 +216,7 @@ By default, the intention is to keep HaxeVx+Vuex runtime initialization to the m
 
 These are the only 2 processes required:
 
-1. Once native Vuex.Store is created from `VxStore` definition instance, run through Module tree (if any modules are registered), and call their InjNative(nativeStore.getters, namespaceStackString).  This will inject the native store.getters reference as a  `this._stg` property and set their namespaces to match where they are located within the module tree. 
+1. Once native Vuex.Store is created from `VxStore` definition instance, run through Module tree (if any modules are registered), and call their InjNative(nativeStore.getters).  This will inject the native store.getters reference as a  `this._stg` property. 
 2. Also, inject modules from `VxStore` definition instance into native Vuex store instance, so module getter helper methods and  helper `_` namespace variables can be accessed from the native Vuex store itself.
 
 Note that if you dynamically register a module, something like Step 1-2 would  happen as well to link those newly added modules up.
