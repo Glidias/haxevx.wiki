@@ -125,7 +125,7 @@ IMutator/IAction
 Will generate internal :
 
 	// to inject into obj definition of mutators/actions:{} respectively:
-	public static function _setInto(obj:Dynamic, namespace:String){}
+	public static function _SetInto(obj:Dynamic, namespace:String){}
 
 
 IModule/VModule
@@ -189,13 +189,13 @@ For IModule/VModule, namespace `ns` will be availble. For VxStore or IModule/VMo
 
 		// if got mutators, set up parameters over def with given namespace 
 		d = {}; untyped this.mutators = d; 
-		ClassOfMutator._setInto(d, useNS); // to namespace or not namespace mutators? Depends on function parameters passed in from macro code
+		ClassOfMutator._SetInto(d, useNS); // to namespace or not namespace mutators? Depends on function parameters passed in from macro code
 
 	   // ...
 
 		 // if got actions, set up parameters over def with given namespace 
 		d = {}; untyped this.actions = d;
-		ClassOfAction._setInto(d, useNS); // to namespace or not namespace action? Same as described above.
+		ClassOfAction._SetInto(d, useNS); // to namespace or not namespace action? Same as described above.
 	   // ...
 
 		// if got modules, set up parameters over def with given namespace 
