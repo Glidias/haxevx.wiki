@@ -203,8 +203,6 @@ All IModule/VModule/VxStore
  
 Internal initialization/injection functions will be generated for the following:
 
-For IModule/VModule, namespace `ns` will be availble. For VxStore or IModule/VModule using `@:namespaced` class annotation to indicate using Vuex style of namespacing, function is similar, but without the `ns` consideration (can treat is as empty string "" when passed into various `_SetInto` methods or prepended into strings)..
-
 	public function _Init(ns:String ) {
 	   _ = ns;
 
