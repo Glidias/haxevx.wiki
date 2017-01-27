@@ -60,7 +60,7 @@ If you use `@:usenamespacing` annotations for individual fields, you CANNOT use 
 Type limitation caveats within `Get_` static function handlers:
 
 - The type for `rootGetters` parameter cannot be explicitly determined as it exists outside of the scope of the current module class.
-- The type for `getters` parameter for module classes that aren't annotated to `@:namespaced` cannot be explicitly determined from within the module itself (since it'll refer to the  root store getters in actual Vuex implementation, which is outside the scope of the current module class).
+- The type for `getters` parameter for module classes that aren't annotated to `@:namespaced` cannot be explicitly determined from within the module itself (since in a non-namespaced situation, it would refer to the  root store getters, which is outside the scope of the current module class).
 
 
 Within `IGetters<S, RS>` classes
