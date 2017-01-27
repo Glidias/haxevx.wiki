@@ -51,7 +51,7 @@ Within the `IModule`/`VModule` class, your context-specific getters are declared
 
 Such static functions can be public as well in order to be used in other contexts. Furthermore, you can also declare them as `inline`.
 
-If you use the `@:namespaced` metadata on the given module class, Haxe will ALWAYS have such a module set with the vuex setting `namespaced:true`, always.  This will cause all mutations, actions, etc. as such to be registered as already namespaced, and will not need to apply manual prefixing on your end.
+If you use the `@:namespaced` metadata on the given module class, Haxe will ALWAYS have such a module set with the vuex setting `namespaced:true`, always.  This will cause all mutations, actions, etc. as such to be deemed already registered as namespaced on native Vuex's end.
 
 Alternatively, instead of using a global `@:namespaced` annotation on the module class which would tie all your mutations/actions to be automatically prefixed by the module namespace path, you can instead manually further annotate individual `@:mutator` or `@:action` fields with `@:usenamespacing` instead. This HaxeVx only feature allows you to apply a mixture of mutations/actions, some of which may/may not be namespaced, allowing a module to respond to both module-specific dispatches/commits and root dispatches/commits. By default, all `@:mutation` and `@:action` fields under the module class are not namespaced, so that they can globally respond to root dispatches/commits. Thus, `@:usenamespacing` annotations allow you to manually control which mutations/actions are meant to respond from global scope versus module scope.
 
