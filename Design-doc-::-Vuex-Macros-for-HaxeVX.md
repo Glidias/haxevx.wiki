@@ -201,7 +201,9 @@ Which will generate the following field by macro:
 All IModule/VModule/VxStore
 -----------------
  
-Internal initialization functions (tailored to each class) will be macro-generated for each Stores and Modules classes For `VxStore`, a macro-generated call to Init will automatically be added to the end of it's constructor as `_Init("")`, so initialization occurs immediately upon instantiation of a `VxStore` implementation:
+Internal initialization functions (tailored to each class) will be macro-generated for each Stores and Modules classes.
+
+For `VxStore`, a macro-generated call to Init will automatically be added to the end of it's constructor as `_Init("")`, so initialization occurs immediately (including all it's sub-modules) upon instantiation of a `VxStore` implementation:
 
 	public function _Init(ns:String ) {
 	   _ = ns;
@@ -227,7 +229,7 @@ Internal initialization functions (tailored to each class) will be macro-generat
 		untyped d[key] = cls.Get_getterField; 
 		// register field globally to GettersToInjectOf(this, ns, key)
 
-                 // Look for any @:getter field add-ons as getterBuildFieldName ...
+                 // For any @:getter field add-ons ...
                  // if got getter add-ons,  instantiate set up parameters over def with given namespace 
                  if (getterBuildFieldName == null) {
 			  getterBuildFieldName = new GetterModuleInstance();  // assumes no parameter in constructor.
@@ -239,19 +241,20 @@ Internal initialization functions (tailored to each class) will be macro-generat
                   // register field globally to GettersToInjectOf(getterBuildFieldName , ns + "|"+getterBuildFieldName, key)
 	   // ...
 
-                 // Look for any @:mutator field add-ons...
+                 // For any @:mutator field add-ons...
 		// if got mutators, set up parameters over def with given namespace 
 		d = {}; untyped this.mutators = d; 
 		ClassOfMutator._SetInto(d, useNS); 
 
 	   // ...
 
-                 // Look for any @:action field add-ons...
+                 // For any @:action field add-ons...
 		 // if got actions, set up parameters over def with given namespace 
 		d = {}; untyped this.actions = d;
 		ClassOfAction._SetInto(d, useNS); 
 	   // ...
 
+                // For any @:module field add-ons
 		// if got modules, set up parameters over def with given namespace 
 		d = {}; untyped this.modules = d;
 		// will auto-instnatite module by default, unless marked with @:manual metadata on module field (which is a good way to prevent infinite recursion and mark module fields that might conditionally be null).
