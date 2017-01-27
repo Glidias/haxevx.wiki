@@ -51,7 +51,7 @@ Within the `IModule`/`VModule` class, your context-specific getters are declared
 
 Such static functions can be public as well in order to be used in other contexts. Furthermore, you can also declare them as `inline`.
 
-If you use the `@:namespaced` metadata on the given module class, Haxe will ALWAYS have such a module registered  with the vuex setting `namespaced:true`, always.  
+If you use the `@:namespaced` metadata on the given module class, Haxe will ALWAYS have such a module set with the vuex setting `namespaced:true`, always.  
 
 Type limitation caveats:
 
