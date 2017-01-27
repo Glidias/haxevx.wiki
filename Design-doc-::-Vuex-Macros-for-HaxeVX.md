@@ -51,7 +51,11 @@ Within the `IModule`/`VModule` class, your context-specific getters are declared
 
 Such static functions can be public as well in order to be used in other contexts. Furthermore, you can also declare them as `inline`.
 
-If you use the `@:namespaced` metadata on the given module class, Haxe will ALWAYS have such a module set with the vuex setting `namespaced:true`, always.  
+If you use the `@:namespaced` metadata on the given module class, Haxe will ALWAYS have such a module set with the vuex setting `namespaced:true`, always.  This will cause all mutations, actions, etc. as such to be registered as already namespaced, and will not need to apply manual prefixing on your end.
+
+Alternatively, instead of using a global `@:namespaced` annotation on the module class which would tie all your mutations/actions to be automatically prefixed by the module namespace path, you can instead manually further annotate individual `@:mutator` or `@:action` fields with `@:usenamespacing` instead. This allows you to apply a mixture of mutations/actions, some of which may/may not be namespaced, allowing a module to respond to both module-specific dispatches/commits and root dispatches/commits. By default, all `@:mutation` and `@:action` fields under the module class are not namespaced, so that they can globally respond to root dispatches/commits.
+
+If you use `@:usenamespacing` annotations for individual fields, you CANNOT use `@:namespaced` annotation for your module class (ie. a  compiler warning will warn you with: `Annotation @:usenamespacing is ignored. Class is already @:namespaced`. 
 
 Type limitation caveats:
 
@@ -208,12 +212,15 @@ For `VxStore`, a macro-generated call to Init will automatically be added to the
 	public function _Init(ns:String ) {
 	   _ = ns;
 
-          var useNS:String =  ns;
-          if (hasLocalClassMetadata(":namespaced")) { 
+          #if (hasLocalClassMetadata(":namespaced")) { 
               untyped this.namespaced = true;
               // will be namespaced by Vuex, so do NOT apply HaxeVx namespacing
-              useNS = "";
+              var useNS:String = "";
           }
+          #else {
+               var useNS:String =  ns;  // apply namespacing manually
+          }
+          #end
    
 		var d;
 		var cls:Dynamic = ThisClass;
@@ -241,18 +248,22 @@ For `VxStore`, a macro-generated call to Init will automatically be added to the
                   // register field globally to GettersToInjectOf(getterBuildFieldName , ns + "|"+getterBuildFieldName, key)
 	   // ...
 
+
+
                  // For any @:mutator field add-ons...
-		// if got mutators, set up parameters over def with given namespace 
+		// if got mutators, set up parameters over def with given namespace if required
 		d = {}; untyped this.mutators = d; 
-		ClassOfMutator._SetInto(d, useNS); 
+		ClassOfMutator._SetInto(d, #if(useNamespacing(buildField)) useNS #else "" #end ) ); 
 
 	   // ...
 
                  // For any @:action field add-ons...
-		 // if got actions, set up parameters over def with given namespace 
+		 // if got actions, set up parameters over def with given namespace  if required
 		d = {}; untyped this.actions = d;
-		ClassOfAction._SetInto(d, useNS); 
+		ClassOfAction._SetInto(d, #if(useNamespacing(buildField)) useNS  #else "" #end )); 
 	   // ...
+
+              // whether to use `useNS` setting or not is dependent on it's build field having @:usenamespacing annotations or not. 
 
                 // For any @:module field add-ons
 		// if got modules, set up parameters over def with given namespace 
