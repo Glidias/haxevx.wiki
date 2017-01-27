@@ -298,7 +298,7 @@ A module getter can be quickly accessed from store via something like `store.som
 
 Likewise, it's recorded namespace of module can be easily accessed with underscore property of module, like `store.someModule.aModule.bModule._`. 
 
-If a particular state class implements a `IPrefixedState` interface or includes an assosiated build macro to include in a readonly underscore `_:String` property, the property can be accessed from within the store's state tree, so long as  the modules are somehow listed within the state tree as well. eg. `store.state.someModule.aModule.bModule._`.  
+If a particular state class implements a `IPrefixedState` interface or includes an assosiated build macro to include in a readonly underscore `_:String` property, the property can be accessed from within the store's state tree, so long as  the modules' associated states are somehow listed within the state tree as well. eg. `store.state.someModule.aModule.bModule._`.  
 
 Namespace can be used as last parameter in macro-generated inline `(Action/Mutator reference)._commitStr(store, {?payload:?}, useNamespace:Bool=false, namespace:String=""})` function. This allows you to commit mutations or dispatch  actions with module namespaces in a strict typed manner elegantly. (eg. `(Action/Mutator reference)._commitStr(store, true, store.someModule.aModule.bModule._)`  ), and is good for specifically targeting mutations/actions that will definitely only affect a certain module. Also note that due to Haxe inlining, the `(Action/Mutator reference)` can also be null, it won't matter anyway as no instance function is actually called anyway.
 
