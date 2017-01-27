@@ -201,7 +201,7 @@ Which will generate the following field by macro:
 All IModule/VModule/VxStore
 -----------------
  
-Internal initialization functions (tailored to each class) will be macro-generated for each Stores and Modules classes (for `VxStore`, a macro-generated call to Init will automatically be added to the end of it's constructor as `_Init("")`, so initialization occurs immediately upon instantiation of a `VxStore` implementation ):
+Internal initialization functions (tailored to each class) will be macro-generated for each Stores and Modules classes For `VxStore`, a macro-generated call to Init will automatically be added to the end of it's constructor as `_Init("")`, so initialization occurs immediately upon instantiation of a `VxStore` implementation:
 
 	public function _Init(ns:String ) {
 	   _ = ns;
