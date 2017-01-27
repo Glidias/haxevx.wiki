@@ -51,13 +51,11 @@ Within the `IModule`/`VModule` class, your context-specific getters are declared
 
 Such static functions can be public as well in order to be used in other contexts. Furthermore, you can also declare them as `inline`.
 
-If you use the `@:namespaced` metadata on the given module class, Haxe will ALWAYS have such a module registered  with the vuex setting `namespaced:true`, always.  This might be severely limiting for the class though, compared to letting "outside" external situations determine if the module ends up getting registered as namespaced or not.
-
-To support dynamic modules injected at runtime, the macro will also inject a `@namespaced` (without colon, ie. runtime equivalent) metadata tag for the given class, if `@:namespaced` was applied.
+If you use the `@:namespaced` metadata on the given module class, Haxe will ALWAYS have such a module registered  with the vuex setting `namespaced:true`, always.  
 
 Type limitation caveats:
 
-- The type for `getters` parameter in  modules that aren't forced `@:namespaced` cannot be explicitly determined.
+- The type for `getters` parameter in  modules that aren't set to `@:namespaced` cannot be explicitly determined.
 - The types for `rootGetters` cannot be explicitly determined in all circumstances.
 
 
@@ -207,43 +205,47 @@ Internal initialization/injection functions will be generated for the following:
 
 For IModule/VModule, namespace `ns` will be availble. For VxStore or IModule/VModule using `@:namespaced` class annotation to indicate using Vuex style of namespacing, function is similar, but without the `ns` consideration (can treat is as empty string "" when passed into various `_SetInto` methods or prepended into strings)..
 
-	public function _Init(ns:String,  nsMutators:Bool, nsActions:Bool ) {
+	public function _Init(ns:String ) {
 	   _ = ns;
 
-          var useNS:String = gotLocalClassMetadata("@:namespaced") ? "" :  ns;
-
+          var useNS:String = hasLocalClassMetadata(":namespaced") ? "" :  ns;
+          var usingNS:String;
 		var d;
 		var cls:Dynamic = ThisClass;
 		var clsP:Dynamic = cls.prototype;
-
+                var key:String;
 		  
 	   // if got getters,  set up parameters over def with given namespace to static getter functions
 		d = {}; untyped this.getters = d; 
 		
-		untyped d[useNS+"getterField"] = cls.Get_getterField;  // getters will be by default namespaced
-		// register globally to GetterCache or something?
+                 // For each "getterField" in local class getters  or in store's "getter" field class.
+                 key = useNS+"getterField";
+		untyped d[key] = cls.Get_getterField; 
+		// register field globally to GettersToInjectOf(this, ns, key)
 
-
-		 // #may not occur if field has @:manual metadata included in
-		  if (getterBuildFieldName == null) {
-			  getterBuildFieldName = new ModuleInstnace();  // assumes no parameter in constructor.
+                 // Look for any @:getter field add-ons as getterBuildFieldName ...
+                 // if got getter add-ons,  instantiate set up parameters over def with given namespace 
+                 if (getterBuildFieldName == null) {
+			  getterBuildFieldName = new GetterModuleInstance();  // assumes no parameter in constructor.
 		   }
-		   // #end
-		   if (getterBuildFieldName != null) {
-			   // set it up as described above
-		   }
-
+                  cls= ClassOfGetter;
+                    // For each "getterField" in `cls` getters  
+                   key = useNS+"getterField"+getSuffix(ClassOfGetter);
+		  untyped d[key] = cls.Get_getterField; 
+                  // register field globally to GettersToInjectOf(getterBuildFieldName , ns + "|"+getterBuildFieldName, key)
 	   // ...
 
+                 // Look for any @:mutator field add-ons...
 		// if got mutators, set up parameters over def with given namespace 
 		d = {}; untyped this.mutators = d; 
-		ClassOfMutator._SetInto(d, useNS); // to namespace or not namespace mutators? Depends on function parameters passed in from macro code
+		ClassOfMutator._SetInto(d, useNS); 
 
 	   // ...
 
+                 // Look for any @:action field add-ons...
 		 // if got actions, set up parameters over def with given namespace 
 		d = {}; untyped this.actions = d;
-		ClassOfAction._SetInto(d, useNS); // to namespace or not namespace action? Same as described above.
+		ClassOfAction._SetInto(d, useNS); 
 	   // ...
 
 		// if got modules, set up parameters over def with given namespace 
@@ -251,7 +253,7 @@ For IModule/VModule, namespace `ns` will be availble. For VxStore or IModule/VMo
 		// will auto-instnatite module by default, unless marked with @:manual metadata on module field (which is a good way to prevent infinite recursion and mark module fields that might conditionally be null).
 		   // #may not occur if field has @:manual metadata included in
 		  if (moduleBuildFieldName == null) {
-			  moduleBuildFieldName = new ModuleInstnace();  // assumes no parameter in constructor.
+			  moduleBuildFieldName = new ModuleInstance();  // assumes no parameter in constructor.
 		   }
 		   // #end
 
