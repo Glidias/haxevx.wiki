@@ -201,7 +201,7 @@ Which will generate the following field by macro:
 All IModule/VModule/VxStore
 -----------------
  
-Internal initialization/injection functions will be generated for the following:
+Internal initialization/injection functions will be macro-generated for the Stores and Modules classes:
 
 	public function _Init(ns:String ) {
 	   _ = ns;
