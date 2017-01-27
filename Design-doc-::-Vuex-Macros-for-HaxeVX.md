@@ -57,10 +57,10 @@ Alternatively, instead of using a global `@:namespaced` annotation on the module
 
 If you use `@:usenamespacing` annotations for individual fields, you CANNOT use `@:namespaced` annotation for your module class (ie. a  compiler warning will warn you with: `Annotation @:usenamespacing is ignored. Class is already @:namespaced`. 
 
-Type limitation caveats:
+Type limitation caveats within `Get_` static function handlers:
 
-- The type for `getters` parameter in  modules that aren't set to `@:namespaced` cannot be explicitly determined.
-- The types for `rootGetters` cannot be explicitly determined in all circumstances.
+- The type for `rootGetters` parameter cannot be explicitly determined as it exists outside of the scope of the current module class.
+- The type for `getters` parameter for module classes that aren't annotated to `@:namespaced` cannot be explicitly determined from within the module itself (since it'll refer to the  root store getters in actual Vuex implementation, which is outside the scope of the current module class).
 
 
 Within `IGetters<S, RS>` classes
@@ -87,6 +87,8 @@ Required type parameters:
 - `S`: The local state type
 
 `IStoreGetters` can only be declared on `VxStore` classes under the `store.getters` field, and no where else.
+
+Within store getters, the `getters` parameter under `Get_` static function handlers have no type limitation caveat, ie. the type signature for `getters` parameter is wired immediately to the local class context type itself.
 
 Within `IMutator<S>` classes
 ------------------------------
