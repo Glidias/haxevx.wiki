@@ -201,7 +201,7 @@ Which will generate the following field by macro:
 All IModule/VModule/VxStore
 -----------------
  
-Internal initialization/injection functions will be macro-generated for the Stores and Modules classes (for `VxStore`, a macro-generated call to Init will automatically be added to the end of it's constructor as `_Init("")`, so initialization occurs immediately upon instantiation of a `VxStore` implementation ):
+Internal initialization functions (tailored to each class) will be macro-generated for each Stores and Modules classes (for `VxStore`, a macro-generated call to Init will automatically be added to the end of it's constructor as `_Init("")`, so initialization occurs immediately upon instantiation of a `VxStore` implementation ):
 
 	public function _Init(ns:String ) {
 	   _ = ns;
@@ -218,10 +218,11 @@ Internal initialization/injection functions will be macro-generated for the Stor
 		var clsP:Dynamic = cls.prototype;
                 var key:String;
 		  
-	   // if got getters,  set up parameters over def with given namespace to static getter functions
+	   // if got getters under local class module/store,  
 		d = {}; untyped this.getters = d; 
 		
                  // For each "getterField" in local class getters  or in store's "getter" field class.
+                 // set up parameters over def with given namespace to static getter functions
                  key = useNS+"getterField";
 		untyped d[key] = cls.Get_getterField; 
 		// register field globally to GettersToInjectOf(this, ns, key)
