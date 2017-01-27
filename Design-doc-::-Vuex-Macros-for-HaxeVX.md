@@ -208,8 +208,13 @@ For IModule/VModule, namespace `ns` will be availble. For VxStore or IModule/VMo
 	public function _Init(ns:String ) {
 	   _ = ns;
 
-          var useNS:String = hasLocalClassMetadata(":namespaced") ? "" :  ns;
-          var usingNS:String;
+          var useNS:String =  ns;
+          if (hasLocalClassMetadata(":namespaced")) { 
+              untyped this.namespaced = true;
+              // will be namespaced by Vuex, so do NOT apply HaxeVx namespacing
+              useNS = "";
+          }
+   
 		var d;
 		var cls:Dynamic = ThisClass;
 		var clsP:Dynamic = cls.prototype;
