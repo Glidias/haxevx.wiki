@@ -153,7 +153,7 @@ It's possible within Haxe to scan for AST expressions to determine if a `=` assi
 An alternative to Vuex getters:
 ------------------------------
 
-For situations within  `G`/`RG` getters types which can't accurately resolve their given types , an alternative approach  is to simply call ANY class's static Getter functions and pass in the relavant state parameter.  In fact, doing so might  yield better performance (particular if the static functions are inlined) instead of relying on the  dynamic ES5 getter approach from Vuex getters. In fact, why do we really need dynamically registered Vuex-style getters anyway in a Haxe environment, when you already have static inlinable class functions?
+For situations within  `G`/`RG` getters which can't safely+accurately resolve their given types , an alternative approach  is to simply call ANY class's static Getter functions and pass in the relavant state parameter.  In fact, doing so might  yield better performance (particular if the static functions are inlined) instead of relying on the  dynamic ES5 getter approach from Vuex getters. In fact, why do we really need dynamically registered Vuex-style getters anyway in a Haxe environment, when you already have static inlinable class functions?
 
 Also, this same practice can be adopted in regular Javascript by importing/refering to whatever handy getter functions you have in your code library to retrieve values from a given state.
 
