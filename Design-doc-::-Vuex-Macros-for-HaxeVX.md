@@ -279,7 +279,7 @@ For `VxStore`, a macro-generated call to Init will automatically be added to the
 
 		  if (moduleBuildFieldName != null) {
 			d.moduleBuildFieldName = moduleBuildFieldName; 
-			moduleBuildFieldName._Init(ns+moduleBuildFieldName+"/", (true or false depending on metadata/params), (true or false depending on metadata/params) );  // warning, this is a recursive function call approach 
+			moduleBuildFieldName._Init(ns+moduleBuildFieldName+"/");  // warning, this is a recursive function call approach 
 		 }
 	   // ...
 	}
