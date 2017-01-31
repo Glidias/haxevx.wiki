@@ -168,7 +168,7 @@ IMutator/IAction
 Will generate internal :
 
 	// to inject into obj definition of mutators/actions:{} respectively:
-	public static function _SetInto(obj:Dynamic, namespace:String){}
+	public function _SetInto(obj:Dynamic, namespace:String){}
 
 
 IModule/VModule/IGetters
@@ -255,14 +255,20 @@ For `VxStore`, a macro-generated call to Init will automatically be added to the
                  // For any @:mutator field add-ons...
 		// if got mutators, set up parameters over def with given namespace if required
 		d = {}; untyped this.mutators = d; 
-		ClassOfMutator._SetInto(d, #if(useNamespacing(buildField)) useNS #else "" #end ) ); 
+                if (mutatorBuildFieldName == null) {
+			  mutatorBuildFieldName = getSingletonOf(MutatorClass);  // assumes no parameter in constructor.
+		   }
+		mutatorBuildFieldName._SetInto(d, #if(useNamespacing(buildField)) useNS #else "" #end ) ); 
 
 	   // ...
 
                  // For any @:action field add-ons...
 		 // if got actions, set up parameters over def with given namespace  if required
 		d = {}; untyped this.actions = d;
-		ClassOfAction._SetInto(d, #if(useNamespacing(buildField)) useNS  #else "" #end )); 
+		  if (actionBuildFieldName == null) {
+			  actionBuildFieldName = getSingletonOf(ActionClass);  // assumes no parameter in constructor.
+		   }
+                    actionBuildFieldName ._SetInto(d, #if(useNamespacing(buildField)) useNS #else "" #end ) ); 
 	   // ...
 
               // whether to use `useNS` setting or not is dependent on it's build field having @:usenamespacing annotations or not. 
