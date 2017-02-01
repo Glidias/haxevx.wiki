@@ -42,7 +42,7 @@ Just define any amount of static var fields via `@:mutator` notation, linking to
 example:
 `@:mutator static var mutator:SomeMutatorClass;`
 
-A class implementing `IMutator`, must consist **only** of class instance methods, each method being a Vuex Mutation handler.
+A class implementing `IMutator`, must consist **only** of private class instance methods, each method being a Vuex Mutation handler.
 
 ### Defining Actions `IAction<S,RS>`
 
@@ -51,7 +51,7 @@ Just define any amount of static var fields via `@:action` notation, linking to 
 example:
 `@:action static var action:SomeActionClass;`
 
-A class implementing `IAction`, must consist **only** of class instance methods, each method being a Vuex Action handler.
+A class implementing `IAction`, must consist **only** of private class instance methods, each method being a Vuex Action handler.
 
 ### Defining Store Getters `IStoreGetters<S>`
 
