@@ -9,6 +9,9 @@ This manual assumes you are already familiar with Vuex https://vuex.vuejs.org/en
 
 All described (non-example) API-based classes/interfaces can be found in the `haxevx.vuex.core.*` package. https://github.com/Glidias/haxevx/tree/master/src/haxevx/vuex/core
 
+Examples can be found (like `shoppingcart` example) at:
+https://github.com/Glidias/haxevx/tree/master/src/haxevx/vuex/examples
+
 ## Defining your Vuex Store `VxStore<S>`
 
 `VxStore` is the base class you should use for  your `Vuex.Store` store definition (ie. the `storeOptions` to be used in `Vuex.Store(storeOptions)` ). 
@@ -20,7 +23,8 @@ For example:
 	class AppStore extends VxStore<AppState>  
 	{	
 		
-		// ..class definition goes here
+		// ..your class fields, etc.
+
 		public function new() {
 			//strict = true; 
 			// state = ....  // define store's state according to it's type
