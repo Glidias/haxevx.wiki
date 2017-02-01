@@ -37,4 +37,4 @@ To set it up, create a new class to extend `VxStore<S>`, and supply the `S` para
 ## HaxeVx-only features 
 
 ### Namespace prefix `_` referencing
-You can use `IPrefixedState` interface as a helper interface to generate a proper type signature for type-hinting the underscore `_` field under a given store/module state.
+You can use `IPrefixedState` interface as a helper interface to generate a proper type signature for type-hinting the underscore `_` field under a given store/module state. Of course, this would only apply to classes, so, for typedefs, you would need to supply the underscore field manually as: `@:optional public var _(default, never):String;`
