@@ -7,7 +7,7 @@ This manual assumes you are already familiar with Vuex https://vuex.vuejs.org/en
 - `S` - Local State
 - `RS` - Root state
 
-All described (non-example) API-based classes/interfaces can be found in the `haxevx.vuex.core.*` package.
+All described (non-example) API-based classes/interfaces can be found in the `haxevx.vuex.core.*` package. https://github.com/Glidias/haxevx/tree/master/src/haxevx/vuex/core
 
 ## Defining your Vuex Store `VxStore<S>`
 
