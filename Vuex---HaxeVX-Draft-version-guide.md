@@ -31,9 +31,11 @@ For example:
 
 ### Defining Actions `IAction<S,RS>`
 
-### Defining Getters `IStoreGetters<S>`/`IGetters<S,RS>`
+### Defining Store Getters `IStoreGetters<S>`
 
 ### Defining Modules `IModule<S,RS>`
+
+### Defining Additional Getters `IGetters<S,RS>`
 
 ## Launching your Vuex Store and Vue  `VxBoot`
 
