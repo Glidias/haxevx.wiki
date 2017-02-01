@@ -1,16 +1,18 @@
-# Defining Store `VxStore<S>`
+# Vuex - HaxeVX User Manual
 
-## Defining Mutations `IMutation<S,RS>`
+## Defining Store `VxStore<S>`
 
-## Defining Actions `IAction<S,RS>`
+### Defining Mutations `IMutation<S,RS>`
 
-## Defining Getters `IStoreGetters<S>`/`IGetters<S,RS>`
+### Defining Actions `IAction<S,RS>`
 
-## Defining Modules `IModule<S,RS>`
+### Defining Getters `IStoreGetters<S>`/`IGetters<S,RS>`
 
-# Launching your Vuex App `VxBoot`
+### Defining Modules `IModule<S,RS>`
 
-# HaxeVx-only features 
+## Launching your Vuex App `VxBoot`
+
+## HaxeVx-only features 
 
 ### Namespace prefix `_` referencing
 You can use `IPrefixedState` interface as a helper interface to generate a proper type signature for type-hinting the underscore `_` field under a given store/module state.
