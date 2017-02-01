@@ -39,7 +39,7 @@ For example:
 
 ### Defining Modules `IModule<S,RS>`
 
-## Launching your Vuex Store and Vue  `VxBoot`
+## Launching your Vuex Store and Vue with `VxBoot`
 
 ## HaxeVx-only features 
 
