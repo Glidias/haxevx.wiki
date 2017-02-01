@@ -1,5 +1,7 @@
 # Vuex - HaxeVX User Manual
 
+This manual assumes you are already familiar with Vuex https://vuex.vuejs.org/en/ , and only covers the differences of using HaxeVx for Vuex, compared to using regular Javascript for Vuex.
+
 ## Defining Store `VxStore<S>`
 
 ### Defining Mutations `IMutation<S,RS>`
@@ -10,7 +12,7 @@
 
 ### Defining Modules `IModule<S,RS>`
 
-## Launching your Vuex App `VxBoot`
+## Launching your Vuex Store and Vue  `VxBoot`
 
 ## HaxeVx-only features 
 
