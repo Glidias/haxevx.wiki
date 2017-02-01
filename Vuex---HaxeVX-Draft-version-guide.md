@@ -2,7 +2,9 @@
 
 This manual assumes you are already familiar with Vuex https://vuex.vuejs.org/en/ , and only covers the differences of using HaxeVx for Vuex, compared to using regular Javascript for Vuex.
 
-## Defining Store `VxStore<S>`
+## Defining your Vuex Store `VxStore<S>`
+
+`VxStore` is a class-based version of  your `Vuex.Store` store definition (ie. the `storeOptions` to be used in `Vuex.Store(storeOptions)` ). It consist of autobuild macros to reflect the necessary store properties to Vuex, given the necessary compile-time metadata-annotated class fields and field-naming conventions.
 
 ### Defining Mutations `IMutation<S,RS>`
 
@@ -18,5 +20,3 @@ This manual assumes you are already familiar with Vuex https://vuex.vuejs.org/en
 
 ### Namespace prefix `_` referencing
 You can use `IPrefixedState` interface as a helper interface to generate a proper type signature for type-hinting the underscore `_` field under a given store/module state.
-
-
