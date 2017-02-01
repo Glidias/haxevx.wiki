@@ -4,7 +4,7 @@ This manual assumes you are already familiar with Vuex https://vuex.vuejs.org/en
 
 ## Defining your Vuex Store `VxStore<S>`
 
-`VxStore` is a class-based version of  your `Vuex.Store` store definition (ie. the `storeOptions` to be used in `Vuex.Store(storeOptions)` ). It consist of autobuild macros to reflect the necessary store properties to `Vuex.Store` constructor, given the necessary compile-time metadata-annotated class fields and field-naming conventions.
+`VxStore` is a Haxe class-based version of  your `Vuex.Store` store definition (ie. the `storeOptions` to be used in `Vuex.Store(storeOptions)` ). It consist of autobuild macros to reflect the necessary store properties to `Vuex.Store` constructor, given the necessary compile-time metadata-annotated class fields and field-naming conventions as described below.
 
 ### Defining Mutations `IMutation<S,RS>`
 
