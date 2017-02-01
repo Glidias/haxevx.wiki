@@ -43,9 +43,9 @@ For example:
 
 Below are the key differences of HaxeVx for Vuex, vs regular Vuex.
 
-### Manual namespace-handling among Mutations/Actions
+### Manual namespace-handling among Mutations/Actions `@:useNamespacing`
 
-As described in `IMutator`/`IAction` section, instead of using a `@:namespaced` Vuex setting to restrict everything to local module namespace, you could, with proper planning of classes and such, manually control which of the mutations/actions could work in global namespace, versus which should work in local module namespace.
+As described in `IMutator`/`IAction` section, instead of using a `@:namespaced` Vuex setting to restrict everything to local module namespace, you could, with proper planning of classes and such, manually control which of the mutations/actions could work in global namespace, versus which should work in local module namespace (via `@:useNamespacing` annotation).
 
 ### Auto-namespaced getter referencing 
 
