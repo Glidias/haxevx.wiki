@@ -47,7 +47,7 @@ To get proper type-completion with `_` namespace reference property, the recomme
 `public var _(default, never):String;`
 
 **For State Classes**
-You can implement `IPrefixedState` interface as a helper interface to generate a proper type signature for type-hinting the underscore `_` field under a given store/module state (depends on your IDE's capabilities). 
+You can implement `IPrefixedState` interface as a helper/checker interface to generate a proper type signature as shown above (depends on your IDE's capabilities). 
 
 **For State Typedefs**
 Of course, the above would only apply to classes, since classes are only able to implement interfaces, but, for typedefs, you could  supply the underscore field manually as: `@:optional public var _(default, never):String;`
