@@ -37,17 +37,15 @@ For example:
 
 Just define any amount of static var fields via `@:mutator` notation.
 
-examples:
-
-- `@:mutator static var mutator:SomeMutatorClass`
+example:
+`@:mutator static var mutator:SomeMutatorClass`
 
 ### Defining Actions `IAction<S,RS>`
 
 Just define any amount of static var fields via `@:action` notation, linking to a concrete `IAction` class implementation.
 
-examples:
-
-- `@:action static var action:SomeActionClass`
+example:
+`@:action static var action:SomeActionClass`
 
 ### Defining Store Getters `IStoreGetters<S>`
 
