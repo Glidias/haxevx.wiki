@@ -41,6 +41,12 @@ For example:
 
 ## HaxeVx-only features 
 
+Below are the key differences of HaxeVx for Vuex, vs regular Vuex.
+
+### Manual namespace-handling among Mutations/Actions
+
+As described in `IMutator`/`IAction` section, instead of using a `@:namespaced` Vuex setting to restrict everything to local module namespace, you could, with proper planning of classes and such, manually control which of the mutations/actions could work in global namespace, versus which should work in local module namespace.
+
 ### Auto-namespaced getter referencing 
 
 A module's namespaced getter value can be quickly accessed from the `store` reference via something like `store.someModule.aModule.bModule.getterName`. All module-based namespacing is already handled behind the scenes already. Under HaxeVx conventions, all module getters are set up based on where they are dynamically located in the module tree, and can never overwrite globally namespaced getters on the root store.
