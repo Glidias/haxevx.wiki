@@ -77,7 +77,7 @@ A corresponding instance-based `get_fieldName()` accessor helper field is automa
 
 So, for example, you can access the getter value securely like: `store.additionalGetters.fieldName`, or within the module options like `store.someModule.anotherModule.additionalGetters.fieldName`.
 
-*How it works?* `Get_fieldName` static methods will be imported into the Vuex store or module `getters` options definition using the `fieldName` after the `Get_` identifier prefix. With the generated `get_fieldName()` Haxe-based accessor, all namespacing (based on class package and registered vuex module location) is handled automatically behind the scenes to retrieve the getter value from the current store or module's state's location.
+> **How it works?** `Get_fieldName` static methods will be imported into the Vuex store or module `getters` options definition using the `fieldName` after the `Get_` identifier prefix. With the generated `get_fieldName()` Haxe-based accessor, all namespacing (based on class package and registered vuex module location) is handled automatically behind the scenes to retrieve the getter value from the current store or module's state's location.
 
 ### Defining Modules `IModule<S,RS>`
 
