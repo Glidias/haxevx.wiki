@@ -13,6 +13,8 @@ This manual assumes you are already familiar with Vuex https://vuex.vuejs.org/en
 
 To set it up, create a new class to extend `VxStore<S>`, and supply the `S` parameter to point to the given local state type for your given class (which should act as the root state for all modules and action contexts running under your current store).
 
+For example:
+
 	class AppStore extends VxStore<AppState>  
 	{	
 		
