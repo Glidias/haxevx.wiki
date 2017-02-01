@@ -10,9 +10,9 @@
 
 # Launching your Vuex App `VxBoot`
 
-# Misc
+# HaxeVx-only features (differences from vanilla Vuex)
 
-### Defining Namespace prefix `_` typehinting `IPrefixedState`
-
+### Defining Namespace prefix `_` for typehinting 
+You can use `IPrefixedState` interface as a helper interface to generate a proper type signature for type-hinting the underscore `_` field under a given store/module state.
 
 
