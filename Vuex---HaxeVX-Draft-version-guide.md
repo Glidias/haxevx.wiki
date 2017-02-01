@@ -38,7 +38,7 @@ For example:
 Just define any amount of static var fields via `@:mutator` notation, linking to a concrete `IMutator` class implementation.
 
 example:
-`@:mutator static var mutator:SomeMutatorClass`
+`@:mutator static var mutator:SomeMutatorClass;`
 
 A class implementing `IMutator`, must consist **only** of class instance methods, each method being a Vuex Mutation handler.
 
@@ -47,11 +47,16 @@ A class implementing `IMutator`, must consist **only** of class instance methods
 Just define any amount of static var fields via `@:action` notation, linking to a concrete `IAction` class implementation.
 
 example:
-`@:action static var action:SomeActionClass`
+`@:action static var action:SomeActionClass;`
 
 A class implementing `IAction`, must consist **only** of class instance methods, each method being a Vuex Action handler.
 
 ### Defining Store Getters `IStoreGetters<S>`
+
+Define a public readonly class instance field called `getters` within the VxStore class. The  field type should be a class implementing `IStoreGetters`.
+
+example:
+`public var getters(default,never):MyStoreGetters;`
 
 ### Defining Additional Getters `IGetters<S,RS>`
 
