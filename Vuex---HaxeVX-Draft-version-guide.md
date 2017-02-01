@@ -29,9 +29,19 @@ For example:
 
 `VxStore` consist of autobuild macros to reflect the necessary store properties to `Vuex.Store` constructor, given the necessary compile-time metadata-annotated class fields, autoBuild interfaces, and field-naming conventions as described below.
 
-### Defining Mutations `IMutation<S,RS>`
+### Defining Mutations `IMutation<S,RS>`, linking to an `IMutator` class.
+
+Just define any amount of static var fields via `@:mutator` notation.
+
+eg.
+`@:mutator static var mutator:SomeMutatorClass`
 
 ### Defining Actions `IAction<S,RS>`
+
+Just define any amount of static var fields via `@:action` notation, linking to an `IAction` class.
+
+eg,
+`@:action static var action:SomeActionClass`
 
 ### Defining Store Getters `IStoreGetters<S>`
 
