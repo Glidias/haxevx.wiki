@@ -41,7 +41,18 @@ For example:
 
 ## HaxeVx-only features 
 
+### Auto-namespaced getter referencing 
+
+A module getter can be quickly accessed from the `store` reference via something like `store.someModule.aModule.bModule.getterName`. All namespacing is already handled behind the scenes already.
+
 ### Namespace prefix `_` referencing
+
+You can access modules' namespaces from the given store reference (or state itself), with full strict-typed Intellisense.
+
+For example, it's recorded namespace of module or store state can be easily accessed with underscore property of (the Haxe-based) module definition, like `store.someModule.aModule.bModule._`. 
+
+Likewise, the same underscore property is available on the module state itself, eg.  `store.state.someModule.aModule.bModule._`, assuming there's state available across the property chain.
+
 To get proper type-completion with `_` namespace reference property, the recommended best practice is to represent the namespace prefix field in the following readonly format:
 
 `public var _(default, never):String;`
