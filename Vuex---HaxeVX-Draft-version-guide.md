@@ -43,15 +43,15 @@ For example:
 
 ### Auto-namespaced getter referencing 
 
-A module getter can be quickly accessed from the `store` reference via something like `store.someModule.aModule.bModule.getterName`. All namespacing is already handled behind the scenes already.
+A module's namespaced getter value can be quickly accessed from the `store` reference via something like `store.someModule.aModule.bModule.getterName`. All module-based namespacing is already handled behind the scenes already. Under HaxeVx conventions, all module getters are set up based on where they are dynamically located in the module tree, and can never overwrite globally namespaced getters on the root store.
 
 ### Namespace prefix `_` referencing
 
-You can access modules' namespaces from the given store reference (or state itself), with full strict-typed Intellisense.
+You can access modules' namespaces from the given store reference (or state itself), with full strict-typed Intellisense without having to touch any strings.
 
 For example, it's recorded namespace of module or store state can be easily accessed with underscore property of (the Haxe-based) module definition, like `store.someModule.aModule.bModule._`. 
 
-Likewise, the same underscore property is available on the module state itself, eg.  `store.state.someModule.aModule.bModule._`, assuming there's state available across the property chain.
+Likewise, the same underscore property is available on the module state itself, eg.  `store.state.someModule.aModule.bModule._`, assuming there's non-null states available across the property chain.
 
 To get proper type-completion with `_` namespace reference property, the recommended best practice is to represent the namespace prefix field in the following readonly format:
 
