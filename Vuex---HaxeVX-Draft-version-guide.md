@@ -39,8 +39,7 @@ For example:
 ## HaxeVx-only features 
 
 ### Namespace prefix `_` referencing
-
-The recommended best practice is to represent the namespace prefix field in the following readonly format:
+To get proper type-completion with `_` namespace reference property, the recommended best practice is to represent the namespace prefix field in the following readonly format:
 
 `public var _(default, never):String;`
 
