@@ -33,12 +33,14 @@ For example:
 
 `VxStore` consist of autobuild macros to reflect the necessary store properties to `Vuex.Store` constructor, given the necessary compile-time metadata-annotated class fields, autoBuild interfaces, and field-naming conventions as described below.
 
-### Defining Mutations `IMutation<S,RS>`, linking to a concrete `IMutator` class implementation.
+### Defining Mutations `IMutation<S,RS>`.
 
-Just define any amount of static var fields via `@:mutator` notation.
+Just define any amount of static var fields via `@:mutator` notation, linking to a concrete `IMutator` class implementation.
 
 example:
 `@:mutator static var mutator:SomeMutatorClass`
+
+A class implementing `IMutator`, must consist **only** of class instance methods, each method being a Vuex Mutation handler.
 
 ### Defining Actions `IAction<S,RS>`
 
@@ -46,6 +48,8 @@ Just define any amount of static var fields via `@:action` notation, linking to 
 
 example:
 `@:action static var action:SomeActionClass`
+
+A class implementing `IAction`, must consist **only** of class instance methods, each method being a Vuex Action handler.
 
 ### Defining Store Getters `IStoreGetters<S>`
 
