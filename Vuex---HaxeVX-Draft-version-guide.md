@@ -12,7 +12,7 @@
 
 # Misc
 
-## Defining Namespace prefix `_` typehinting `IPrefixedState`
+### Defining Namespace prefix `_` typehinting `IPrefixedState`
 
 
 
