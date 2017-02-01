@@ -38,7 +38,7 @@ To set it up, create a new class to extend `VxStore<S>`, and supply the `S` para
 
 ### Namespace prefix `_` referencing
 
-The reccomended best practice is to represent the namespace prefix field in the following readonly format:
+The recommended best practice is to represent the namespace prefix field in the following readonly format:
 
 `public var _(default, never):String;`
 
