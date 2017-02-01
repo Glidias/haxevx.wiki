@@ -11,7 +11,7 @@ This manual assumes you are already familiar with Vuex https://vuex.vuejs.org/en
 
 `VxStore` is the base class you should use for  your `Vuex.Store` store definition (ie. the `storeOptions` to be used in `Vuex.Store(storeOptions)` ). 
 
-To set it up, create a new class to extend `VxStore<S>`, and supply the `S` parameter to point to the given local state type for your given class (which should act as the root state for all modules and action contexts running under this store).
+To set it up, create a new class to extend `VxStore<S>`, and supply the `S` parameter to point to the given local state type for your given class (which should act as the root state for all modules and action contexts running under your current store).
 
 	class AppStore extends VxStore<AppState>  
 	{	
