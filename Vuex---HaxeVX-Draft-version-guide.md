@@ -21,6 +21,7 @@ For example:
 		// ..class definition goes here
 		public function new() {
 			//strict = true; 
+                        // state = ....  // define store's state here according to it's type
 		}
 	}
 
