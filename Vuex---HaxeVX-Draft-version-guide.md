@@ -255,7 +255,7 @@ Obviously, extending classes can define their own methods besides any overriding
 	class ProductListMutator2 extends ProductListMutator  {
 
 		override function addToCart(state:ProductListModel, payload:ProductIdentifier):Void {
-			// respond to ProductListMutator|addToCart by re-using parent implementation
+			// respond to AppMutator|addToCart by re-using parent implementation
 			super.addToCart(state, payload);
 		}
 		
