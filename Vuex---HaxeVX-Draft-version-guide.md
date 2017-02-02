@@ -224,7 +224,7 @@ Abridged preview:
 
 	class AppMutator<S> implements IMutator<S, NoneT>  {
 
-		override function addToCart(state:S, payload:ProductIdentifier):Void {
+		function addToCart(state:S, payload:ProductIdentifier):Void {
 			// .....
 		}
 	}
