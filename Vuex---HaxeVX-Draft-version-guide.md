@@ -210,7 +210,7 @@ Best practice is to first create a `VxBoot` instance, and start the store (`VxSt
 
 # Advanced:
 
-This section covers specific features highly specific to HaxeVx only.
+This section covers specific advanced features highly specific to HaxeVx only, mainly with regards to Modules.
 
 ## 1 or more modules responding to the same mutation/action. 
 
