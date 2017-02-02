@@ -100,7 +100,7 @@ examples:
 
 ### Defining Store Getters `IStoreGetters<S>`
 
-Define a public readonly class instance field called `getters` within the VxStore class. The  field type should be a class implementing `IStoreGetters`.
+Define a public readonly class instance field called `getters` within the VxStore class, with access control of `(default,never)`. The  field type should be a class implementing `IStoreGetters`.
 
 example:
 `public var getters(default,never):MyStoreGetters;`
@@ -109,7 +109,7 @@ The getter values can be accessed via `store.getters.fieldName` like in regular 
 
 ### Defining Additional Getters `IGetters<S,RS>`
 
-Define a public readonly class instance field with annotation `@:getters`, including private set access within the VxStore or IModule-based class. The  field type should be a class implementing `IGetters`.
+Define a public readonly class instance field with annotation `@:getters`, with access control of `(default,null)` within the VxStore or IModule-based class. The  field type should be a class implementing `IGetters`.
 
 example:
 `@:getter public var gettersAdditional(default,null):AdditionalGetters;`
