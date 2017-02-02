@@ -120,7 +120,7 @@ The getter values can be accessed via `store.gettersAdditional.fieldName`, unlik
 
 Getter-based classes are to contain any number of `public static function Get_fieldName(state)` methods (each method prefixed with `Get_`). Each of these methods will correspond to a Vuex getter handler. 
 
-	class AppGetters implements IGetters<AppState, NoneT> 
+	class AdditionalGetters implements IGetters<AppState, NoneT> 
 	{
 
 		public static function Get_allProducts(state:AppState):Array<ProductInCart> {
