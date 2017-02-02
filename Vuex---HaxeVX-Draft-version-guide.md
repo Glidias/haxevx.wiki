@@ -192,7 +192,7 @@ Alternatively, instead of using a global `@:namespaced` annotation on the module
 		@:action @:useNamespacing static var modActions:ModActions;
 	}
 
-If you use `@:useNamespacing` annotations for individual fields, you CANNOT use `@:namespaced` annotation for your module class (ie. a  compiler warning will warn you with: `Annotation @:useNamespacing is ignored. Class is already @:namespaced`. 
+If you use `@:useNamespacing` annotations for individual fields, you CANNOT use `@:namespaced` annotation for your module class (ie. a  compiler warning will warn you with: `Annotation @:useNamespacing is ignored. Class is already `@:namespaced`. 
 
 ## Integrating with  Vue component classes
 
@@ -211,6 +211,9 @@ To dispatch/commit strictly typed actions/mutations, you can (similar to `IActio
 		@:mutator static var cartMutator:CartMutator<Dynamic>; 
 
                 //  .....
+		function doSomething() {
+			dispatcher._performSomeMethod(store, 123);       
+		}
 	}
 
 The metadata is meant for best-pratice clarity and in-development checks, and would still work without it. To get it to work, you can just call any underscore helper methods that were generated under the given `IAction`/`IMutator` classes , eg. `dispatcher._performSomeMethod(store, ...)`, and supply the necessary parameters such as store, and payload (if needed), etc. This works similar to sending dispatches/commits via action handlers in `IAction` classes.
