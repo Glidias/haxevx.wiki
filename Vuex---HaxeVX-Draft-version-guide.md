@@ -276,5 +276,5 @@ By default, it's assume to be in development environment.
 
 Here are some compile flag settings you can use:
 
-`-D production` - Avoids all checks for smallest possible file size deployment. Use this for production deploy.
-`-D skip_singleton_check` - Avoids mutator/action dependency-link checkings between store/modules and components/actions.
+- `-D production` - Avoids all checks for smallest possible file size deployment. Use this for production deploy.
+- `-D skip_singleton_check` - Avoids mutator/action dependency-link checkings between store/modules and components/actions.
