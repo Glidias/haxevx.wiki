@@ -296,7 +296,7 @@ Alternatively, instead of using a global `@:namespaced` annotation on the module
 		@:action @:useNamespacing static var modActions:ModActions;
 	}
 
-If you use `@:useNamespacing` annotations for individual fields, you CANNOT use `@:namespaced` annotation for your module class (ie. a  compiler warning will warn you with: `Annotation @:useNamespacing is ignored. Class is already `@:namespaced`. 
+If you use `@:useNamespacing` annotations for individual fields, you CANNOT use `@:namespaced` annotation for your module class (ie. a  compiler warning will warn you with: `Annotation @:useNamespacing is ignored. Class is already @:namespaced`. 
 
 ### Auto-namespaced getter referencing 
 
