@@ -116,6 +116,8 @@ example:
 
 The getter values can be accessed via `store.gettersAdditional.fieldName`, unlike regular Vuex. This is a HaxeVx-specific feature.
 
+Take note that all `@:getter` fields are public instance-based fields, unlike static `@:mutator`/`@:action` declarations.
+
 ### Defining Getter Classes / How Getters work
 
 Getter-based classes are to contain any number of `public static function Get_fieldName(state)` methods (each method prefixed with `Get_`). Each of these methods will correspond to a Vuex getter handler. 
@@ -139,7 +141,35 @@ So, for example, you can access the getter value securely like: `store.additiona
 
 The `public static function Get_fieldName(state)` handler methods may also be `private` as well, but there's no real reason to do so as it's useful to have the methods publicily available for standalone usage. You may also `inline` them as well at your own discretion, as it won't make any difference to Vuex getters, except when you're using the methods standalone.
 
+Also, you can expand the number of parameters in the getter functions to more than 1 parameter, similar to regular Vuex getter functions. 
+
+eg. `public static function Get_fieldName(state, getters)`
+eg. `public static function Get_fieldName(state, getters, rootState)`
+eg. `public static function Get_fieldName(state, getters, rootState, rootGetters)`
+
 ### Defining Modules `IModule<S,RS>`
+
+Just define any amount of  instance-based public var fields via `@:module` notation, linking to a concrete `IModule` class implementation. 
+
+example: `@:module public var subModule:MyModule`
+
+Take note that all `@:module` fields are public instance-based fields, unlike static `@:mutator`/`@:action` declarations.
+
+An `IModule` class can define it's own set of  getters locally within it's class similar to a `IGetters<S,RS>` implementation. However, it can also set up additional getters via public `@:getter` annotated fields.
+
+As expected, an `IModule` class can set up annotated static fields of `@:mutator`/`@:action` as well, similar to a `VxStore<S>` implementation. It can also contain additional `@:module` annotations.
+
+Take note that any `@:module` annotated fields may be initialized manually. (useful for handling custom setups)
+
+example: `@:module public var subModule:MyModule = new MyModule()`
+
+Or the field may be manually initialized within the constructor of a `VxStore`/`IModule` class. It's all up to you.
+
+If the value of the field is not initialized, HaxeVX macros will attempt to auto-instantantiate a module instance upon initialization to assign to the given field, assuming the constructor of the module is an empty constructor. To prevent automatic-instantiation, you should annotate the field with `@:manual` metadata.
+
+example: `@:module @:manual public var subModule:MyModule`
+
+This will allow you to set up module references that might conditionally be null (ie. they won't get registered as part of Vuex's module tree) if the field value is null/undefined upon initialization. `@:manual` annotations are particularly useful for recursive `IModules` of the same class type implementation, to prevent infinite recursion.
 
 ## Launching your Vuex Store and Vue with `VxBoot`
 
