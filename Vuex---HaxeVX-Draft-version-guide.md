@@ -366,7 +366,7 @@ Example (in Component class):
 		dispatcher._doSomething(store, 0);
 
 		// Do likewise, but only to affect a particular module instance
-		dispatcher._doSomething(store, 13, store.someModule.nestedModule._);
+		dispatcher._doSomething(store, 13, null, true, store.someModule.nestedModule._);
 	// }
 
 # Deployment
