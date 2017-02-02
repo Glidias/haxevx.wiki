@@ -1,6 +1,6 @@
 # Vuex - HaxeVX User Manual (Basic overview)
 
-This manual assumes you are already familiar with Vuex https://vuex.vuejs.org/en/ , and only covers the differences of using HaxeVx for Vuex, compared to using regular Javascript for Vuex.
+This manual assumes you are already familiar with Vuex https://vuex.vuejs.org/en/ , and only covers the differences of using HaxeVx for Vuex, compared to using regular Javascript for Vuex. 
 
 ## Key type parameters legend:
 
@@ -165,11 +165,11 @@ example: `@:module public var subModule:MyModule = new MyModule()`
 
 Or the field may be manually initialized within the constructor of a `VxStore`/`IModule` class. It's all up to you.
 
-If the value of the field is not initialized, HaxeVX macros will attempt to auto-instantantiate a module instance upon initialization to assign to the given field, assuming the constructor of the module is an empty constructor. To prevent automatic-instantiation, you should annotate the field with `@:manual` metadata.
+If the value of the field is not initialized, HaxeVX macros will generate code to attempt to auto-instantantiate a module instance upon initialization to assign it to the given field, assuming the constructor of the module class is a constructor without no parameters. To prevent automatic-instantiation, you should annotate the field with `@:manual` metadata.
 
 example: `@:module @:manual public var subModule:MyModule`
 
-This will allow you to set up module references that might conditionally be null (ie. they won't get registered as part of Vuex's module tree) if the field value is null/undefined upon initialization. `@:manual` annotations are particularly useful for recursive `IModules` of the same class type implementation (or circular/loop referencing modules), to prevent infinite recursion.
+This will allow you to set up module references that might conditionally be null (ie. they won't get registered as part of Vuex's module tree) if the field value is null/undefined upon initialization. `@:manual` annotations are particularly useful for recursive `IModules` of the same class type implementation (or circular/loop referencing modules), to prevent infinite recursion during initialization of modules in HaxeVx.
 
 ## Integrating with  Vue component classes `VxComponent<S,D,P>`
 
