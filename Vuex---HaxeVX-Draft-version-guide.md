@@ -1,4 +1,4 @@
-# Vuex - HaxeVX User Manual
+# Vuex - HaxeVX User Manual (Basic overview)
 
 This manual assumes you are already familiar with Vuex https://vuex.vuejs.org/en/ , and only covers the differences of using HaxeVx for Vuex, compared to using regular Javascript for Vuex.
 
@@ -206,7 +206,7 @@ Best practice is to first create a `VxBoot` instance, and start the store (`VxSt
 	boot.startVueWithRootComponent("#app", new App() );
 
 
-# Advanced
+# Advanced:
 
 ## Module namespacing `IModule<S,RS>`
 
