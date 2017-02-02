@@ -48,6 +48,7 @@ A class implementing `IMutator`, must consist **only** of private class instance
 
 	class SomeMutatorClass implements IMutator<AppState>
 	{
+		// payload parameter can be excluded for mutations that do not need payload
 		function setSomething(state:AppState, payload:Int) {
 			state.valueOfSomething = payload;
 		}
@@ -68,6 +69,7 @@ A class implementing `IAction`, must consist of private class instance methods, 
 	{
 		@:mutator static var mutations:SomeMutatorClass;
 		
+		// payload parameter can be excluded for actions that do not need payload
 		function doSomething(context:IVxContext, payload:Int) {
 			mutations._setSomething(context, 3);
 		}
