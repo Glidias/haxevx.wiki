@@ -230,7 +230,9 @@ Abridged preview:
 	}
 
 
-Then, for a specific module, you can create a module-type specific class,  extend the given base class and override any given  method to respond with it's own specific module state type case.
+Then, for a specific module, you can another specific `IMutator`/`IAction` class by  extending the given `IMutator`/`IAction` base class and override any given  method to respond with it's own specific module state type case.
+
+Example:
 
 	class CartMutator extends AppMutator<CartState>  {
 
@@ -248,7 +250,7 @@ And for another module:
 		}
 	}
 
-There you  have it, multiple modules (or more accruately, multiple mutator/action sets to be registered under a given module) can respond to the same mutation/action event.
+And there you  have it: Multiple modules (or more accruately, multiple `IMutator`/`IAction` sets to be registered under a given module) can respond to the same mutation/action event.
 
 ## Module namespacing schemes `IModule<S,RS>`
 
