@@ -294,7 +294,7 @@ Example:
 		@:mutator @:useNamespacing static var myMutations:MyMutations;
 		@:mutator static var otherMutations:MiscMutations;
 		
-		@:action static var globalActions:GlobalActions;
+		@:action static var globalActions:ModActions;
 		@:action @:useNamespacing static var modActions:ModActions;
 	}
 
@@ -343,6 +343,31 @@ You do this:
     classRef._doSomething(store, 13, null, true, store.someModule.nestedModule._);
 
 In this case, the parameter (after payload, if any) refers to native Vuex `DispatchOptions`/`CommitOptions` (which you can set to `null` if you don't need to specify any options) and the next parameter should be flagged as `true` to indicate namespacing must be used, and the last parameter is the actual string namespace prefix to use for a particular module location. Since the string can be referenced safely via a HaxeVX module `public var _(default,never):String` property, you get full strict-typing and zero chance of typos when dispatching/commiting something to target a specific module instance only.
+
+For a given module that is able to respond both globally and locally to the same set of actions/mutations, one common trick is to define a duplicate set of actions/mutations  by using same action/mutator class for both fields. One of the fields are marked with `@:useNamespacing` while the other field isn't to differentiate different registration scopes.
+
+Example (in Module class):
+
+	class Products implements IModule<ModuleState, NoneT> {
+		var state:ModuleState;
+
+		// the "trick"
+		@:action static var globalActions:ModActions;
+		@:action @:useNamespacing static var modActions:ModActions;
+	}
+
+Example (in Component class):
+
+	// In class body
+	static var dispatcher:ModActions;
+
+	// In some method body {
+		// Do something to  globally affect all relavant registered modules
+		dispatcher._doSomething(store, 0);
+
+		// Do likewise, but only to affect a particular module instance
+		dispatcher._doSomething(store, 13, store.someModule.nestedModule._);
+	// }
 
 # Deployment
 
