@@ -82,7 +82,7 @@ A corresponding `public inline function _doSomething(context:IVxContext, payload
 The `context:IVxContext` mirrors the `context` parameter in Vuex's action handler functions, except that you can type the `context:IVxContext` to any extended class types (ie. `IVxContext1` to `IVxContext4`) accordingly to allow you to access different properties from the given store context. This allows you to limit/expand the access scope of the Vuex's action `context` parameter for a particular action handler.
 
 - `IVxContext` is the base interface with the basic store `commit` and `dispatch` functions.
-- `IVxContext1<S> extends IVxContext` supports additional `S` type parameter for current context `state`. This interfaces is also implemented by `VxStore` by default.
+- `IVxContext1<S> extends IVxContext` supports additional `S` type parameter for current context `state`. This interface is also implemented by `VxStore` by default.
 - `IVxContext2<S,Dynamic> extends IVxContext1` supports additional `Dynamic` type parameter for current context `getters`, which might refer to the current module's getters if the module registering this action instance is using `namespaced:true` option, or root getters if the module isn't namespaced (by default). 
 - `IVxContext3<S,Dynamic,RS> extends IVxContext2` supports additional `RS` type parameter for root store's state via `rootState` property.
 - `IVxContext4<S,Dynamic,RS, Dynamic> extends IVxContext3` supports the last `Dynamic` type parameter for root store's getters via `rootGetters` property. 
