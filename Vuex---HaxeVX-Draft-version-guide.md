@@ -212,7 +212,7 @@ Best practice is to first create a `VxBoot` instance, and start the store (`VxSt
 
 This section covers specific features highly specific to HaxeVx only.
 
-## 1 or more modules responding to mutations/actions. 
+## 1 or more modules responding to the same mutation/action. 
 
 As you know, a mutation/action sent through the store via `commit`/`dispatch` in Vuex is globally namespaced, so it's possible for a given mutation/action to affect multiple modules as well registered under that store.  
 
