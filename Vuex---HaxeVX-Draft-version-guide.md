@@ -255,7 +255,7 @@ Obviously, extending classes can define their own methods besides any overriding
 	class ProductListMutator2 extends ProductListMutator  {
 
 		override function addToCart(state:ProductListModel, payload:ProductIdentifier):Void {
-			// respond to ProductListMutator|addToCart by re-using the same implementation
+			// respond to ProductListMutator|addToCart by re-using parent implementation
 			super.addToCart(state, payload);
 		}
 		
@@ -266,7 +266,7 @@ Obviously, extending classes can define their own methods besides any overriding
 		function addToCart3(state:ProductListModel, payload:ProductIdentifier):Void {
 			// respond to own ProductListMutator2|addToCart3 by reusing another function from parent class
 			super.addToCart(state, payload);
-			// Caveat/Warning: You cannot NOT re-use a function from the same local class, though!
+			// Caveat/Warning: You cannot NOT re-use a function from the same local class instance, though!
                      // (nor you should, under Vuex conventions..)
 		}
 	}
