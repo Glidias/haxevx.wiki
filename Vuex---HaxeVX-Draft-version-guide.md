@@ -283,10 +283,10 @@ Instead of:
 
 You do this:
 
-    // dispatch to store with payload, and included namespace parameter
+    // dispatch to store with payload, and include namespace parameter to target specific module only
     classRef._doSomething(store, 13, null, true, store.someModule.nestedModule._);
 
-In this case, the parameter (after payload, if any) refers to native Vuex `DispatchOptions`/`CommitOptions` (which you can set to `null` if you don't need to specify any options) and the next parameter should be flagged as `true` to indicate namespacing must be used, and the last parameter is the actual string namespace prefix to use for a particular module location. Since the string can be referenced automatically via the HaxeVX module's `public var _(default,never):String` property, you get full strict-typing and zero chance of typos when dispatching/commiting something to target a specific module only.
+In this case, the parameter (after payload, if any) refers to native Vuex `DispatchOptions`/`CommitOptions` (which you can set to `null` if you don't need to specify any options) and the next parameter should be flagged as `true` to indicate namespacing must be used, and the last parameter is the actual string namespace prefix to use for a particular module location. Since the string can be referenced automatically via a HaxeVX module `public var _(default,never):String` property, you get full strict-typing and zero chance of typos when dispatching/commiting something to target a specific module instance only.
 
 # Deployment
 
