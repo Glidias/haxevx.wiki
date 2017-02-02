@@ -210,7 +210,9 @@ Best practice is to first create a `VxBoot` instance, and start the store (`VxSt
 
 # Advanced:
 
-## Module namespacing `IModule<S,RS>`
+This section covers specific features highly specific to HaxeVx only, and isn't available on regular Vuex.
+
+## Module namespacing schemes `IModule<S,RS>`
 
 An `IModule` class may use the native Vuex's `namespaced:true` module setting by annotating itself with `@:namespaced` metadata. This will cause namespacing to be handled completely by native Vuex behind the scenes.
 
@@ -220,7 +222,7 @@ An `IModule` class may use the native Vuex's `namespaced:true` module setting by
 		//...	
 	}
 
-Alternatively, instead of using a global `@:namespaced` annotation on the module class which would tie all your mutations/actions to be automatically prefixed by the module namespace path, you can instead manually annotate individual `@:mutator` or `@:action` fields with `@:useNamespacing` instead. This HaxeVx-only feature allows you to apply a mixture of mutations/actions, some of which may/may not be namespaced, allowing a module to respond to both module-specific dispatches/commits and root dispatches/commits. By default, all `@:mutation` and `@:action` fields under the module class are not namespaced, so that they can globally respond to root dispatches/commits. Thus, `@:useNamespacing` annotations allow you to manually control which mutations/actions are meant to respond from global scope versus module scope. Example:
+Alternatively, instead of using a global `@:namespaced` annotation on the module class which would tie all your mutations/actions to be automatically prefixed by the module namespace path, you can instead manually annotate individual `@:mutator` or `@:action` fields with `@:useNamespacing` instead. This HaxeVx-only feature allows you to apply a mixture of mutations/actions, some of which may/may not be namespaced, allowing a module to respond to both module-specific dispatches/commits and root dispatches/commits. By default, all `@:mutation` and `@:action` fields under the module class are not namespaced, so that they can globally respond to root dispatches/commits. Thus, `@:useNamespacing` annotations allow you to manually control which mutations/actions are meant to respond from global scope versus module scope. This allows a module to respond both globally and locally (if it needs to) at the same time. Example:
 
 	class Products implements IModule<ProductListModel, NoneT>
 	{
@@ -234,16 +236,6 @@ Alternatively, instead of using a global `@:namespaced` annotation on the module
 	}
 
 If you use `@:useNamespacing` annotations for individual fields, you CANNOT use `@:namespaced` annotation for your module class (ie. a  compiler warning will warn you with: `Annotation @:useNamespacing is ignored. Class is already `@:namespaced`. 
-
-
-## HaxeVx-only features 
-
-Below are the key differences of HaxeVx for Vuex, vs regular Vuex.
-
-### Manual namespace-handling among Mutations/Actions `@:useNamespacing`
-
-As described earlier, instead of using a `@:namespaced` Vuex setting to restrict everything to local module namespace, you could, with proper planning of classes and such, manually control which of the mutations/actions could work in global namespace, versus which should work in local module namespace (via `@:useNamespacing` annotation alongside the `@:mutator`/`@:action` field).
-
 
 ### Auto-namespaced getter referencing 
 
