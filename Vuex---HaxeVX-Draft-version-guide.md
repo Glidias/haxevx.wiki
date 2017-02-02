@@ -169,7 +169,7 @@ If the value of the field is not initialized, HaxeVX macros will attempt to auto
 
 example: `@:module @:manual public var subModule:MyModule`
 
-This will allow you to set up module references that might conditionally be null (ie. they won't get registered as part of Vuex's module tree) if the field value is null/undefined upon initialization. `@:manual` annotations are particularly useful for recursive `IModules` of the same class type implementation, to prevent infinite recursion.
+This will allow you to set up module references that might conditionally be null (ie. they won't get registered as part of Vuex's module tree) if the field value is null/undefined upon initialization. `@:manual` annotations are particularly useful for recursive `IModules` of the same class type implementation (or circular/loop referencing modules), to prevent infinite recursion.
 
 ## Launching your Vuex Store and Vue with `VxBoot`
 
