@@ -53,9 +53,9 @@ Such static functions can be public as well in order to be used in other context
 
 If you use the `@:namespaced` metadata on the given module class, Haxe will ALWAYS have such a module set with the vuex setting `namespaced:true`, always.  This will cause all mutations, actions, etc. as such to be deemed already registered as namespaced on native Vuex's end.
 
-Alternatively, instead of using a global `@:namespaced` annotation on the module class which would tie all your mutations/actions to be automatically prefixed by the module namespace path, you can instead manually further annotate individual `@:mutator` or `@:action` fields with `@:usenamespacing` instead. This HaxeVx only feature allows you to apply a mixture of mutations/actions, some of which may/may not be namespaced, allowing a module to respond to both module-specific dispatches/commits and root dispatches/commits. By default, all `@:mutation` and `@:action` fields under the module class are not namespaced, so that they can globally respond to root dispatches/commits. Thus, `@:usenamespacing` annotations allow you to manually control which mutations/actions are meant to respond from global scope versus module scope.
+Alternatively, instead of using a global `@:namespaced` annotation on the module class which would tie all your mutations/actions to be automatically prefixed by the module namespace path, you can instead manually further annotate individual `@:mutator` or `@:action` fields with `@:useNamespacing` instead. This HaxeVx only feature allows you to apply a mixture of mutations/actions, some of which may/may not be namespaced, allowing a module to respond to both module-specific dispatches/commits and root dispatches/commits. By default, all `@:mutation` and `@:action` fields under the module class are not namespaced, so that they can globally respond to root dispatches/commits. Thus, `@:useNamespacing` annotations allow you to manually control which mutations/actions are meant to respond from global scope versus module scope.
 
-If you use `@:usenamespacing` annotations for individual fields, you CANNOT use `@:namespaced` annotation for your module class (ie. a  compiler warning will warn you with: `Annotation @:usenamespacing is ignored. Class is already @:namespaced`. 
+If you use `@:useNamespacing` annotations for individual fields, you CANNOT use `@:namespaced` annotation for your module class (ie. a  compiler warning will warn you with: `Annotation @:useNamespacing is ignored. Class is already @:namespaced`. 
 
 Type limitation caveats within `Get_` static function handlers:
 
@@ -271,7 +271,7 @@ For `VxStore`, a macro-generated call to Init will automatically be added to the
                     actionBuildFieldName ._SetInto(d, #if(useNamespacing(buildField)) useNS #else "" #end ) ); 
 	   // ...
 
-              // whether to use `useNS` setting or not is dependent on it's build field having @:usenamespacing annotations or not. 
+              // whether to use `useNS` setting or not is dependent on it's build field having @:useNamespacing annotations or not. 
 
                 // For any @:module field add-ons
 		// if got modules, set up parameters over def with given namespace 
