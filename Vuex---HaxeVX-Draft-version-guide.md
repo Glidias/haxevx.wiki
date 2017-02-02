@@ -116,7 +116,7 @@ example:
 
 The getter values can be accessed via `store.gettersAdditional.fieldName`, unlike regular Vuex. This is a HaxeVx-specific feature.
 
-Take note that all `@:getter` fields are public instance-based fields, unlike static `@:mutator`/`@:action` declarations.
+Take note that all `@:getter`/`getter` fields are public instance-based fields, unlike static `@:mutator`/`@:action` declarations.
 
 ### Defining Getter Classes / How Getters work
 
