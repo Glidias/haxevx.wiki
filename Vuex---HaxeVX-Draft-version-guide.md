@@ -283,7 +283,9 @@ An `IModule` class may use the native Vuex's `namespaced:true` module setting by
 		//...	
 	}
 
-Alternatively, instead of using a global `@:namespaced` annotation on the module class which would tie all your mutations/actions to be automatically prefixed by the module namespace path, you can instead manually annotate individual `@:mutator` or `@:action` fields with `@:useNamespacing` instead. This HaxeVx-only feature allows you to apply a mixture of mutations/actions, some of which may/may not be namespaced, allowing a module to respond to both module-specific dispatches/commits and root dispatches/commits. By default, all `@:mutation` and `@:action` fields under the module class are not namespaced, so that they can globally respond to root dispatches/commits. Thus, `@:useNamespacing` annotations allow you to manually control which mutations/actions are meant to respond from global scope versus module scope. This allows a module to respond both to global and module-instance-location specific events (if it needs to). Example:
+Alternatively, instead of using a global `@:namespaced` annotation on the module class which would tie all your mutations/actions to be automatically prefixed by the module namespace path, you can instead manually annotate individual `@:mutator` or `@:action` fields with `@:useNamespacing` instead. This HaxeVx-only feature allows you to apply a mixture of mutations/actions, some of which may/may not be namespaced, allowing a module to respond to both module-specific dispatches/commits and root dispatches/commits. By default, all `@:mutation` and `@:action` fields under the module class are not namespaced, so that they can globally respond to root dispatches/commits. Thus, `@:useNamespacing` annotations allow you to manually control which mutations/actions are meant to respond from global scope versus module scope. This allows a module to respond both to global and module-instance-location specific events (if it needs to). 
+
+Example:
 
 	class Products implements IModule<ProductListModel, NoneT>
 	{
