@@ -359,7 +359,7 @@ Example (in Module class):
 Example (in Component class):
 
 	// In class body
-	static var dispatcher:ModActions;
+	@:action static var dispatcher:ModActions;
 
 	// In some method body {
 		// Do something to  globally affect all relavant registered modules
