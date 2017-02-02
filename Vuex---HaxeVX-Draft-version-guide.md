@@ -9,6 +9,8 @@ This manual assumes you are already familiar with Vuex https://vuex.vuejs.org/en
 
 All described (non-example) API-based classes/interfaces can be found in the `haxevx.vuex.core.*` package. https://github.com/Glidias/haxevx/tree/master/src/haxevx/vuex/core
 
+If at anytime a particular type parameter is not applicable for a given context, a `NoneT` marker class can be used instead of `Dynamic` to represent fully None-Applicable types. The reason is that a `NoneT` marker class (which is a final empty blank class) will ensure no other type woudld suffice and nothing can be set/read on it, unlike `Dynamic` which can be inadvertedly replaced with some other type, or modified/read liberally due to it's untyped nature.
+
 Examples can be found (like `shoppingcart` example) at:
 https://github.com/Glidias/haxevx/tree/master/src/haxevx/vuex/examples
 
@@ -42,7 +44,14 @@ Just define any amount of static var fields via `@:mutator` notation, linking to
 example:
 `@:mutator static var mutator:SomeMutatorClass;`
 
-A class implementing `IMutator`, must consist **only** of private class instance methods, each method being a Vuex Mutation handler.
+A class implementing `IMutator`, must consist **only** of private class instance methods, each method being a Vuex Mutation handler. Example:
+
+	class SomeMutatorClass implements IMutator<AppState>
+	{
+		function setSomething(state:AppState, payload:Int) {
+			state.valueOfSomething = payload;
+		}
+	}
 
 ### Defining Actions `IAction<S,RS>`
 
@@ -52,6 +61,13 @@ example:
 `@:action static var action:SomeActionClass;`
 
 A class implementing `IAction`, must consist **only** of private class instance methods, each method being a Vuex Action handler.
+
+	class SomeActionClass implements IAction<AppState,NoneT>
+	{
+		function setSomething(state:AppState, payload:Int) {
+			state.valueOfSomething = payload;
+		}
+	}
 
 ### Defining Store Getters `IStoreGetters<S>`
 
