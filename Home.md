@@ -2,7 +2,7 @@ Welcome to the haxevx wiki!
 
 Guides for:
 
-### Vue: (npm v0.5)
+### Vue: (npm: released 0.5)
 
 https://github.com/Glidias/haxevx/wiki/Vue---HaxeVX-Draft-version-guide
 
