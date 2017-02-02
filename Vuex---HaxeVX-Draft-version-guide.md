@@ -250,7 +250,7 @@ And for another module:
 		}
 	}
 
-Obviously, extending classes can define their own methods besides any overriding methods they declared. If they wish to re-use an existing method implementation from the parent class (with the same name ), they must manually override the method explicitly and can call `super(..required parameters..)` to re-use the implementation. (ie. By default, there is no automatic inheritance for a given class when reflecting mutations/actions to Vuex).
+Obviously, extending classes can define their own methods besides any overriding methods they declared. If they wish to re-use an existing method implementation from the parent class (with the same name ), they must manually override the method explicitly and can call `super(..required parameters..)` to re-use the implementation. (ie. By default, there is no automatic inheritance for a given class signature when reflecting mutations/actions to Vuex).
 
 	class ProductListMutator2 extends ProductListMutator  {
 
