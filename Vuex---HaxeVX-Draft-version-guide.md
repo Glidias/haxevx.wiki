@@ -155,7 +155,9 @@ example: `@:module public var subModule:MyModule`
 
 Take note that all `@:module` fields are public instance-based fields, unlike static `@:mutator`/`@:action` declarations.
 
-An `IModule<S,RS>` class is similar to a `VxStore<S>` class. However, the key difference is: It can define it's own set of  getters locally within it's class similar to a `IGetters<S,RS>` implementation. Like `VxStore<S>`, however, it can also set up additional getters via public `@:getter` annotated fields.
+An `IModule<S,RS>` class is similar to a `VxStore<S>` class. However, it can also define it's own set of  static `Get_` functions within it's own class immediately, similar to any other `IGetters<S,RS>` implementation.
+
+Like `VxStore<S>`, however, it can also set up additional getters via public `@:getter` annotated fields to link to additional `IGetters` classes.
 
 So, as expected, `IModule` class can set up annotated static fields of `@:mutator`/`@:action` as well, similar to a `VxStore<S>` implementation. It can also contain additional `@:module` annotations to form a deeper tree of sub-modules within modules.
 
@@ -169,7 +171,7 @@ If the value of the field is not initialized, HaxeVX macros will generate code t
 
 example: `@:module @:manual public var subModule:MyModule`
 
-This will allow you to set up module references that might conditionally be null (ie. they won't get registered as part of Vuex's module tree) if the field value is null/undefined upon initialization. `@:manual` annotations are particularly useful for recursive `IModules` of the same class type implementation (or circular/loop referencing modules), to prevent infinite recursion during initialization of modules in HaxeVx.
+This will allow you to set up module references that might conditionally be null (ie. they won't get registered as part of Vuex's module tree) if the field value is null/undefined upon initialization. `@:manual` annotations are particularly useful for recursive `IModules` of the same class type implementation (or circular/loop referencing modules), to prevent infinite recursion during runtime-initialization of modules in HaxeVx.
 
 ## Integrating with  Vue/Components `VxComponent<S,D,P>`
 
