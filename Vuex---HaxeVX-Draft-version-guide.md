@@ -230,12 +230,12 @@ Abridged preview:
 	}
 
 
-Then, for a specific module, you can create a module-type specific class,  extend the given base class and override any given  method to respond to it's own specific state type case.
+Then, for a specific module, you can create a module-type specific class,  extend the given base class and override any given  method to respond with it's own specific module state type case.
 
 	class CartMutator extends AppMutator<CartState>  {
 
 		override function addToCart(state:CartState, payload:ProductIdentifier):Void {
-			// .....  respond to AppMutator.addToCart  if needed
+			// .....  respond to AppMutator.addToCart 
 		}
 	}
 
@@ -244,7 +244,7 @@ And for another module:
 	class ProductListMutator extends AppMutator<ProductListModel>  {
 
 		override function addToCart(state:ProductListModel, payload:ProductIdentifier):Void {
-			// .....  respond to AppMutator.addToCart  if needed
+			// .....  respond to AppMutator.addToCart 
 		}
 	}
 
