@@ -237,7 +237,7 @@ Example:
 	class CartMutator extends AppMutator<CartState>  {
 
 		override function addToCart(state:CartState, payload:ProductIdentifier):Void {
-			// .....  respond to AppMutator.addToCart 
+			// .....  respond to AppMutator|addToCart 
 		}
 	}
 
@@ -246,11 +246,32 @@ And for another module:
 	class ProductListMutator extends AppMutator<ProductListModel>  {
 
 		override function addToCart(state:ProductListModel, payload:ProductIdentifier):Void {
-			// .....  respond to AppMutator.addToCart 
+			// .....  respond to AppMutator|addToCart 
 		}
 	}
 
-And there you  have it: Multiple modules (or more accruately, multiple `IMutator`/`IAction` sets to be registered under a given module) can respond to the same mutation/action event.
+Obviously, extending classes can define their own methods besides any overriding methods they declared. If they wish to re-use an existing method implementation from the parent class (with the same name ), they must manually override the method explicitly and can call `super(..required parameters..)` to re-use the implementation. (ie. By default, there is no automatic inheritance for a given class when reflecting mutations/actions to Vuex).
+
+	class ProductListMutator2 extends ProductListMutator  {
+
+		override function addToCart(state:ProductListModel, payload:ProductIdentifier):Void {
+			// respond to ProductListMutator2|addToCart3 by re-using parent implementation
+			super.addToCart(state, payload);
+		}
+		
+		function addToCart2(state:ProductListModel, payload:ProductIdentifier):Void {
+			// respond to own ProductListMutator2|addToCart2
+		}
+
+		function addToCart3(state:ProductListModel, payload:ProductIdentifier):Void {
+			// respond to own ProductListMutator2|addToCart3 by reusing another function from parent class
+			super.addToCart(state, payload);
+			// Caveat/Warning: You cannot NOT re-use a function from the same local class, though!
+                     // (nor you should, under Vuex conventions..)
+		}
+	}
+
+And there you  have it: Multiple modules (or more accruately, multiple `IMutator`/`IAction` sets to be registered under a given module) can respond to the same mutation/action event via explicit inheritance declarations.
 
 ## Module namespacing schemes `IModule<S,RS>`
 
