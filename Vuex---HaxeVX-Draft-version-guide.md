@@ -362,7 +362,7 @@ Example (in Component class):
 	@:action static var dispatcher:ModActions;
 
 	// In some method body {
-		// Do something to  globally affect all relavant registered modules
+		// Do something to  globally affect all relavant registered modules using ModActions
 		dispatcher._doSomething(store, 0);
 
 		// Do likewise, but only to affect a particular module instance
