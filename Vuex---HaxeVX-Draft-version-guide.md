@@ -171,7 +171,7 @@ example: `@:module @:manual public var subModule:MyModule`
 
 This will allow you to set up module references that might conditionally be null (ie. they won't get registered as part of Vuex's module tree) if the field value is null/undefined upon initialization. `@:manual` annotations are particularly useful for recursive `IModules` of the same class type implementation (or circular/loop referencing modules), to prevent infinite recursion during initialization of modules in HaxeVx.
 
-## Integrating with  Vue component classes `VxComponent<S,D,P>`
+## Integrating with  Vue/Components `VxComponent<S,D,P>`
 
 If you are using `VxComponent<S:IVxContext, D, P>` base class boilerplate, you can extend the `VxComponent` class and supply your (assumed) `VxStore` implementation into `S`. eg. `class App extends VxComponent<AppStore, NoneT, NoneT>`
 
