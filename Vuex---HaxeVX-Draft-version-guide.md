@@ -210,7 +210,45 @@ Best practice is to first create a `VxBoot` instance, and start the store (`VxSt
 
 # Advanced:
 
-This section covers specific features highly specific to HaxeVx only, and isn't available on regular Vuex.
+This section covers specific features highly specific to HaxeVx only.
+
+## 1 or more modules responding to mutations/actions. 
+
+As you know, a mutation/action sent through the store via `commit`/`dispatch` in Vuex is globally namespaced, so it's possible for a given mutation/action to affect multiple modules as well registered under that store.  
+
+To allow such functionality in HaxeVx, one approach (for most flexibility) is to define a base `IMutator`/`IAction` class (which might be a bare bones class) containing empty function handlers and no specific state type. Empty function handlers will not get registered to Vuex store/module options. 
+
+Example: https://github.com/Glidias/haxevx/blob/master/src/haxevx/vuex/examples/shoppingcart/store/AppMutator.hx
+
+Abridged preview:
+
+	class AppMutator<S> implements IMutator<S, NoneT>  {
+
+		override function addToCart(state:S, payload:ProductIdentifier):Void {
+			// .....
+		}
+	}
+
+
+Then, for a specific module, you can create a module-type specific class,  extend the given base class and override any given  method to respond to it's own specific state type case.
+
+	class CartMutator extends AppMutator<CartState>  {
+
+		override function addToCart(state:CartState, payload:ProductIdentifier):Void {
+			// .....  respond to AppMutator.addToCart  if needed
+		}
+	}
+
+And for another module:
+
+	class ProductListMutator extends AppMutator<ProductListModel>  {
+
+		override function addToCart(state:ProductListModel, payload:ProductIdentifier):Void {
+			// .....  respond to AppMutator.addToCart  if needed
+		}
+	}
+
+There you  have it, multiple modules (or more accruately, multiple mutator/action sets to be registered under a given module) can respond to the same mutation/action event.
 
 ## Module namespacing schemes `IModule<S,RS>`
 
