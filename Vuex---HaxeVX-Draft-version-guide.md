@@ -230,7 +230,7 @@ Abridged preview:
 	}
 
 
-Then, for a specific module, you can another specific `IMutator`/`IAction` class by  extending the given `IMutator`/`IAction` base class and override any given  method to respond with it's own specific module state type case.
+Then, for a specific module, you can create another specific `IMutator`/`IAction` class by  extending the given `IMutator`/`IAction` base class and override any given  method to respond with it's own specific module state type case.
 
 Example:
 
