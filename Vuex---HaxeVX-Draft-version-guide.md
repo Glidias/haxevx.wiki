@@ -206,7 +206,7 @@ Best practice is to first create a `VxBoot` instance, and start the store (`VxSt
 	boot.startVueWithRootComponent("#app", new App() );
 
 
-### Module namespacing `IModule<S,RS>`
+## Module namespacing `IModule<S,RS>`
 
 An `IModule` class may use the native Vuex's `namespaced:true` module setting by annotating itself with `@:namespaced` metadata. This will cause namespacing to be handled completely by native Vuex behind the scenes.
 
