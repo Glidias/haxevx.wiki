@@ -155,9 +155,9 @@ example: `@:module public var subModule:MyModule`
 
 Take note that all `@:module` fields are public instance-based fields, unlike static `@:mutator`/`@:action` declarations.
 
-An `IModule` class can define it's own set of  getters locally within it's class similar to a `IGetters<S,RS>` implementation. However, it can also set up additional getters via public `@:getter` annotated fields.
+An `IModule<S,RS>` class is similar to a `VxStore<S>` class. However, the key difference is: It can define it's own set of  getters locally within it's class similar to a `IGetters<S,RS>` implementation. Like `VxStore<S>`, however, it can also set up additional getters via public `@:getter` annotated fields.
 
-As expected, an `IModule` class can set up annotated static fields of `@:mutator`/`@:action` as well, similar to a `VxStore<S>` implementation. It can also contain additional `@:module` annotations.
+So, as expected, `IModule` class can set up annotated static fields of `@:mutator`/`@:action` as well, similar to a `VxStore<S>` implementation. It can also contain additional `@:module` annotations to form a deeper tree of sub-modules within modules.
 
 Take note that any `@:module` annotated fields may be initialized manually. (useful for handling custom setups)
 
@@ -170,6 +170,29 @@ If the value of the field is not initialized, HaxeVX macros will attempt to auto
 example: `@:module @:manual public var subModule:MyModule`
 
 This will allow you to set up module references that might conditionally be null (ie. they won't get registered as part of Vuex's module tree) if the field value is null/undefined upon initialization. `@:manual` annotations are particularly useful for recursive `IModules` of the same class type implementation (or circular/loop referencing modules), to prevent infinite recursion.
+
+An `IModule` class may use the native Vuex's `namespaced:true` module setting by annotating itself with `@:namespaced` metadata. This will cause namespacing to be handled completely by native Vuex behind the scenes.
+
+	@:namespaced
+	class Products implements IModule<ProductListModel, NoneT>
+	{
+		//...	
+	}
+
+Alternatively, instead of using a global `@:namespaced` annotation on the module class which would tie all your mutations/actions to be automatically prefixed by the module namespace path, you can instead manually further annotate individual `@:mutator` or `@:action` fields with `@:useNamespacing` instead. This HaxeVx only feature allows you to apply a mixture of mutations/actions, some of which may/may not be namespaced, allowing a module to respond to both module-specific dispatches/commits and root dispatches/commits. By default, all `@:mutation` and `@:action` fields under the module class are not namespaced, so that they can globally respond to root dispatches/commits. Thus, `@:useNamespacing` annotations allow you to manually control which mutations/actions are meant to respond from global scope versus module scope. Example:
+
+	class Products implements IModule<ProductListModel, NoneT>
+	{
+		var state:ProductListModel;
+		
+		@:mutator @:useNamespacing static var myMutations:MyMutations;
+		@:mutator static var otherMutations:MiscMutations;
+		
+		@:action static var globalActions:GlobalActions;
+		@:action @:useNamespacing static var otherActions:ModActions;
+	}
+
+If you use `@:useNamespacing` annotations for individual fields, you CANNOT use `@:namespaced` annotation for your module class (ie. a  compiler warning will warn you with: `Annotation @:useNamespacing is ignored. Class is already @:namespaced`. 
 
 ## Launching your Vuex Store and Vue with `VxBoot`
 
