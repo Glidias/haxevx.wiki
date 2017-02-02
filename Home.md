@@ -2,10 +2,10 @@ Welcome to the haxevx wiki!
 
 Guides for:
 
-### Vue:
+### Vue: (npm.org v0.5)
 
 https://github.com/Glidias/haxevx/wiki/Vue---HaxeVX-Draft-version-guide
 
-### Vuex:
+### Vuex: (git)
 
 https://github.com/Glidias/haxevx/wiki/Vuex---HaxeVX-Draft-version-guide
