@@ -214,7 +214,7 @@ This section covers specific advanced features highly specific to HaxeVx only, m
 
 ## 1 or more modules responding to the same mutation/action. 
 
-As you know, a mutation/action sent through the store via `commit`/`dispatch` in Vuex is globally namespaced, so it's possible for a given mutation/action to affect multiple modules as well registered under that store.  
+As you know, a mutation/action sent through the store via `commit`/`dispatch` in Vuex is globally namespaced, so it's possible for a given mutation/action to notify multiple registered modules.  
 
 To allow such functionality in HaxeVx, one approach (for most flexibility) is to define a base `IMutator`/`IAction` class (which might be a bare bones class) containing empty function handlers and no specific state type. Empty function handlers will not get registered to Vuex store/module options. 
 
