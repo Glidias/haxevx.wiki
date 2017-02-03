@@ -1,6 +1,5 @@
 Design doc: How Vuex store/modules macro-generation work?
 -----------------------------------------------
-NOTE: This is a design doc of mocked-up/proposed features, and may not fully reflect the current state of Vuex in HaxeVx fully.
 
 HaxeVx for Vuex :: Interfaces that generate types and validates classes  by macro:
 
