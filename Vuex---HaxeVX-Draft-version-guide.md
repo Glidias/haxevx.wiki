@@ -369,7 +369,7 @@ Example (in Component class):
 		dispatcher._doSomething(store, 13, null, store.someModule.nestedModule._);
 	// }
 
-Also, when dispatching an action through a given context which might/might not be the root store, while using manually supplied namespacing, you can assert a dispatch from root store, with `{root:true}` setting, eg. `dispatcher._doSomething(context, 13, {root:true}, store.someModule.nestedModule._);` to avoid unforeseen cases of dispatching from the wrong namespace context and not triggering any changes to your app.
+Also, when dispatching an action through a given context which might/might not be the root store, while using manually supplied namespacing, you can assert a dispatch from root store, with `{root:true}` setting, eg. `dispatcher._doSomething(context, 13, {root:true}, store.someModule.nestedModule._);` to avoid unforeseen cases of dispatching from the wrong namespace context and not triggering any changes to your target module.
 
 # Deployment
 
