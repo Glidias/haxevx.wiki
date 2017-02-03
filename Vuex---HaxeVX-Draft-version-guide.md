@@ -379,7 +379,7 @@ By default, it's assume to be in development environment.
 
 Here are some compile flag settings you can use:
 
-- `-D production` - Avoids all runtime checks (and even various compile-time checks such as commit/dispatch payload type checking) for smallest possible file size deployment. Use this flag for production deployment only and NOT during development/authoring!
+- `-D production` - Avoids all runtime checks (and even compile-time checks such as commit/dispatch payload type checking) for smallest possible file size deployment. Use this flag for production deployment only and NOT during development/authoring, because you'll completely lose all typehinting/type-checkings for Vuex actions/mutation while coding in your editor.
 
 - `-D skip_singleton_check` - Avoids all runtime mutator/action singleton registrations, dependency-link checkings between store/modules and components/actions.
 
