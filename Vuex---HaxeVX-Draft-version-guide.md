@@ -195,7 +195,7 @@ To dispatch/commit strictly typed actions/mutations, you can (similar to `IActio
 		}
 	}
 
-The metadata is meant for best-pratice clarity and in-development checks, and would still work without it. To get it to work, you can just call any underscore helper methods that were generated under the given `IAction`/`IMutator` classes , eg. `dispatcher._performSomeMethod(store, ...)`, and supply the necessary parameters such as store, and payload (if needed), etc. This works similar to sending dispatches/commits via action handlers in `IAction` classes.
+From these, you can just call any underscore helper methods that were generated under the given `IAction`/`IMutator` classes , eg. `dispatcher._performSomeMethod(store, ...)`, and supply the necessary parameters such as store, and payload (if needed), etc. This works similar to sending dispatches/commits via action handlers in `IAction` classes.
 
 ## Launching your Vuex Store and Vue with `VxBoot`
 
