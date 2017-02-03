@@ -302,7 +302,7 @@ If you use `@:useNamespacing` annotations for individual fields, you CANNOT use 
 
 ### Auto-namespaced getter referencing 
 
-A module's namespaced getter value can be quickly accessed from the `store` reference via something like `store.someModule.aModule.bModule.getterName`. All module-based namespacing is already handled behind the scenes already. Under HaxeVx conventions, all module getters are set up based on where they are dynamically located in the module tree, and can never overwrite globally namespaced getters on the root store.
+A module's getter value can be quickly accessed from the `store` reference via something like `store.someModule.aModule.bModule.getterName`. All module-based namespacing is automatically handled behind the scenes already. For HaxeVx, all module getters are set up based on where they are dynamically located in the module tree, and will never overwrite globally registered getters on the root store under any circumstance.
 
 ### Namespace prefix `_` referencing
 
