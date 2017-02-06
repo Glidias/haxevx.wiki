@@ -167,7 +167,7 @@ example: `@:module public var subModule:MyModule = new MyModule()`
 
 Or the field may be manually initialized within the constructor of a `VxStore`/`IModule` class. It's all up to you.
 
-If the value of the field is not initialized, HaxeVX macros will generate code to attempt to auto-instantantiate a module instance upon initialization to assign it to the given field, assuming the constructor of the module class is a constructor without no parameters. To prevent automatic-instantiation, you should annotate the field with `@:manual` metadata.
+If the value of the field is not initialized, HaxeVX macros will generate code to attempt to auto-instantantiate a module instance upon initialization to assign it to the given field, **assuming the constructor of the module class is a constructor without no parameters**. To prevent such automatic-instantiation, you should annotate the field with `@:manual` metadata. This **must** be done if your class has constructor parameters, and thus would require you to instantatiate them manually.
 
 example: `@:module @:manual public var subModule:MyModule`
 
