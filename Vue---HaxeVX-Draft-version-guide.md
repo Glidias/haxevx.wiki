@@ -1,4 +1,5 @@
 #Vue - HaxeVX User Manual
+_(tagged version: >= 0.5 )_
 
 ## Creating a Haxe-based Vue Component class
 
