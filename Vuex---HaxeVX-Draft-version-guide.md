@@ -1,6 +1,6 @@
 # Vuex - HaxeVX User Manual (Basic overview)
 
-_(haxelib release >= 0.6)_
+_(haxelib release >= 0.6.1)_
 
 This manual assumes you are already familiar with Vuex https://vuex.vuejs.org/en/ , and only covers the differences of using HaxeVx for Vuex, compared to using regular Javascript for Vuex. 
 
