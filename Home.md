@@ -6,6 +6,6 @@ Guides for:
 
 https://github.com/Glidias/haxevx/wiki/Vue---HaxeVX-Draft-version-guide
 
-### Vuex: (haxelib release >= 0.61)
+### Vuex: (haxelib release >= 0.6.1)
 
 https://github.com/Glidias/haxevx/wiki/Vuex---HaxeVX-Draft-version-guide
