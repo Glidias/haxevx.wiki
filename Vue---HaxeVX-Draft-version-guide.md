@@ -7,7 +7,7 @@ A Haxe-based Vue Component class, is a Haxe-based class powered by `@:autoBuild`
 
 The current working approach is to create a some sort of eg. _`CustomVueComponentClass`_  to either extend `VComponent<D,P>` (for standard Vue component) or extend `VxComponent<S,D,P>` (for Vuex component that contains an additional `store` accessor reference).  The standard format is to create a basic class that extends either class with the necessary Type Params.
 
-By convention, type parameters are in the order of: `S`:Store type,  `D`:Data type,  `P`:Props type
+By convention, type parameters are in the order of: `S`:Store type,  `D`:Data type,  `P`:Props type for `VxComponent`, and conversely, just `D`:Data type,  `P`:Props type for `VComponent` only.
 
 Mock Examples:
 
