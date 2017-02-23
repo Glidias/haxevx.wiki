@@ -86,10 +86,10 @@ _______
 
 When new prop fields or data fields are generated as a result of mixins, the  following public static helper methods will appear to make it easy to self-declare such properties with strict typing.
 
-	public static inline static function declareProps(props:{macro-generated anon typedef for props}) {
+	public static inline function declareProps(props:{macro-generated anon typedef for props}) {
 	   return props;
 	}
-	public static inline static function declareData(data:{macro-generated anon typedef for data}) {
+	public static inline function declareData(data:{macro-generated anon typedef for data}) {
 	   return data;
 	}
 
