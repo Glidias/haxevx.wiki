@@ -80,19 +80,22 @@ You can mixin any full/partial set of static class fields (static class methods/
 
 Mixing in a HaxeVx Component class is similar to mixing in an entire class itself. Any `@:mixin` directives within the V(x)Component class being mixed in are ignored. Instead, what is considered for mixing in are: the primary explicitly defined `D` and `P` type parameters for the mixed-in class, and the accompanying methods that exist in the V(x)Component class being mixed-in. If there is a given store type `S` for a VxComponent being mixed-in, you also must have include a matching `S` data type locally as well (thus requiring you to also use a VxComponent class for mixing in..). So, VxComponent can mix in  both VxComponent (of matching/compatible `S` type) and VComponent, but a VComponent can never mix-in a VxComponent.
 _______
-### Auto-Generated mixin anonymous typedef method helpers
+### Auto-Generated mixin anonymous typedef method/property helpers
 
 When new prop fields or data fields are generated as a result of mixins, the  following public static helper methods will appear to make it easy to self-declare such properties with strict typing.
 
-	public static inline static function declareProps(props:{macro-generated anon typedef}) {
+	public static inline static function declareProps(props:{macro-generated anon typedef for props}) {
 	   return props;
 	}
-	public static inline static function declareData(data:{macro-generated anon typedef}) {
+	public static inline static function declareData(data:{macro-generated anon typedef for data}) {
 	   return data;
 	}
 
 In fact, this could be included in all V(x)Conponent class implemtations by default, except that the returned data type might/might not be anonymous, depending on the presence of mixins.
 
+And also for strictly typed mixed-in data access:
+
+`inline var _vmData(get, never):{macro-generated anon typedef for data}`
 
 Pure JS/None-Haxe version of HaxeVx style mixins?
 ----------------------------------------
