@@ -10,13 +10,13 @@ Assuming that no runtime custom merge strategies are being used, (ie. stick to V
 Mock example (**NOTE:** this mock is an illegal mixin example despite having correct syntax. See next section on **"What kind of mixins are supported?"** which imposes certain type-safety/coherancy rules regarding mix-ins ) :
 
 	@:mixin({
-         // mixin partial methods/getters/setters only via infering of field type
+         // direct mixins via infering of field type
 		_: PaginationOf.gotoNextPageMethod,	
 		_: PaginationOf.gotoPrevPageMethod,
 		_: AnotherClass.someFieldGetter,
 		"customMethodFieldName": AnotherClass.gotoNextPageMethod,
 
-         //  mixin vuejs specifics
+         //  mixin vuejs context specifics
 		data: PaginationOf,  
 		computed: [PaginationOf.someField, PaginationOf.someField2, AnotherClass2],	
 		methods: {	
