@@ -2,7 +2,7 @@ Status: **Not started**
 
 # Design Doc: HaxeVx mixins for VueJS
 
-A design doc on how to go about supporting VueJS mixins specifically for HaxeVx, while keeping full compile time type-safety and developmental typehinting! Also supports native JS (but without the compile-time type-safety or developmental type-hinting).
+A design doc on how to go about supporting VueJS mixins specifically for HaxeVx, while keeping full compile time type-safety and developmental typehinting! Also supports a native runtime JS version (but without the compile-time type-safety or developmental type-hinting).
 
 Basic outline
 ---------------------------
