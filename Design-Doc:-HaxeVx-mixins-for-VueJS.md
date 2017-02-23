@@ -70,7 +70,7 @@ Using this method, local V(x)Component methods and computed getters/setters will
 
 With modules, you can mixin partials of it (ie. not the entire class) instead of having to mixin everything into the `this` local context.
 
-You can mixin multiple modules of the same class with different namespaces to uniquely identify them. Any local generated V(x)Component methods and computed getters/setters into the `this` context, will have to be namespaced prefixed as well for such a case.
+You can mixin multiple modules of the same class with different namespaces to uniquely identify them. Any mixed-in local generated V(x)Component methods and computed getters/setters into the `this` context, will have to be namespaced prefixed as well for such a case.
 
 ### Static class field mixins
 
