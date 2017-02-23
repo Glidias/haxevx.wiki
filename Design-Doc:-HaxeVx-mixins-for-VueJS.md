@@ -76,9 +76,9 @@ You can mixin any full/partial set of static class fields (static class methods/
 Mixing in a HaxeVx Component class is similar to mixing in an entire class itself. Any `@:mixin` directives within the V(x)Component class being mixed in are ignored. What is considered for mixing in are: the primary explicitly defined `D` and `P` type parameters and the accompanying methods that exist in the V(x)Component class being mixed-in. If there is a given store type `S` for a VxComponent being mixed-in, you also must have include a matching `S` data type locally as well (thus requiring you to also use a VxComponent class for mixing in..). So, VxComponent can mix in  both VxComponent (of matching/compatible `S` type) and VComponent, but a VComponent can never mix-in a VxComponent.
 ________
 
-### Auto-Generated mixin typedefs for `D`/`P`:
+### Auto-Generated mixin anonymous typedefs for `D`/`P`:
 	
-By default, no custom typedef for `D`/`P`(as a result of mixins) will be macro-generated unless one of the following conditions are met:
+By default, no custom anonymous typedef for `D`/`P`(as a result of mixins) will be macro-generated unless one of the following conditions are met:
 	
 For `D`:
 	
