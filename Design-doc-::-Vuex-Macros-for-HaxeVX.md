@@ -1,4 +1,4 @@
-Status: **Done**
+Status: **Implemented since haxelib version 0.6**
 
 Design doc: How Vuex store/modules macro-generation work?
 -----------------------------------------------
