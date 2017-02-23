@@ -46,8 +46,7 @@ Since it's compile-time metadata, you can just use multiple `@:mixin` metadata d
 
 What kind of mixins are supported?
 ---------------------------------------
-There are some further rules regarding mixins that limits what you can/cannot mix into into your HaxeVx  component classes to ensure type-safety and coherancy. Below are the following methods of mixins that are supported.
-
+There are some further rules regarding mixins that limits what you can/cannot mix into into your HaxeVx  component classes to ensure type-safety and coherancy. The HaxeVx compile-time macro will ensure these rules are followed. Below are the following kinds of mixins that are supported.
 
 ### Pure data/props only mixin
 
