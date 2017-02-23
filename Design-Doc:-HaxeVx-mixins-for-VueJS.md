@@ -95,9 +95,9 @@ For `P`:
 
 A good feature to add to the class itself that contains custom-generated anonymous `D`/`P` mixin typedefs, would be to include accompanying static inline helper methods to provide full strict-typing when declaring such anonymous mixed-in data/prop types. 
 
-	inline static function createProps(props:{macro-generated anon typedef}) {
+	inline static function declareProps(props:{macro-generated anon typedef}) {
 	   return props;
 	}
-	inline static function createData(data:{macro-generated anon typedef}) {
+	inline static function declareData(data:{macro-generated anon typedef}) {
 	   return data;
 	}
