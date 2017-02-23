@@ -51,9 +51,9 @@ There are some further rules regarding mixins that limits what you can/cannot mi
 
 ### Pure data/props only mixin
 
-Entire/curated set of data/props (ie. all or individual fields of them derived from class/typedef instances) can be imported in, without overwriting any currently used/mixed-in data/props fields. 
+Entire/curated set of data/props (ie. all or individual fields of them derived from class/typedef instances) can be imported in, without overwriting any currently used/mixed-in data/props fields (by ignoring those conflicting fields and not importing them).  This works similar to VueJS conventions.
 
-Note that individual property fields that start with an underscore `_` will not be mixed in using this method (, as Vue cannot proxy in those properties into the native Vue instance.
+Note that individual property fields that start with an underscore `_` will not be mixed in using this method ( as Vue cannot proxy in those properties into the native Vue instance).
 
 If you are referencing this mixin through a class, any derived methods/getters/setters within such classes are ignored and will no longer be allowed to be imported in. To do so, you must mix in the entire class as described below the next approach.
 
@@ -71,6 +71,9 @@ All derived functions for computed and method fields will be proxying functions 
 
 You can mixin any full/partial set of static class fields (static class methods/getters/setters, and even static properties) as either methods or computed getters/setters into your local Vue instance. HaxeVx will generate local functions/getters/setters to proxy into the actual Static class reference to perform such static (read/write) operations  within the static class context. Since the context is static, such values (being set or retrieved) will be shared among all other components globally. Take note, however, that that any static values retrieved from such mixins will NOT be reactive. HaxeVx will ensure any static-generated computed getters will automatically have their `lazy` flag set to `lazy:false`, to avoid the case of static values from being frozen permanently due to referencing non-reactive static data via a computed property. However. setting a static value WILL not trigger a re-render on a Component refering to such static properties unless you manually invoke the change. Thus, it's best to use static class field mixins solely for unchanging data or stateless operations.
 
+### Mixing in V(x)Component classes
+
+Mixing in a HaxeVx Component class is similar to mixing in an entire class itself. Any `@:mixin` directives within the V(x)Component class being mixed in are ignored. What is considered for mixing in are: the primary explicitly defined `D` and `P` type parameters and the accompanying methods that exist in the V(x)Component class being mixed-in. If there is a given store type `S` for a VxComponent being mixed-in, you also must have include a matching `S` data type locally as well (thus requiring you to also use a VxComponent class for mixing in..). So, VxComponent can mix in  both VxComponent (of matching/compatible `S` type) and VComponent, but a VComponent can never mix-in a VxComponent.
 ________
 
 ### Generated mixin typedefs for `D`/`P`:
