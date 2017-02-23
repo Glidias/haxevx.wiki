@@ -7,7 +7,7 @@ Basic outline
 
 Assuming that no runtime custom merge strategies are being used, (ie. stick to VueJS conventions), then some macroing and type hinting will actually be possible (though it might be a good option to allow them to set `false` on the mixin directive to disable typehinting field generation and go fully dynamic. A proposed possible format is to apply compile-time `@:mixin` metadata to your VComponent class implementation as follows, supplying a plain object definition for the 1st parameter:
 
-Mock example (note, this mock is an illegal mixin example despite having correct syntax. See next section on "What kind of mixins are supported" which imposes certain type-safety/coherancy rules regarding mix-ins ) :
+Mock example (**NOTE:** this mock is an illegal mixin example despite having correct syntax. See next section on **"What kind of mixins are supported?"** which imposes certain type-safety/coherancy rules regarding mix-ins ) :
 
 	@:mixin({
             // mixin misc methods/getters/setters only via infering of field type
