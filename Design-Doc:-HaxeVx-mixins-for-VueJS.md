@@ -1,0 +1,88 @@
+# Design Doc: HaxeVx mixins for VueJS
+
+A design doc on how to go about supporting VueJS mixins specifically for HaxeVx, while keeping compile time type-safety and developmental typehinting!
+
+Basic outline
+---------------------------
+
+Assuming that no runtime custom merge strategies are being used, (ie. stick to VueJS conventions), then some macroing and type hinting will actually be possible (though it might be a good option to allow them to set `false` on the mixin directive to disable typehinting field generation and go fully dynamic. A proposed possible format is to apply compile-time `@:mixin` metadata to your VComponent class implementation as follows, supplying a plain object definition for the 1st parameter:
+
+Mock example (note, this mock is an illegal mixin example despite having correct syntax. See next section on "What kind of mixins are supported" which imposes certain type-safety/coherancy rules regarding mix-ins ) :
+
+	@:mixin({
+            // mixin misc methods/getters/setters only via infering of field type
+		_: PaginationOf.gotoNextPageMethod,	
+		_: PaginationOf.gotoPrevPageMethod,
+		_: AnotherClass.someFieldGetter,
+		"customMethodFieldName": AnotherClass.gotoNextPageMethod,
+
+         //  mixin vuejs specifics
+		data: PaginationOf,  
+		computed: [PaginationOf.someField, PaginationOf.someField2, AnotherClass2],	
+		methods: {	
+			_: PaginationOf.someMethod,
+			_: PaginationOf.someMethod2,
+			"customPropertyName": SomeClass.someMethodName
+		},  
+		props: [PropsSetA, PropSetB.field1, PropSetC.field2, PropSetD]
+	})
+
+You can automatically mixin an entire class' data, computed, methods, props, etc. by simply stating out the class definition without any adjoining property access on the given class for a given `computed/methods/data` key. (like in `data` as shown in example). 
+
+For mixing-in of `data` however, if the class requires manual instantation due to specific constructor parameters, you can instantiate them via the new keyword instead of simply stating out the plain class definition (otherwise, an attempt to auto-instantatiate without supplying any constructor parameters will be done). Besides direct instantation (especially for typedefs), you can use a static function factory method call with a return data type signature, and pass in any constant parameters (if required) into the static function call that can be resolved at macro time.  For untyped anonymous data objects, some form of infering of field types via macro may still be possible....given the field values.
+
+Non literal keys on objects (ie. those not enclosed in quotes) represent the standard keys for Vue component options that can be mixed in accordingly such as `computed`, `data`, `props`, etc..
+
+If there is a given property access, then the macro will only attempt to fish out that field only from that given class. Thus, you can do partials in this manner. If mixing-in through an object instead of an array, using the `_` as a key will use the original field name, but using a literal `"customFieldName"` will use a custom field name for that given partial reference. 
+
+Typehinting is available via generation of plain `var fieldName(default, default/never):Type` fields on your local V(x)Component class implementation, since  you will fishing out actual fields from actual classes or typedefs, etc.  (but without needing their Expr implementations), just their type signature and field name. Do note that for method to be mixed in,, the class may need to incorporate a IBuildlisted marker interface to allow macro recording of function build field argument signatures, as I can't seem to find a way to easily and remotely retrieve function arguments otherwise.
+
+As per convention, if the existing VComponent  class implementation already has such a field, it will not attempt to mixin those fields. Some warnings will be shown if a particular field explicitly requested in mixins is already declared in the VComponent class.
+
+Another possible flag option for the mixin directive could allow Haxe to internally assert at compile time:  no duplication of fields across all attempted mixins regardless, or could auto-namespace them for you to avoid naming conflicts.
+
+Since it's compile-time metadata, you can just use multiple `@:mixin` metadata directives to mixin multiple object definitions accordingly. Each `@:mixin` directive (in the respective order) represents an individual mixin entry in the native VueJS `mixins` array.
+
+
+What kind of mixins are supported?
+---------------------------------------
+There are some further rules regarding mixins that limits what you can/cannot mix into into your HaxeVx  component classes to ensure type-safety and coherancy. Below are the following methods of mixins that are supported.
+
+
+### Pure data/props only mixin
+
+Entire/curated set of data/props (ie. all or individual fields of them derived from class/typedef instances) can be imported in, without overwriting any currently used/mixed-in data/props fields. 
+
+Note that individual property fields that start with an underscore `_` will not be mixed in using this method (, as Vue cannot proxy in those properties into the native Vue instance.
+
+If you are referencing this mixin through a class, any derived methods/getters/setters within such classes are ignored and will no longer be allowed to be imported in. To do so, you must mix in the entire class as described below the next approach.
+
+### Entire class mixin
+
+All derived props, data, computed and methods found within the class must be included in fully. Partials are not allowed as potential dependencies between the class fields within a single class instance, demands all fields to be included in to ensure logical safety. If the class contains any instance-based fields that with an `_` underscore character,  it cannot be mixed in using this method since Vue cannot proxy in fields starting with underscore. Alternatively, use class data module mixins for such a case.
+
+### Class mixin as data module
+
+You can mix-in an entire class as a module instance whose entire set of fields will be conventionally accessible through `_vData.moduleName...` (in HaxeVx) or `this.$data.moduleName....` in native VueJS or `moduleName...` on string-based templates, where `moduleName` refers to a custom module data field name you wish to use to access the underlying data `...`. Alternatively,   you can leave out `moduleName` as blank  and the module will be treated as a "root" module mixin, with all it's class instance fields (all properties/methods) mixed into the root `_vData`/`this.$data` definition itself so you can access those properties directly through the vue data without accessing it through a module name. HOwever, take note that the entire set of class instance field names found within the entire set of mixed-in classes cannot conflict. If they do, you have to namespace a particular module with a custom module name, in order to avoid such conflicts.
+
+All derived functions for computed and method fields will be proxying functions into the actual underlying referece instance's implementation. With modules, you can mixin partials of it (ie. not the entire class) instead of having to mixin everything.
+
+### Static class field mixins
+
+You can mixin any full/partial set of static class fields (static class methods/getters/setters, and even static properties) as either methods or computed getters/setters into your local Vue instance. HaxeVx will generate local functions/getters/setters to proxy into the actual Static class reference to perform such static (read/write) operations  within the static class context. Since the context is static, such values (being set or retrieved) will be shared among all other components globally. Take note, however, that that any static values retrieved from such mixins will NOT be reactive. HaxeVx will ensure any static-generated computed getters will automatically have their `lazy` flag set to `lazy:false`, to avoid the case of static values from being frozen permanently due to referencing non-reactive static data via a computed property. However. setting a static value WILL not trigger a re-render on a Component refering to such static properties unless you manually invoke the change. Thus, it's best to use static class field mixins solely for unchanging data or stateless operations.
+
+________
+
+### Generated mixin typedefs for `D`/`P`:
+	
+By default, no custom typedef for `D`/`P`(as a result of mixins) will be macro-generated unless one of the following conditions are met:
+	
+For `D`:
+	
+- `D` is set to `NoneT`.
+- Class is annotated with `@:mixinTypeD`.
+
+For `P`:
+	
+- `P` is set to `NoneT`.
+- Class is annoated with  `@:mixinTypeP`.
