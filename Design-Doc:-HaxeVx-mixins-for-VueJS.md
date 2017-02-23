@@ -72,8 +72,7 @@ With modules, you can mixin partials of it (ie. not the entire class) instead of
 
 You can mixin multiple modules of the same class with different namespaces to uniquely identify them. Any mixed-in local generated V(x)Component methods and computed getters/setters into the `this` context, will have to be namespaced prefixed as well for such a case.
 
-On a technical note, if multiple classes being mixed in share the same namespace, then the macro must also generate a new native JS class dynamically behind the scenes that merges their prototype fields into a single class context, besides also calling their factory-initialization/constructor methods in the correct order.
-
+On a technical note, if multiple classes being mixed in share the same namespace, then the macro must also generate a new native JS instance dynamically behind the scenes that merges their prototype fields into a single instance context, besides also calling their factory-initialization/constructor methods in the correct order for that given instance. Additional, on HaxeVx's end, anonymous typedefs may have to be macro-generated for each namespaced field that also happens to be shared by multiple classes through the root `vmData:{anon macro-generated typedef}` accessor.
 
 ### Static class field mixins
 
