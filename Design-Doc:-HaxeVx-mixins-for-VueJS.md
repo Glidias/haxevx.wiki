@@ -5,7 +5,7 @@ A design doc on how to go about supporting VueJS mixins specifically for HaxeVx,
 Basic outline
 ---------------------------
 
-Assuming that no runtime custom merge strategies are being used, (ie. stick to VueJS conventions), then some macroing and type hinting will actually be possible (though it might be a good option to allow them to set `false` on the mixin directive to disable typehinting field generation and go fully dynamic. A proposed possible format is to apply compile-time `@:mixin` metadata to your VComponent class implementation as follows, supplying a plain object definition for the 1st parameter:
+Assuming that no runtime custom merge strategies are being used, (ie. stick to VueJS conventions), then some macroing and type hinting will actually be possible (though it might be a good option to allow them to set `false` on the mixin directive to disable typehinting field generation and go fully dynamic. A proposed possible format is to apply compile-time `@:mixin` metadata to your V(x)Component class implementation as follows, supplying a plain object definition for the 1st parameter:
 
 Mock example (**NOTE:** this mock is an illegal mixin example despite having correct syntax. See next section on **"What kind of mixins are supported?"** which imposes certain type-safety/coherancy rules regarding mix-ins ) :
 
@@ -37,7 +37,7 @@ If there is a given property access, then the macro will only attempt to fish ou
 
 Typehinting is available via generation of plain `var fieldName(default, default/never):Type` fields on your local V(x)Component class implementation, since  you will fishing out actual fields from actual classes or typedefs, etc.  (but without needing their Expr implementations), just their type signature and field name. Do note that for method to be mixed in,, the class may need to incorporate a IBuildlisted marker interface to allow macro recording of function build field argument signatures, as I can't seem to find a way to easily and remotely retrieve function arguments otherwise.
 
-As per convention, if the existing VComponent  class implementation already has such a field, it will not attempt to mixin those fields. Some warnings will be shown if a particular field explicitly requested in mixins is already declared in the VComponent class.
+As per convention, if the existing V(x)Component  class implementation already has such a field, it will not attempt to mixin those fields. Some warnings will be shown if a particular field explicitly requested in mixins is already declared in the V(x)Component class.
 
 Another possible flag option for the mixin directive could allow Haxe to internally assert at compile time:  no duplication of fields across all attempted mixins regardless, or could auto-namespace them for you to avoid naming conflicts.
 
