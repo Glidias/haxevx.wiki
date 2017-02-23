@@ -58,13 +58,17 @@ If you are referencing this mixin through a class, any derived methods/getters/s
 
 ### Entire class mixin
 
-All derived props, data, computed and methods found within the class must be included in fully. Partials are not allowed as potential dependencies between the class fields within a single class instance, demands all fields to be included in to ensure logical safety. If the class contains any instance-based fields that with an `_` underscore character,  it cannot be mixed in using this method since Vue cannot proxy in fields starting with underscore. Alternatively, use class data module mixins for such a case.
+All derived props, data, computed and methods found within the class must be included in fully. Partials are not allowed as potential dependencies between the class fields within a single class instance, demands all fields to be included in to ensure logical safety. If the class contains any instance-based fields that with an `_` underscore character,  it cannot be mixed in using this method since Vue cannot proxy in fields starting with underscore. Alternatively, use class `data` module mixins for such a case.
 
-### Class mixin as data module
+### Class mixin as `data` module
 
-You can mix-in an entire class as a module instance whose entire set of fields will be conventionally accessible through `_vData.moduleName...` (in HaxeVx) or `this.$data.moduleName....` in native VueJS or `moduleName...` on string-based templates, where `moduleName` refers to a custom module data field name you wish to use to access the underlying data `...`. Alternatively,   you can leave out `moduleName` as blank  and the module will be treated as a "root" module mixin, with all it's class instance fields (all properties/methods) mixed into the root `_vData`/`this.$data` definition itself so you can access those properties directly through the vue data without accessing it through a module name. HOwever, take note that the entire set of class instance field names found within the entire set of mixed-in classes cannot conflict. If they do, you have to namespace a particular module with a custom module name, in order to avoid such conflicts.
+You can mix-in an entire class as a module instance whose entire set of fields will be conventionally accessible through `_vData.moduleName...` (in HaxeVx) or `this.$data.moduleName....` in native VueJS or `moduleName...` on string-based templates, where `moduleName` refers to a custom module data field name you wish to use to access the underlying data `...`. Alternatively,   you can leave out `moduleName` as blank  and the module will be treated as a "root" module mixin, with all it's class instance fields (all properties/methods) mixed into the root `_vData`/`this.$data` definition itself so you can access those properties directly through the vue data without accessing it through a module name. However, take note that the entire set of class instance field names found within the entire set of mixed-in classes cannot conflict. If they do, you have to namespace a particular module with a custom module name, in order to avoid such conflicts.
 
-All derived functions for computed and method fields will be proxying functions into the actual underlying referece instance's implementation. With modules, you can mixin partials of it (ie. not the entire class) instead of having to mixin everything.
+Using this method, local V(x)Component methods and computed getters/setters will be auto-generated to proxy into the underlying data reference methods/getters/setters.
+
+With modules, you can mixin partials of it (ie. not the entire class) instead of having to mixin everything.
+
+You can mixin multiple modules of the same class with different namespaces to uniquely identify them. Any local generated V(x)Component methods and computed getters/setters will have to be namespaced prefixed as well for such a case.
 
 ### Static class field mixins
 
@@ -72,7 +76,7 @@ You can mixin any full/partial set of static class fields (static class methods/
 
 ### Mixing in V(x)Component classes
 
-Mixing in a HaxeVx Component class is similar to mixing in an entire class itself. Any `@:mixin` directives within the V(x)Component class being mixed in are ignored. What is considered for mixing in are: the primary explicitly defined `D` and `P` type parameters and the accompanying methods that exist in the V(x)Component class being mixed-in. If there is a given store type `S` for a VxComponent being mixed-in, you also must have include a matching `S` data type locally as well (thus requiring you to also use a VxComponent class for mixing in..). So, VxComponent can mix in  both VxComponent (of matching/compatible `S` type) and VComponent, but a VComponent can never mix-in a VxComponent.
+Mixing in a HaxeVx Component class is similar to mixing in an entire class itself. Any `@:mixin` directives within the V(x)Component class being mixed in are ignored. Instead, what is considered for mixing in are: the primary explicitly defined `D` and `P` type parameters for the mixed-in class, and the accompanying methods that exist in the V(x)Component class being mixed-in. If there is a given store type `S` for a VxComponent being mixed-in, you also must have include a matching `S` data type locally as well (thus requiring you to also use a VxComponent class for mixing in..). So, VxComponent can mix in  both VxComponent (of matching/compatible `S` type) and VComponent, but a VComponent can never mix-in a VxComponent.
 ________
 
 ### Auto-Generated mixin anonymous typedefs for `D`/`P`:
