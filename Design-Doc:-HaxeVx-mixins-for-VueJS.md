@@ -1,6 +1,6 @@
 # Design Doc: HaxeVx mixins for VueJS
 
-A design doc on how to go about supporting VueJS mixins specifically for HaxeVx, while keeping compile time type-safety and developmental typehinting!
+A design doc on how to go about supporting VueJS mixins specifically for HaxeVx, while keeping full compile time type-safety and developmental typehinting!
 
 Basic outline
 ---------------------------
