@@ -74,35 +74,24 @@ You can mixin multiple modules of the same class with different namespaces to un
 
 ### Static class field mixins
 
-You can mixin any full/partial set of static class fields (static class methods/getters/setters, and even static properties) as either methods or computed getters/setters into your local Vue instance. HaxeVx will generate local functions/getters/setters to proxy into the actual Static class reference to perform such static (read/write) operations  within the static class context. Since the context is static, such values (being set or retrieved) will be shared among all other components globally. Take note, however, that that any static values retrieved from such mixins will NOT be reactive. HaxeVx will ensure any static-generated computed getters will automatically have their `lazy` flag set to `lazy:false`, to avoid the case of static values from being frozen permanently due to referencing non-reactive static data via a computed property. However. setting a static value will NOT trigger a re-render on a Component refering to such static properties unless you manually invoke a re-render. Thus, it's best to use static class field mixins solely for unchanging data or stateless operations.
+You can mixin any full/partial set of static class fields (static class methods/getters/setters, and even static properties) as either methods or computed getters/setters into your local Vue instance. HaxeVx will generate local functions/getters/setters to proxy into the actual Static class reference to perform such static (read/write) operations  within the static class context. Since the context is static, such values (being set or retrieved) will be shared among all other components globally. Take note, however, that that any static values retrieved from such mixins will NOT be reactive. HaxeVx will ensure any static-generated computed getters will automatically have their `lazy` flag set to `lazy:false` ( except for any getters linking to inlined `static inline var`), to avoid the case of static values from being frozen permanently due to referencing non-reactive static data via a computed property. However. setting a static value will NOT trigger a re-render on a Component refering to such static properties unless you manually invoke a re-render through other means. Thus, it's best to use static class field mixins solely for unchanging data or stateless operations.
 
 ### Mixing in V(x)Component classes
 
 Mixing in a HaxeVx Component class is similar to mixing in an entire class itself. Any `@:mixin` directives within the V(x)Component class being mixed in are ignored. Instead, what is considered for mixing in are: the primary explicitly defined `D` and `P` type parameters for the mixed-in class, and the accompanying methods that exist in the V(x)Component class being mixed-in. If there is a given store type `S` for a VxComponent being mixed-in, you also must have include a matching `S` data type locally as well (thus requiring you to also use a VxComponent class for mixing in..). So, VxComponent can mix in  both VxComponent (of matching/compatible `S` type) and VComponent, but a VComponent can never mix-in a VxComponent.
-________
+_______
+### Auto-Generated mixin anonymous typedef method helpers
 
-### Auto-Generated mixin anonymous typedefs for `D`/`P`:
-	
-By default, no custom anonymous typedef for `D`/`P`(as a result of mixins) will be macro-generated unless one of the following conditions are met:
-	
-For `D`:
-	
-- `D` is set to `NoneT`.
-- Class is annotated with `@:mixinTypeD`.
+When new prop fields or data fields are generated as a result of mixins, the  following public static helper methods will appear to make it easy to self-declare such properties with strict typing.
 
-For `P`:
-	
-- `P` is set to `NoneT`.
-- Class is annoated with  `@:mixinTypeP`.
-
-A good feature to add to the class itself that contains custom-generated anonymous `D`/`P` mixin typedefs, would be to include accompanying static inline helper methods to provide full strict-typing when declaring such anonymous mixed-in data/prop types. 
-
-	inline static function declareProps(props:{macro-generated anon typedef}) {
+	public static inline static function declareProps(props:{macro-generated anon typedef}) {
 	   return props;
 	}
-	inline static function declareData(data:{macro-generated anon typedef}) {
+	public static inline static function declareData(data:{macro-generated anon typedef}) {
 	   return data;
 	}
+
+In fact, this could be included in all V(x)Conponent class implemtations by default, except that the data might/might not be anonymous.
 
 
 Pure JS/None-Haxe version of HaxeVx style mixins?
