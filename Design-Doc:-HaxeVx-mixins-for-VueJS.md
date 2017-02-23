@@ -89,3 +89,12 @@ For `P`:
 	
 - `P` is set to `NoneT`.
 - Class is annoated with  `@:mixinTypeP`.
+
+Some good features to add to the class itself that contains custom-generated `D`/`P` mixin typedefs, would be to include the accompanying static inline helper methods to provide full strict-typing over mixed-in data/prop types.
+
+inline static function createProps(props:{macro-generated anon typedef}) {
+   return props;
+}
+inline static function createData(data:{macro-generated anon typedef}) {
+   return data;
+}
