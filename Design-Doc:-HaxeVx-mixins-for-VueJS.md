@@ -91,7 +91,7 @@ When new prop fields or data fields are generated as a result of mixins, the  fo
 	   return data;
 	}
 
-In fact, this could be included in all V(x)Conponent class implemtations by default, except that the data might/might not be anonymous.
+In fact, this could be included in all V(x)Conponent class implemtations by default, except that the returned data type might/might not be anonymous, depending on the presence of mixins.
 
 
 Pure JS/None-Haxe version of HaxeVx style mixins?
