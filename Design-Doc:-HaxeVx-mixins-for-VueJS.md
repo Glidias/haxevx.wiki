@@ -72,7 +72,7 @@ You can mixin multiple modules of the same class with different namespaces to un
 
 ### Static class field mixins
 
-You can mixin any full/partial set of static class fields (static class methods/getters/setters, and even static properties) as either methods or computed getters/setters into your local Vue instance. HaxeVx will generate local functions/getters/setters to proxy into the actual Static class reference to perform such static (read/write) operations  within the static class context. Since the context is static, such values (being set or retrieved) will be shared among all other components globally. Take note, however, that that any static values retrieved from such mixins will NOT be reactive. HaxeVx will ensure any static-generated computed getters will automatically have their `lazy` flag set to `lazy:false`, to avoid the case of static values from being frozen permanently due to referencing non-reactive static data via a computed property. However. setting a static value WILL not trigger a re-render on a Component refering to such static properties unless you manually invoke a re-render. Thus, it's best to use static class field mixins solely for unchanging data or stateless operations.
+You can mixin any full/partial set of static class fields (static class methods/getters/setters, and even static properties) as either methods or computed getters/setters into your local Vue instance. HaxeVx will generate local functions/getters/setters to proxy into the actual Static class reference to perform such static (read/write) operations  within the static class context. Since the context is static, such values (being set or retrieved) will be shared among all other components globally. Take note, however, that that any static values retrieved from such mixins will NOT be reactive. HaxeVx will ensure any static-generated computed getters will automatically have their `lazy` flag set to `lazy:false`, to avoid the case of static values from being frozen permanently due to referencing non-reactive static data via a computed property. However. setting a static value will NOT trigger a re-render on a Component refering to such static properties unless you manually invoke a re-render. Thus, it's best to use static class field mixins solely for unchanging data or stateless operations.
 
 ### Mixing in V(x)Component classes
 
@@ -101,3 +101,8 @@ A good feature to add to the class itself that contains custom-generated anonymo
 	inline static function declareData(data:{macro-generated anon typedef}) {
 	   return data;
 	}
+
+
+Pure JS/None-Haxe version of HaxeVx style mixins?
+----------------------------------------
+An equilavent runtime-based Pure JS (none-Haxe-depependant) mixin utility adopting the above convention/rules can also be done, allowing one to compose mixins with the above approaches, but instead of compile-time macros, infer the nature of JS objects through runtime reflection of property field names and descriptors. The JS mixin utility will structure the mixins in VueJS format, checking for conflicting field names and such, providing any errors/warnings at runtime accordingly.
