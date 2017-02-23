@@ -97,7 +97,11 @@ In fact, this could be included in all V(x)Conponent class implemtations by defa
 
 And also for strictly typed mixed-in data access:
 
-`inline var _vmData(get, never):{macro-generated anon typedef for data}`
+	inline var _vmData(get, never):{/*macro-generated anon typedef for data*/}
+	function get__vmData():{/*macro-generated anon typedef for data*/} {
+		return untyped __js__("this.$data");
+	}
+
 
 Pure JS/None-Haxe version of HaxeVx style mixins?
 ----------------------------------------
