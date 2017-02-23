@@ -1,3 +1,5 @@
+Status: **Done**
+
 Design doc: How Vuex store/modules macro-generation work?
 -----------------------------------------------
 
