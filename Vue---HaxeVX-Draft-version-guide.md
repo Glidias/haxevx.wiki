@@ -1,5 +1,5 @@
 #Vue - HaxeVX User Manual
-_(haxelib release >= 0.5)_
+_(haxelib release >= 0.7)_
 
 ## Creating a Haxe-based Vue Component class
 
@@ -190,13 +190,19 @@ Examples..
 
 	// Computed
 	var products(get, never):Array<ProductInStore>;
-	public function get_products():Array<ProductInStore> {
+	function get_products():Array<ProductInStore> {
 		return store.products.allProducts;
 	}
 	
 	// Methods
 	function addToCart(p:ProductInStore):Void {
 		actionDispatcher.addToCart(store, p);
+	}
+
+For brevity, if your computed property is a read-only getter (ie. has no setter), you can optionally annotate the Haxe getter function with `@:computed` metadata and the macro will auto-generate the read-only variable for you.
+
+	@:computed function get_products():Array<ProductInStore> {
+		return store.products.allProducts;
 	}
 
 ## Defining Watchers
