@@ -2,7 +2,7 @@ Welcome to the haxevx wiki!
 
 Guides for:
 
-### Vue: (haxelib release >= 0.5)
+### Vue: (haxelib release >= 0.7)
 
 https://github.com/Glidias/haxevx/wiki/Vue---HaxeVX-Draft-version-guide
 
