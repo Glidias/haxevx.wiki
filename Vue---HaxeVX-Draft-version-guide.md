@@ -191,7 +191,15 @@ Examples..
 	// Computed
 	var products(get, never):Array<ProductInStore>;
 	function get_products():Array<ProductInStore> {
-		return store.products.allProducts;
+		return store.state.products.allProducts;
+	}
+
+	var items(get, set):Array<PItems>;
+	function get_items():Array<PItems> {
+		return store.state.items;
+	}
+	function set_items(val:Array<PItems>):Void {
+		store.state.items = val;
 	}
 	
 	// Methods
@@ -202,7 +210,7 @@ Examples..
 For brevity, if your computed property is a read-only getter (ie. has no setter), you can optionally annotate the Haxe getter function with `@:computed` metadata and the macro will auto-generate the read-only variable for you.
 
 	@:computed function get_products():Array<ProductInStore> {
-		return store.products.allProducts;
+		return store.state.products.allProducts;
 	}
 
 ## Defining Watchers
