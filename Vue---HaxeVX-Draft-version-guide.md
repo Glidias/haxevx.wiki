@@ -1,5 +1,5 @@
 #Vue - HaxeVX User Manual
-_(haxelib release >= 0.7)_
+_(haxelib release >= 0.7.0)_
 
 ## Creating a Haxe-based Vue Component class
 
