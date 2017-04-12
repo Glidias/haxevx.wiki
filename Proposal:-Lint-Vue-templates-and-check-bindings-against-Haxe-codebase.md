@@ -6,8 +6,6 @@ If not using a JSX implementation, Vue string template linter is an alternative 
 - Check regular v-attribute bindings: `v-=""` or `:=""` conventions  , excluding v-for cases.
 - Save bindings somewhere in class for strict-type-checking
 
-find a place to dump these binding references for the sake of typechecking against compiler
-
 
 
 Convert HTML to xhtml.??
