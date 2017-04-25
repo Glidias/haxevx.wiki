@@ -14,13 +14,12 @@ ____________
 
 ### What to parse and generate :
 
-(At a very basic level for typechecking against typos...)
 - `v-for="(variables max 3 declarations) in Expr".` and generate respective inner scopes for anything else within that node's descendants.
 - `v-on:XXX="Expr"` and `@XXX="Expr"`.  Include var `_event` variables. 
 - `v-html="String Expr"`. Return `String`.
-- `v-if="Expr"`. Return `Dynamic` or Return `Bool` in extra-strict mode.
-- `:attr="Expr"`. Return `Dynamic`.
-- `v-XXX="Expr"`. Return `Dynamic`. But take into account various cases in Vue where specific data types are expected (eg. For input fields, `v-model.number` must return `Float` and `v-model` must return `String` representation of `Expr`. etc. https://vuejs.org/v2/guide/forms.html )
+- `v-if="Expr"`. Return `Dynamic` (to be type-coerced to Boolean in typical JS fashion) or Return `Bool` in extra-strict mode.
+- `:attr="Expr"`. Return `Dynamic`. But, if `attr` matches a Component  Prop(`P`) field, return type signature (if any) of Prop field instead.
+- `v-XXX="Expr"`. Return `Dynamic`. But take into account specific cases in Vue where particular data types are expected (eg. For input fields, `v-model.number` must return `Float` and `v-model` in general must return `String` representation of `Expr`. etc. https://vuejs.org/v2/guide/forms.html )
 - `${String intepolated Expr}`. Return `String`.
 - `{{Expr}}`  Return `Dynamic`. ~~~Return `String` with `return Std.string(Expr)`. (not much point i think)~~~
 
@@ -55,4 +54,4 @@ Other file extensions:
 
 Extended type-checking syntax for template:
 -------------------------------------
-- Props type checking.  Not part of Vue by default, but attributes may be annotated with a certain symbol  to explicitly indicate a Props attribute and not a plain HTML attribute, and this will run further typecheckings against Component class to see if such a prop field exist, and whether the compiled type of the expression matches the Prop field's compiled  type.
+- Explcit Prop Prefix type checking.  Not part of Vue by default, but attributes may be prefixed  with a certain special symbol  to explicitly indicate a Props attribute and not a plain HTML attribute, and this will run further typecheckings against Component class to see if such a prop field exist, and whether the compiled type of the expression matches the Prop field's compiled  type.
