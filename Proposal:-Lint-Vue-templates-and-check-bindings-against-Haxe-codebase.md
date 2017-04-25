@@ -21,8 +21,8 @@ ____________
 - `<input v-model="Expr">` `<input :value="Expr">`. Return `String` for general case. But take into account specific cases in Vue where particular data types are expected (eg. For input fields, `v-model.number` must return `Float`)  https://vuejs.org/v2/guide/forms.html
 - `:attr="Expr"`. For general case, return `Dynamic`. But, if `attr` matches a Component  Prop(`P`) field, return type signature (if any) of Prop field instead.
 - `v-XXX="Expr"`. Return `Dynamic`.
-- `${String intepolated Expr}`. Return `String`.
 - `{{Expr}}`  Return `Dynamic`. ~~~Return `String` with `return Std.string(Expr)`. (not much point i think)~~~
+- `${String intepolated Expr}`. Return `String`.
 
 Also, how to check if the string template is well-formed HTML to begin with? Replace string interpolated tags/content `${}` with empty/dummy/div strings prior to validation against some form of generic html or vue html template syntax checker.
 
