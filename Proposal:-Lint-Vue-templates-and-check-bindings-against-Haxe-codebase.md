@@ -55,4 +55,4 @@ Other file extensions:
 
 Extended type-checking syntax for template:
 -------------------------------------
-- Explcit Prop Prefix type checking.  Not part of Vue by default, but attributes may be prefixed  with a certain special symbol  to explicitly indicate a Props attribute and not a plain HTML attribute, and this will run further typecheckings against Component class to see if such a prop field exist, and whether the compiled type of the expression matches the Prop field's compiled  type.
+- Explicit Prop Prefix type checking.  Not part of Vue by default, but attributes may be prefixed  with a certain special symbol  to explicitly indicate a Props attribute and not a plain HTML attribute, and this will run further typecheckings against Component class to see if such a prop field exist.
