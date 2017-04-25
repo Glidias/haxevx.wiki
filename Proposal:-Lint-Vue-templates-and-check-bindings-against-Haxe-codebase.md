@@ -19,7 +19,7 @@ ____________
 - `:attr="Expr"`. Return `Dynamic`.
 - `v-XXX="Expr"`. Return `Dynamic`.
 - `${String intepolated Expr}`. Return `String`.
-- `{{Expr}}` Return `String` with `return Std.string(Expr)`. 
+- `{{Expr}}`  Return `Dynamic`. ~~~Return `String` with `return Std.string(Expr)`. (not much point i think)~~~
 
 
 ## Filtering support:
