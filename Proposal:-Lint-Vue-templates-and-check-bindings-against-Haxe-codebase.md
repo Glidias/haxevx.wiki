@@ -1,4 +1,8 @@
-A compile-time checking macro could regex-analyse Vue's string templates' for `v-for`, `v-on`, `:attr`, `{{expr}}` and various other scopes, and generate scoped dummy anonymous functions of `Expr` from them for typechecking purposes only during dev builds, instead of relying on JSX (which is now on the roadmap only and not implemented yet). This would allow both developers/designers to design directly from plain external .html files with the Vue templating language itself, but still get strict-typed compiling support with it. If a binding is spelled wrongly, the compiler outputs out an error immediately of it, with the `Position` of each generated dummy test Expr being tied to respective range of characters in the html file instead. With it, you can jump straight to the problematic error (depending on your IDE), with the exact location of the error marked on the html file itself.
+A compile-time checking macro could regex-analyse Vue's string templates' for `v-for`, `v-on`, `:attr`, `{{expr}}` and various other scopes, and generate scoped dummy anonymous functions of `Expr` from them for typechecking purposes only during dev builds, instead of relying on JSX (which is now on the roadmap only and not implemented yet). 
+
+This would allow both developers/designers to design directly from plain external .html files with the Vue templating language itself, but still get strict-typed compiling support with it. 
+
+If a binding is spelled wrongly, the compiler outputs out an error immediately of it, with the `Position` of each generated dummy test Expr being tied to respective range of characters in the html file instead. With it, you can jump straight to the problematic error (depending on your IDE), with the exact location of the error marked on the html file itself.
 
 https://vuejs.org/v2/guide/syntax.html
 
