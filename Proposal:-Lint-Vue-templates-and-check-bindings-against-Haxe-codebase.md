@@ -36,3 +36,7 @@ What to replace for cross compatability:
 What to syntax color (Your mileage may vary..IDE specific for "nicer" look)
 --------------------------------
 - `${}`. The look of it within HTML tags as well.
+
+Other file extensions:
+----------------------------
+- `.vue` file format support. Read `<template>` and `<style>` tags accordingly to retrieve the inner string contents.
