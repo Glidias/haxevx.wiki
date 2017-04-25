@@ -14,7 +14,7 @@ ____________
 
 ### What to parse and generate :
 
-- `v-for="(variables max 3 declarations) in Expr".` and generate respective inner scopes for anything else within that node's descendants.
+- `v-for="variableName in Expr"` `v-for="(variableNames max 3 declarations) in Expr".` and generate respective inner scopes for anything else within that node's descendants with those variable names.
 - `v-on:XXX="Expr"` and `@XXX="Expr"`.  Include `var _event:js.html.Event` variable for VueJS's `$event`. 
 - `v-html="String Expr"`. Return `String`. 
 - `v-if="Expr"` `v-show="Expr"`. Return `Dynamic` (to be type-coerced to Boolean in typical JS fashion) or Return `Bool` in extra-strict mode.
