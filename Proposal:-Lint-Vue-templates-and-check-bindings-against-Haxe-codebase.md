@@ -19,7 +19,7 @@ ____________
 - `v-html="String Expr"`. Return `String`. 
 - `v-if="Expr"` `v-show="Expr"`. Return `Dynamic` (to be type-coerced to Boolean in typical JS fashion) or Return `Bool` in extra-strict mode.
 - `<input v-model="Expr">` `<input :value="Expr">`. Return `String` for general case. But take into account specific cases in Vue where particular data types are expected (eg. For input fields, `v-model.number` must return `Float`)  https://vuejs.org/v2/guide/forms.html
-- `:attr="Expr"`. For any other attribute binding, return `Dynamic`. But, if `attr` matches a Component  Prop(`P`) field, return type signature (if any) of Prop field instead.
+- `:attr="Expr"`. For general case, return `Dynamic`. But, if `attr` matches a Component  Prop(`P`) field, return type signature (if any) of Prop field instead.
 - `v-XXX="Expr"`. Return `Dynamic`.
 - `${String intepolated Expr}`. Return `String`.
 - `{{Expr}}`  Return `Dynamic`. ~~~Return `String` with `return Std.string(Expr)`. (not much point i think)~~~
