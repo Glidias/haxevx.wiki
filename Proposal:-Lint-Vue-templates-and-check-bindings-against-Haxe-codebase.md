@@ -6,8 +6,8 @@ Anyone up to this challenge?
 
 ____________
 
-What to parse and generate:
-____________________________
+### What to parse and generate:
+
 - `v-for="(variables max 3 declarations) in Expr".` and generate respective inner scopes for entire opening/closing tag.
 - `v-on:XXX="Expr"` and `@XXX="Expr"`.  Include var `$event/_event` variables. 
 - `v-if="Expr"`. Return `Dynamic`.
@@ -17,8 +17,8 @@ ____________________________
 - {{ Expr }}
 
 
-Filtering support:
-_________________
+## Filtering support:
+
 - `filter:` support. Needs to be done on HaxeVx roadmap first.
 - For every `"Expr"` within attribute literals, check for whole-word filter `|` bar, and type-check accordingly to see if such filters are available in actual  Component class.
 
