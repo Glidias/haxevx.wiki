@@ -25,7 +25,7 @@ ____________
 
 What to replace for cross compatability:
 -----------------------------------------------
-- Vue API-related `$stuff` to their `_vxStuff` equilevents if possible, otherwise replace with `$stuff` with `$$stuff` for output and type check this with `var _stuff` replacement. Also check validity of `stuff` within attribute context by checking against Vue API if such a binding exists. If such a binding doesn't exist, may assume it to be just a plain variable on your part, but this is based on your compiler settings if "leniency" or more "dynamism" is required.
+- Vue API-related `$stuff` to their `_vxStuff` equilevents if possible, otherwise replace with `$stuff` with `$$stuff` for output and type check this with `var _stuff` replacement. Also check validity of `stuff` within attribute context by checking against Vue API if such a binding exists. If such a binding doesn't exist, may assume it to be just a plain custom plugin-based variable on your part, but this is based on your compiler settings if "leniency" or more "dynamism" is required.
 
 
 What to syntax color (Your mileage may vary..IDE specific for "nicer" look)
