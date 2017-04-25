@@ -14,7 +14,7 @@ ____________
 
 - `v-for="(variables max 3 declarations) in Expr".` and generate respective inner scopes for entire opening/closing tag.
 - `v-on:XXX="Expr"` and `@XXX="Expr"`.  Include var `_event` variables. 
-- `v-html="String Expr". Return String.
+- `v-html="String Expr"`. Return String.
 - `v-if="Expr"`. Return `Dynamic`.
 - `:attr="Expr"`. Return `Dynamic`.
 - `v-XXX="Expr"`. Return `Dynamic`.
