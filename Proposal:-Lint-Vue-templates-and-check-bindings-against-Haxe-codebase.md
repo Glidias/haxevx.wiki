@@ -21,6 +21,7 @@ ____________
 - `${String intepolated Expr}`. Return `String`.
 - `{{Expr}}`  Return `Dynamic`. ~~~Return `String` with `return Std.string(Expr)`. (not much point i think)~~~
 
+Replace string interpolated tags with empty/dummy/div strings for validation against some form of html/vue template syntax checker.
 
 ## Filtering support:
 
