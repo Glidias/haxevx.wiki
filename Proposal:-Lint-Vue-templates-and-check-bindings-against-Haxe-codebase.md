@@ -15,7 +15,7 @@ ____________
 - `v-for="(variables max 3 declarations) in Expr".` and generate respective inner scopes for anything else within that node's descendants.
 - `v-on:XXX="Expr"` and `@XXX="Expr"`.  Include var `_event` variables. 
 - `v-html="String Expr"`. Return `String`.
-- `v-if="Expr"`. Return `Dynamic`.
+- `v-if="Expr"`. Return `Bool`.
 - `:attr="Expr"`. Return `Dynamic`.
 - `v-XXX="Expr"`. Return `Dynamic`.
 - `${String intepolated Expr}`. Return `String`.
