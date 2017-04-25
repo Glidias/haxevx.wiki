@@ -12,10 +12,10 @@ Anyone up to this challenge?
 
 ____________
 
-### What to parse and generate :
+### What to parse and generate:
 
-- `v-for="variableName in Expr"` `v-for="(variableNames max 3 declarations) in Expr".` and generate respective inner scopes for anything else within that node's descendants with those variable names.
-- `v-on:XXX="Expr"` and `@XXX="Expr"`.  Include `var _event:js.html.Event` variable for VueJS's `$event`. 
+- `v-for="variableName in Expr"` `v-for="(variableNames max 3 declarations) in Expr".` and generate respective inner scopes for anything else within that node's descendants with those variable names. 
+- `v-on:XXX="Expr"` and `@XXX="Expr"`.  Include `var _event:js.html.Event` variable for VueJS's `$event`.  
 - `v-html="String Expr"`. Return `String`. 
 - `v-if="Expr"` `v-show="Expr"`. Return `Dynamic` (to be type-coerced to Boolean in typical JS fashion) or Return `Bool` in extra-strict mode.
 - `<input v-model="Expr">` `<input :value="Expr">`. Return `String` for general case. But take into account specific cases in Vue where particular data types are expected (eg. For input fields, `v-model.number` must return `Float`)  https://vuejs.org/v2/guide/forms.html
