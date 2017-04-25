@@ -49,4 +49,4 @@ What to syntax color (Your mileage may vary..IDE specific for "nicer" look)
 Other file extensions:
 ----------------------------
 - `.vue` file format support. Read `<template>` and `<style>` tags accordingly to retrieve the inner string contents. -
-- Support for parsing different template languages under `<template>` to html as well, via the external npm/gulp ecosystem of utilities you can run with your Haxe macro.
+- Support for parsing different template languages under `.vue`'s `<template>` to HTML markup as well, via the external npm/gulp ecosystem of utilities you can run with your Haxe macro.
