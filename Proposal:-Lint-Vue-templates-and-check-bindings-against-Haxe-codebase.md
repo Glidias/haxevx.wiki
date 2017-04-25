@@ -1,4 +1,4 @@
-So how to validate that all stringed bindings on your Vue string-based template is strictly-typed linked to the relevant fields in your HaxeVx component class?
+So how to validate that all stringed bindings on your Vue string-based template is strictly-typed linked to the relevant fields in your HaxeVx component class? (whether it may be Vue component properties or CSS module class bindings?)
 
 A compile-time checking macro could regex-analyse Vue's string templates' for `v-for`, `v-on`, `:attr`, `{{expr}}` and various other scopes, and generate scoped/nested dummy anonymous functions of `Expr` from them for typechecking purposes only during dev builds within the HaxeVX's component's `Template()` call, instead of relying on JSX (which is now on the roadmap only and not implemented yet). 
 
