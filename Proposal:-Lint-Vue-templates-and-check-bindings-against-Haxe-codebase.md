@@ -1,10 +1,10 @@
-So how to validate that all stringed bindings on your Vue string-based template is strictly-typed linked to the relevant fields in your HaxeVx component class? (whether it may be Vue component properties or CSS module class bindings?)
+So how to validate that all stringed bindings on your Vue string-based template is strictly-typed linked to the relevant fields in your HaxeVx component class? (whether it may be Vue component properties or CSS module class bindings?).
 
-A compile-time checking macro could regex-analyse Vue's string templates' for `v-for`, `v-on`, `:attr`, `{{expr}}` and various other scopes, and generate scoped/nested dummy anonymous functions of `Expr` from them for typechecking purposes only during dev builds within the HaxeVX's component's `Template()` call, instead of relying on JSX (which is now on the roadmap only and not implemented yet). 
+A compile-time checking macro could regex-analyse Vue's string templates' for `v-for`, `v-on`, `:attr`, `{{expr}}` and various other scopes, and generate scoped/nested dummy anonymous functions of `Expr` from them for typechecking purposes only during dev builds within the HaxeVX's component's `Template()` call.  This is an alternative approach for writing template markup that involves full compile-time type-checking (a great to run basic checks for typos and such..), instead of relying on JSX  (which is now on the roadmap only and not implemented yet).
 
 This would allow both developers/designers to design directly from plain external .html files with the Vue templating language itself, but still get strict-typed compiling support with it. 
 
-If a binding is spelled wrongly, the compiler outputs out an error immediately of it, with the `Position` of each generated dummy test Expr being tied to respective range of characters in the `.html` file instead. With it, you can jump straight to the problematic error (depending on your IDE), with the exact location of the error marked on the html file itself.
+If a binding is spelled wrongly, the compiler outputs out an error immediately of it, with the `Position` of each generated dummy test Expr being tied to respective range of characters in the `.html` file instead. With it, you can jump straight to the problematic error (depending on your IDE), with the exact location of the error marked on the html file itself. 
 
 https://vuejs.org/v2/guide/syntax.html
 
@@ -12,14 +12,15 @@ Anyone up to this challenge?
 
 ____________
 
-### What to parse and generate:
+### What to parse and generate :
 
+(At a very basic level for typechecking against typos...)
 - `v-for="(variables max 3 declarations) in Expr".` and generate respective inner scopes for anything else within that node's descendants.
 - `v-on:XXX="Expr"` and `@XXX="Expr"`.  Include var `_event` variables. 
 - `v-html="String Expr"`. Return `String`.
 - `v-if="Expr"`. Return `Dynamic` or Return `Bool` in extra-strict mode.
 - `:attr="Expr"`. Return `Dynamic`.
-- `v-XXX="Expr"`. Return `Dynamic`.
+- `v-XXX="Expr"`. Return `Dynamic`. But take into account various cases in Vue where specific data types are expected (eg. For input fields, `v-model.number` must return `Float` and `v-model` must return `String` representation of `Expr`. etc. https://vuejs.org/v2/guide/forms.html )
 - `${String intepolated Expr}`. Return `String`.
 - `{{Expr}}`  Return `Dynamic`. ~~~Return `String` with `return Std.string(Expr)`. (not much point i think)~~~
 
@@ -29,7 +30,7 @@ Also, how to check if the string template is well-formed HTML to begin with? Rep
 
 - All direct `Expr` in string template with `CIdent` found, must be wrapped with a "this." reference, if no "this." reference is already found. This is to maintained consistency with resolving VueJS stringed identity values with the HaxeVx component instance itself, minimizing false positives.
 
-- Some caveats like some standard JS functions such as `Math.random()` are not actually directly supported in `Expr` parsing, even though VueJS supports this natively within attributes (and it might still work with Haxe anyway since JS's `Math.random()` and Haxe's `Math.random()` is incidentally the same syntax). However, developers are advised to encapsulate such operations within the actual component methods/getters itself, hiding such implementations away from frontend designers/developers.
+- Some caveats like some standard JS functions such as `Math.random()` are not actually directly supported in `Expr` parsing, even though VueJS supports this natively within attributes (and it might still work with Haxe anyway since JS's `Math.random()` and Haxe's `Math.random()` is incidentally the same syntax). However, developers are advised to encapsulate such operations within the actual component methods/getters itself, hiding such implementations away from frontend designers/developers. (eg. Do NOT use `Std.` in your Vue template, Vue doesn't recognise Std library!).
 
 ## Filtering support:
 
@@ -50,3 +51,8 @@ Other file extensions:
 ----------------------------
 - `.vue` file format support. Read `<template>` and `<style>` tags accordingly to retrieve the inner string contents.
 - Support for parsing different template languages under `.vue`'s `<template>` to HTML markup as well, via the external npm/gulp ecosystem of utilities you can run with your Haxe macro.
+
+
+Extended type-checking syntax for template:
+-------------------------------------
+- Props type checking.  Not part of Vue by default, but attributes may be annotated with a certain symbol  to explicitly indicate a Props attribute and not a plain HTML attribute, and this will run further typecheckings against Component class to see if such a prop field exist, and whether the compiled type of the expression matches the Prop field's compiled  type.
