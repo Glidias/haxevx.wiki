@@ -1,4 +1,4 @@
-Currently in repository, there is some simple basic (single-level) dynamic module registration/unregistration avaialble.
+Currently in repository, there is some very basic (single-level) dynamic module registration/unregistration support available. This is currently used in production.
 
 For pathed chained (array-based) implicit (in-between) dynamic module registration that can occur recursively, some changes must be done to codebase to allow dynamic auto-instantation of modules without having to supply an explicit module instance reference.
 
