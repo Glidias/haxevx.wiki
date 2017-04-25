@@ -1,12 +1,33 @@
-If not using a JSX implementation, Vue string template linter is an alternative for strict-typed compile-time checking:
- 
-- Under attributes `v-=""` or `:=""`  replace any $$store with store, or $store with store
-- ignore any $$blahblah cases
-- establish "v-for" context variables (within range), and convert it to haxe statement binding.
-- Check regular v-attribute bindings: `v-=""` or `:=""` conventions  , excluding v-for cases.
-- Save bindings somewhere in class for strict-type-checking
+A compile-time checking macro could regex-analyse Vue's string templates' for `v-for`, `v-on`, `:attr`, `{{expr}}` and various other scopes, and generate scoped dummy anonymous functions of `Expr` from them for typechecking purposes only during dev builds, instead of relying on JSX (which is now on the roadmap only and not implemented yet). This would allow both developers/designers to design directly from plain external .html files with the Vue templating language itself, but still get strict-typed compiling support with it. If a binding is spelled wrongly, the compiler outputs out an error immediately of it, with the `Position` of each generated dummy test Expr being tied to respective range of characters in the html file instead. With it, you can jump straight to the problematic error (depending on your IDE), with the exact location of the error marked on the html file itself.
+
+https://vuejs.org/v2/guide/syntax.html
+
+Anyone up to this challenge?
+
+____________
+
+What to parse and generate:
+____________________________
+- `v-for="(variables max 3 declarations) in Expr".` and generate respective inner scopes for entire opening/closing tag.
+- `v-on:XXX="Expr"` and `@attr="Expr"`.  Include var `$event/_event` variables. 
+- `v-if="Expr"`. Return `Dynamic`.
+- `v-XXX="Expr"`. Return `Dynamic`.
+- `:attr="Expr"`. Return `Dynamic`.
+- `${String intepolated Expr}`
+- {{ Expr }}
 
 
+Filtering support:
+_________________
+- Needs to be done on HaxeVx roadmap first.
+- For every `"Expr"` within attribute literals, check for whole-word filter `|` bar, and type-check accordingly to see if such filters are available in actually Component class.
 
-Convert HTML to xhtml.??
-Parse as XML.
+
+What to replace for cross compatability:
+-----------------------------------------------
+- Vue API-related `$stuff` to their `_vxStuff` equilevents if possible, otherwise replace with `$stuff` with `$$stuff` for output and type check this with `var _stuff` replacement. Also check validity of `stuff` within attribute context by checking against Vue API if such a binding exists. If such a binding doesn't exist, may assume it to be just a plain variable on your part, but this is based on your compiler settings if "leniency" or more "dynamism" is required.
+
+
+What to syntax color (Your mileage may vary..IDE specific for "nicer" look)
+--------------------------------
+- `${}`. The look of it within HTML tags as well.
