@@ -14,7 +14,7 @@ ____________
 - `:attr="Expr"`. Return `Dynamic`.
 - `v-XXX="Expr"`. Return `Dynamic`.
 - `${String intepolated Expr}`
-- {{ Expr }}
+- `{{ Expr }}`
 
 
 ## Filtering support:
