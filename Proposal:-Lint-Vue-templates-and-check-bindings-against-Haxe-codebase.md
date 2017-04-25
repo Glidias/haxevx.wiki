@@ -1,4 +1,6 @@
-A compile-time checking macro could regex-analyse Vue's string templates' for `v-for`, `v-on`, `:attr`, `{{expr}}` and various other scopes, and generate scoped/nested dummy anonymous functions of `Expr` from them for typechecking purposes only during dev builds within the `Template()` call, instead of relying on JSX (which is now on the roadmap only and not implemented yet). 
+So how to validate that all stringed bindings on your Vue stirng-based template is strictly-typed linked to the relavant fields in your Component?
+
+A compile-time checking macro could regex-analyse Vue's string templates' for `v-for`, `v-on`, `:attr`, `{{expr}}` and various other scopes, and generate scoped/nested dummy anonymous functions of `Expr` from them for typechecking purposes only during dev builds within the HaxeVX's component's `Template()` call, instead of relying on JSX (which is now on the roadmap only and not implemented yet). 
 
 This would allow both developers/designers to design directly from plain external .html files with the Vue templating language itself, but still get strict-typed compiling support with it. 
 
@@ -27,7 +29,7 @@ Replace string interpolated tags with empty/dummy/div strings for validation aga
 
 - All direct `Expr` in string template with `CIdent` found, must be wrapped with a "this." reference, if no "this." reference is already found. This is to maintained consistency with resolving VueJS stringed identity values with the HaxeVx component instance itself, minimizing false positives.
 
-- Some caveats like some standard JS functions such as `Math.random()` are not actually supported in `Expr` parsing, even though VueJS supports this natively within attributes (and it might still work with Haxe anyway since JS's `Math.random()` and Haxe's `Math.random()` is the same syntax). However, developers are advised to encapsulate such operations within the actual component methods/getters itself, hiding such implementations away from frontend designers/developers.
+- Some caveats like some standard JS functions such as `Math.random()` are not actually directly supported in `Expr` parsing, even though VueJS supports this natively within attributes (and it might still work with Haxe anyway since JS's `Math.random()` and Haxe's `Math.random()` is incidentally the same syntax). However, developers are advised to encapsulate such operations within the actual component methods/getters itself, hiding such implementations away from frontend designers/developers.
 
 ## Filtering support:
 
