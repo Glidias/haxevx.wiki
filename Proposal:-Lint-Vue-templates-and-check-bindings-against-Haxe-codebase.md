@@ -1,4 +1,4 @@
-A compile-time checking macro could regex-analyse Vue's string templates' for `v-for`, `v-on`, `:attr`, `{{expr}}` and various other scopes, and generate scoped dummy anonymous functions of `Expr` from them for typechecking purposes only during dev builds, instead of relying on JSX (which is now on the roadmap only and not implemented yet). 
+A compile-time checking macro could regex-analyse Vue's string templates' for `v-for`, `v-on`, `:attr`, `{{expr}}` and various other scopes, and generate scoped/nested dummy anonymous functions of `Expr` from them for typechecking purposes only during dev builds within the `Template()` call, instead of relying on JSX (which is now on the roadmap only and not implemented yet). 
 
 This would allow both developers/designers to design directly from plain external .html files with the Vue templating language itself, but still get strict-typed compiling support with it. 
 
@@ -12,7 +12,7 @@ ____________
 
 ### What to parse and generate:
 
-- `v-for="(variables max 3 declarations) in Expr".` and generate respective inner scopes for entire opening/closing tag.
+- `v-for="(variables max 3 declarations) in Expr".` and generate respective inner scopes for anything else within that node's descendants.
 - `v-on:XXX="Expr"` and `@XXX="Expr"`.  Include var `_event` variables. 
 - `v-html="String Expr"`. Return `String`.
 - `v-if="Expr"`. Return `Dynamic`.
