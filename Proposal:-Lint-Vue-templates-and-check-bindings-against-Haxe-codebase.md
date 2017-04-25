@@ -19,8 +19,8 @@ ____________________________
 
 Filtering support:
 _________________
-- Needs to be done on HaxeVx roadmap first.
-- For every `"Expr"` within attribute literals, check for whole-word filter `|` bar, and type-check accordingly to see if such filters are available in actually Component class.
+- `filter:` support. Needs to be done on HaxeVx roadmap first.
+- For every `"Expr"` within attribute literals, check for whole-word filter `|` bar, and type-check accordingly to see if such filters are available in actual  Component class.
 
 
 What to replace for cross compatability:
