@@ -23,8 +23,8 @@ ____________
 
 Replace string interpolated tags with empty/dummy/div strings for validation against some form of html/vue template syntax checker.
 
-Important notes regarding Expr parsing:
-_________________________________
+### Important notes regarding Expr parsing:
+
 - All direct `Expr` in string template with `CIdent` found, must be wrapped with a "this." reference, if no "this." reference is already found. This is to maintained consistency with resolving VueJS stringed identity values with the HaxeVx component instance itself, minimizing false positives.
 
 - Some caveats like some standard JS functions such as `Math.random()` are not actually supported in `Expr` parsing, even though VueJS supports this natively within attributes (and it might still work with Haxe anyway since JS's 'Math.random()' and Haxe's 'Math.random()' is the same syntax). However, developers are advised to encapsulate such operations within the component methods/getters itself, hiding such implementations away from frontend designers/developers.
