@@ -7,7 +7,7 @@
 	</div>
 	</template>
 
-	<style var="STYLE">
+	<style var="STYLE" ext="scss">
 	.abc {
 		color:#ff0000;
 	}
