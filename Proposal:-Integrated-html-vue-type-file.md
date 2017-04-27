@@ -23,10 +23,10 @@
 	</css>
 
 
-A file format spec specifically suited for frontend designers only to focus on markup and CSS only.
+A file format spec specifically suited for frontend designers especially, since it only contains markup and CSS only.
 
 Format is similar to `.vue` spec (at a very basic level), but this also includes `<css>` imports to import CSS modules as component class's `static var {{name}}` accordingly. 
 
-But of course, the Haxe codebase is still in a seperate .hx file that you have to view split screen.
+But of course, the Haxe codebase is still in a seperate .hx file that you have to view split screen in your IDE.
 
-Template is parsed as a form of HTML to XML conversion, than analysed accordingly to validate against the relevant HaxeVx component codebase, in a strict-typed manner when doing development builds. So, no more typos/mismatched types with CSS modules and code bindings.
+Template is parsed as a form of HTML to XML conversion, than analysed accordingly to validate against the relevant HaxeVx component codebase according to spec https://github.com/Glidias/haxevx/wiki/Proposal:-Lint-Vue-templates-and-check-bindings-against-Haxe-codebase , so you get full strict-typed compiling when doing development builds, useful for any developer/designer hopefully. So, no more typos or mismatched types with CSS modules and template code bindings.
