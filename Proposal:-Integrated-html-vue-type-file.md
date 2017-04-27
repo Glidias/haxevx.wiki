@@ -62,4 +62,4 @@ Other considerations would be to support custom constructor/factory method/compo
 
 ### Drawbacks with combined .vue file
 
-I've encountered various IDEs that don't provide full Intellisense within the `<style>` tags of `.html`/`.vue` files, unfortunately. Hopefully, this will change in the future. Also, you won't get Intellisense type completion with CSS modules unless you write the html part within the `.hx` files itself, and I don't see anyway of having CSS module completion within `<style>` tags as well.
+I've encountered various IDEs that don't provide full Intellisense within the `<style>` tags of `.html`/`.vue` files, unfortunately. Hopefully, this will change in the future. Also, you won't get Intellisense type completion with CSS modules unless you write the html part within the `.hx` files itself, and I don't see anyway of having CSS module intellisense completion within `<style>` tags as well.
