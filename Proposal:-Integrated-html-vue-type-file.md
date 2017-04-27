@@ -31,7 +31,7 @@ A file format spec specifically suited for frontend designers especially, since 
 
 `<style>` tag refers to the module style solely relevant to the component. For `<style>` tag, if `var` is left undefined, it's assumed to be `STYLE` by default (according to convention). Unlike regular Vue, HaxeVx assumes all `<style>` refers to the CSS module tied to the HaxeVx Vue component. To force-declare a global `<style>` in certain cases, there's a consideration to be able to use a global attribute like `<style global>`. However, it's better for global styles to be written elsewhere instead of the component file generally, or even better, set up a relavant global/shared style module accordingly so everything is namespaced accordingly. (Note: Currently, I don't have any pipeline supporting `global` attribute for component styles, which is a bit of an oxymoron to me...). 
 
-When using other CSS modules within `<style>` via the `${...}` token, the compiler must check that a dot `.` must always precede the `${...}` token,. This token (including the preceding `.`)  will be string-replaced by the Haxe macro at compile-time with the respective module CSS classname, and wrapped as `:global(.some-resolved-css-module-classname)`.
+When using other CSS modules within `<style>` via the `${...}` token, the compiler must check that a dot `.` must always precede the `${...}` token, unlike the token used in `class` attribute within the html template. This token (including the preceding `.`)  will be string-replaced by the Haxe macro at compile-time with the respective module CSS classname, and wrapped as `:global(.some-resolved-css-module-classname)`.
 
 ______
 
