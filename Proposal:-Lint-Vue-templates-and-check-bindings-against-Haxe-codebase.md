@@ -24,7 +24,7 @@ ____________
 - `{{Expr}}`  Return `Dynamic`. ~~~Return `String` with `return Std.string(Expr)`. (not much point i think)~~~
 - `${String intepolated Expr}`. Return `String`.
 
-Also, how to check if the string template is well-formed HTML to begin with? Replace string interpolated tags/content `${}` with empty/dummy/div strings prior to validation against some form of generic html or vue html template syntax checker.
+Also, how to check if the string template is well-formed HTML to begin with? Replace string interpolated tags/content `${}` with empty/dummy/div strings prior to validation against some form of generic html template syntax checker.
 
 ### Important notes regarding Expr parsing:
 
