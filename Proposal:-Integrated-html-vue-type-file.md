@@ -44,3 +44,7 @@ Some other considerations like `<components>` imports might be a good considerat
 `name` refers to the literal component tag name to use. `var` is optional, but if included, a `static inline var` reference will be created where you can use something like `<${Comp_MyCoolComponent}>` instead to avoid typos with component name literals. Of course, the danger is in declaring a variable that is already declared in the Haxe codebase (though the compiler will catch this), so you need to use some conventions on your own to ensure uniqueness of component var name references. If `name` is left undefined, a long name is used instead based on the `className`.
 
 Other considerations would be to support custom constructor/factory method/component factory parameters as well, and not mere singleton caches, since some Component specs may be dynamically initialised with different parameters per instance.
+
+### Drawbacks with combined `.vue file
+
+A lot of IDEs don't provide full intellisense within the `<style>` tags within `.html` or `.vue` files, unfortunately. Hopefully, this will change in the future.
