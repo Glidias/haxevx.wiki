@@ -33,7 +33,7 @@ The `.vue`-like template is parsed as a form of HTML to XML conversion, than ana
 
 By default, the build macro will use following file extension priority: `.vue` `.html`,  if file extension is left undefined.
 
-### Other considerations:
+### Components specs proposal:
 
 Some other considerations like `<components>` imports might be a good consideration to have, but currently this responsiblity is left soley to the `.hx` file instead as of now. I'd rather not mix-and-match both, so it's either one or the other, though having the option to exclusively declare your `Components()` (ie. Vue's `components:` in component definition) as of below, might be useful for often-used reusable components.
 
@@ -41,4 +41,6 @@ Some other considerations like `<components>` imports might be a good considerat
 		<i className="some.thirdparty.ComponentName" name="my-cool-component" var="Comp_MyCoolComponent" />
 	</components>
 
-`name` refers to the literal component tag name to use. `var` is optional, but if included, a `static inline var` reference will be created where you can use something like `<${Comp_MyCoolComponent}>` instead to avoid typos with component name literals. Of course, the danger is in declaring a variable that is already declared in the Haxe codebase (though the compiler will catch this), so you need to use some conventions on your own to ensure uniqueness of component var name references. If `name` is left undefined, a long name is used instead based on the `className`. The compiler macro must check that all nodes have unique component names, and give warnings if the same `className` is reported twice. Other considerations would be to support custom constructor/factory method/component factory parameters as well, and not mere singleton caches, since some Component specs may be dynamically initialised with different parameters per instance.
+`name` refers to the literal component tag name to use. `var` is optional, but if included, a `static inline var` reference will be created where you can use something like `<${Comp_MyCoolComponent}>` instead to avoid typos with component name literals. Of course, the danger is in declaring a variable that is already declared in the Haxe codebase (though the compiler will catch this), so you need to use some conventions on your own to ensure uniqueness of component var name references. If `name` is left undefined, a long name is used instead based on the `className`.
+
+Other considerations would be to support custom constructor/factory method/component factory parameters as well, and not mere singleton caches, since some Component specs may be dynamically initialised with different parameters per instance.
