@@ -24,7 +24,7 @@ ____________
 - `{{Expr}}`  Return `Dynamic`. ~~~Return `String` with `return Std.string(Expr)`. (not much point i think)~~~
 - `${String intepolated Expr}`. Return `String`.
 
-Also, how to check if the string template is well-formed HTML to begin with? Replace string interpolated tags/content `${}` with empty/dummy/div strings prior to validation against some form of generic html template syntax checker.
+Also, how to check if the string template is well-formed HTML to begin with? Replace string interpolated tags/content `${}` with empty/dummy/div strings prior to validation against some form of generic html template syntax checker. Prefably, it should produce a traversible structure as well so you can similar iterate through the nodes and scan for the relevant attributes or text content bindings `{{}}` within the dom tree, and form the relvantly scoped anonymous `function(){}`  expressions based on those strings.
 
 ### Important notes regarding Expr parsing:
 
