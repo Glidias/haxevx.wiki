@@ -27,7 +27,7 @@ A file format spec specifically suited for frontend designers especially, since 
 
 `<style>` tag refers to the module style solely relevant to the component. For `<style>` tag, if `var` is left undefined, it's assumed to be `STYLE` by default (according to convention). Unlike regular Vue, HaxeVx assumes all `<style>` refers to the CSS module tied to the HaxeVx Vue component. To force-declare a global `<style>` in certain cases, there's a consideration to be able to use a global attribute like `<style global>`. However, it's better for global styles to be written elsewhere instead of the component file generally, or even better, set up a relavant global/shared style module accordingly so everything is namespaced accordingly. (Note: Currently, I don't have any pipeline supporting `global` attribute for component styles, which is a bit of an oxymoron to me...). 
 
-I'm currently seeing how to support accessing other CSS modules within the `<style>` tag though....
+I'm currently seeing how to best support accessing other CSS modules within the `<style>` tag though....
 
 ______
 
