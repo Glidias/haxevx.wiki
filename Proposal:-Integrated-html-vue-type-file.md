@@ -31,7 +31,7 @@ I'm currently seeing how to best support accessing other CSS modules within the 
 
 ______
 
-Format is similar to `.vue` spec (at a very basic level), but the `<css>` imports part is added to support importing CSS module singleton-cached instances as component class's `static var {{varName}}` references accordingly.  
+Format is similar to `.vue` spec (at a very basic level), but the `<css>` imports part is added to support importing CSS module singleton-cached instances as component class's `static var {{varName}}` references accordingly, which you can use in your template.  
 
 But of course, the Haxe codebase is still in a seperate .hx file that coders will have to view split screen in their IDEs.
 
