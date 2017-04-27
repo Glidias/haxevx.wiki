@@ -7,7 +7,7 @@
 	</div>
 	</template>
 
-	<style var="STYLE" ext="scss">
+	<style var="STYLE" ext="css">
 	.abc {
 		color:#ff0000;
 	}
@@ -32,11 +32,13 @@ A file format spec specifically suited for editing (and compiling with relevant 
 
 When using other CSS modules within `<style>` via the `${}` token, the compiler must check that a dot `.` must always precede the `${}` token, unlike the token used in `class` attribute within the html template. This token (including the preceding `.`)  will be string-replaced by the Haxe macro at compile-time with the respective module CSS classname, and wrapped as `:global(.some-resolved-css-module-classname)`.
 
+File extension attribute under `<style ext="...>` is `css` by convention (default), but may use scss or whatever accordingly, depending on situation. Of course, this is only meant for any integrated gulp processes that needs information on what CSS module-prefixed files to generate, and thus what file extension to use.
+
 ______
 
-Format is similar to `.vue` spec (at a very basic level), but the `<css>` imports part is added to support importing CSS module singleton-cached instances as component class's `static var {{varName}}` references accordingly, which you can use in your template.  
+Format is similar to `.vue` spec (at a very basic level and is intended to be cross-compatible), but the `<css>` imports part is specifically HaxeVx-feature only, to support importing CSS module singleton-cached instances as component class's `static var {{varName}}` references accordingly, which you can use in your template (something not available in regular vanilla Vue).  
 
-But of course, the Haxe codebase is still in a seperate .hx file that coders will have to view split screen in their IDEs.
+And of course, the Haxe codebase is still in a seperate .hx file that coders will have to view split screen in their IDEs.
 
 The `.vue`-like template is parsed as a form of HTML to XML conversion, than analysed accordingly to validate against the relevant HaxeVx component codebase in the `.hx` file, according to spec https://github.com/Glidias/haxevx/wiki/Proposal:-Lint-Vue-templates-and-check-bindings-against-Haxe-codebase , so you get full strict-typed compiling when doing development builds, and, depending on your IDE, quick jumping to compile-time error locations in the `.vue` file, useful for any developer/designer hopefully. So, no more typos or mismatched types with CSS modules and template code bindings.
 
@@ -44,13 +46,13 @@ By default, the build macro will use following file extension priority: `.vue` `
 
 ### Components specs proposal:
 
-Some other considerations like `<components>` imports might be a good consideration to have, but currently this responsiblity is left soley to the `.hx` file instead as of now. I'd rather not mix-and-match both, so it's either one or the other, though having the option to exclusively declare your `Components()` (ie. Vue's `components:` in component definition) as of below, might be useful for often-used reusable components.
+Some other considerations like `<components>` imports might be a good consideration to have, but currently this responsiblity is left soley to the `.hx` file instead as of now. I'd rather not mix-and-match both, so it's either one or the other, though having the option for the `/vue` file to exclusively declare your `Components()` (ie. Vue's `components:` in component definition) as of below, might be useful for often-used reusable components.
 
 	<components>
 		<i className="some.thirdparty.ComponentName" name="my-cool-component" var="Comp_MyCoolComponent" />
 	</components>
 
-`name` refers to the literal component tag name to use. `var` is optional, but if included, a `static inline var` reference will be created where you can use something like `<${Comp_MyCoolComponent}>` instead to avoid typos with component name literals. Of course, the danger is in declaring a variable that is already declared in the Haxe codebase (though the compiler will catch this), so you need to use some conventions on your own to ensure uniqueness of component var name references. If `name` is left undefined, a long name is used instead based on the `className`.
+`name` refers to the literal component tag name to use. `var` is optional, but if included, a `static inline var` reference will be created where you can use something like `<${Comp_MyCoolComponent}>` instead to avoid typos with component name literals. Of course, the danger is in declaring a variable that is already declared in the Haxe codebase (though the compiler will catch this), so you need to use some conventions on your own to ensure uniqueness of component var name references. If `name` is left undefined, a long name is used instead based on the `className`. A specific attribute like `require` instead of `className` might need to be used for native JS module externs though (ie. components that aren't HaxeVx-based), though. Would have to finalise such edge cases.
 
 Other considerations would be to support custom constructor/factory method/component factory parameters as well, and not mere singleton caches, since some Component specs may be dynamically initialised with different parameters per instance.
 
