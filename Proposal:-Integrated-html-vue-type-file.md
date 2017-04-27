@@ -35,7 +35,7 @@ By default, the build macro will use following file extension priority: `.vue` `
 
 ### Other considerations:
 
-Some other considerations like `<components>` imports might be a good consideration to have, but currently this responsiblity is left soley to the `.hx` file instead as of now. I'd rather not mix-and-match both, so it's either one or the other, though having the option to declare your `Components()` as of below, might be useful for often-used reusable components.
+Some other considerations like `<components>` imports might be a good consideration to have, but currently this responsiblity is left soley to the `.hx` file instead as of now. I'd rather not mix-and-match both, so it's either one or the other, though having the option to declare your `Components()` (ie. Vue's `components:` in component definition) as of below, might be useful for often-used reusable components.
 
 	<components>
 		<i className="some.thirdparty.ComponentName" name="my-cool-component" var="Comp_MyCoolComponent" />
