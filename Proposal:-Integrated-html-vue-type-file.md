@@ -45,6 +45,6 @@ Some other considerations like `<components>` imports might be a good considerat
 
 Other considerations would be to support custom constructor/factory method/component factory parameters as well, and not mere singleton caches, since some Component specs may be dynamically initialised with different parameters per instance.
 
-### Drawbacks with combined `.vue file
+### Drawbacks with combined .vue file
 
 A lot of IDEs don't provide full Intellisense within the `<style>` tags of `.html`/`.vue` files, unfortunately. Hopefully, this will change in the future.
