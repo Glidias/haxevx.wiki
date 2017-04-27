@@ -25,7 +25,7 @@
 
 A file format spec specifically suited for frontend designers especially, since it only contains markup and CSS only.
 
-Format is similar to `.vue` spec (at a very basic level), but this also includes `<css>` imports to import CSS modules as component class's `static var {{name}}` accordingly. 
+Format is similar to `.vue` spec (at a very basic level), but the `<css>` imports part is under consideration: to support importing CSS module singleton-cached instances as component class's `static var {{name}}` references accordingly. 
 
 But of course, the Haxe codebase is still in a seperate .hx file that coders will have to view split screen in their IDEs.
 
