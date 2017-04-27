@@ -47,4 +47,4 @@ Other considerations would be to support custom constructor/factory method/compo
 
 ### Drawbacks with combined `.vue file
 
-A lot of IDEs don't provide full intellisense within the `<style>` tags within `.html` or `.vue` files, unfortunately. Hopefully, this will change in the future.
+A lot of IDEs don't provide full Intellisense within the `<style>` tags within `.html` or `.vue` files, unfortunately. Hopefully, this will change in the future.
