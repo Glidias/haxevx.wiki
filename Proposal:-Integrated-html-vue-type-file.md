@@ -1,4 +1,4 @@
-### Proposal: Integrated html/vue-type file for HaxeVx components' markup + CSS modules  (with compile-time strict-typed checking).
+### Proposal: Integrated `.html`/`.vue`-type file for HaxeVx components' markup + CSS modules  (with compile-time strict-typed checking).
 
 	<template>
 	 <div class="dot-big">
