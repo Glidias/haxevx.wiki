@@ -14,7 +14,6 @@
 	.wonder-fl {
 
 	}
-
 	.${CSTYLE.someProp} .${CSTYLE.col2} .my-module-cls {
 		position:relative;
  	}
