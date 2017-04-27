@@ -30,3 +30,5 @@ Format is similar to `.vue` spec (at a very basic level), but this also includes
 But of course, the Haxe codebase is still in a seperate .hx file that coders will have to view split screen in their IDEs.
 
 The `.vue`-like template is parsed as a form of HTML to XML conversion, than analysed accordingly to validate against the relevant HaxeVx component codebase according to spec https://github.com/Glidias/haxevx/wiki/Proposal:-Lint-Vue-templates-and-check-bindings-against-Haxe-codebase , so you get full strict-typed compiling when doing development builds, and, depending on your IDE, quick jumping to compile-time error locations in the `.vue` file, useful for any developer/designer hopefully. So, no more typos or mismatched types with CSS modules and template code bindings.
+
+By default, the build macro will use following file extension priority: `.vue` `.html`,  if file extension is left undefined.
