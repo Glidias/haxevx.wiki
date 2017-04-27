@@ -1,0 +1,26 @@
+### Proposal: Integrated html/vue-type file for HaxeVx components' markup + CSS modules  (with compile-time strict-typed checking).
+
+	<template>
+	 <div class="dot-big">
+		<div @click="doClickMe()" :wonderful="123" class="${STYLE.abc} ${dddStyle.wonderFl} dot-big-pulse"></div>
+		<div class="dot-big-shape"></div>
+	</div>
+	</template>
+
+	<style name="STYLE">
+	.abc {
+		color:#ff0000;
+	}
+	.wonder-fl {
+
+	}
+	</style>
+
+	<css>
+		<i file="filename/fawf.css" name="GLOBAL" />
+		<i file="blahblah/awfaw/ffss.scss" name="CSTYLE"/>
+		<i className="com.blahblah.some.StaticClass" name="dddStyle"/>
+	</css>
+
+
+A file format spec specifically suited for frontend designers only to focus on markup and CSS only.
