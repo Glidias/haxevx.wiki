@@ -29,7 +29,7 @@ A file format spec specifically suited for frontend designers especially, since 
 
 I'm currently seeing how to support accessing other CSS modules within the `<style>` tag though....
 
-By convention, underscore fieldname `_` in CSS module instances, will include the prefix. 
+______
 
 Format is similar to `.vue` spec (at a very basic level), but the `<css>` imports part is added to support importing CSS module singleton-cached instances as component class's `static var {{varName}}` references accordingly.  
 
