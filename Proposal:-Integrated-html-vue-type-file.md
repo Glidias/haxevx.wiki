@@ -25,7 +25,7 @@
 
 A file format spec specifically suited for frontend designers especially, since it only contains markup and CSS only.
 
-`<style>` tag refers to the module style solely typed to the component. For `<style>` tag, if `var` is left undefined, it's assumed to be `STYLE` by default (according to convention). Unlike regular Vue, HaxeVx assumes all `<style>` refers. To force-declare a global `<style>` in certain cases, you use global attribute `<style global>`. However, it's better for global styles to be written elsewhere instead of the component file generally, or even better, set up a relavant Global/Shared style module accordingly so everything is namespaced accordingly.
+`<style>` tag refers to the module style solely relevant to the component. For `<style>` tag, if `var` is left undefined, it's assumed to be `STYLE` by default (according to convention). Unlike regular Vue, HaxeVx assumes all `<style>` refers to the CSS module tied to the HaxeVx Vue component. To force-declare a global `<style>` in certain cases, you use global attribute `<style global>`. However, it's better for global styles to be written elsewhere instead of the component file generally, or even better, set up a relavant Global/Shared style module accordingly so everything is namespaced accordingly.
 
 Format is similar to `.vue` spec (at a very basic level), but the `<css>` imports part is added to support importing CSS module singleton-cached instances as component class's `static var {{varName}}` references accordingly.  
 
