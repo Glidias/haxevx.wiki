@@ -25,10 +25,20 @@
 
 A file format spec specifically suited for frontend designers especially, since it only contains markup and CSS only.
 
-Format is similar to `.vue` spec (at a very basic level), but the `<css>` imports part is under consideration: to support importing CSS module singleton-cached instances as component class's `static var {{name}}` references accordingly. 
+Format is similar to `.vue` spec (at a very basic level), but the `<css>` imports part is added to support importing CSS module singleton-cached instances as component class's `static var {{name}}` references accordingly.  
 
 But of course, the Haxe codebase is still in a seperate .hx file that coders will have to view split screen in their IDEs.
 
 The `.vue`-like template is parsed as a form of HTML to XML conversion, than analysed accordingly to validate against the relevant HaxeVx component codebase according to spec https://github.com/Glidias/haxevx/wiki/Proposal:-Lint-Vue-templates-and-check-bindings-against-Haxe-codebase , so you get full strict-typed compiling when doing development builds, and, depending on your IDE, quick jumping to compile-time error locations in the `.vue` file, useful for any developer/designer hopefully. So, no more typos or mismatched types with CSS modules and template code bindings.
 
 By default, the build macro will use following file extension priority: `.vue` `.html`,  if file extension is left undefined.
+
+### Other considerations:
+
+- Some other considerations like `<components>` imports might be a good consideration to have, but currently this responsiblity is left soley to the `.hx` file instead as of now. I'd rather not mix-and-match both, so it's either one or the other, though having the option to declare your `Components()` as of below, might be useful for often-used reusable components.
+
+	<components>
+		<i className="some.thirdparty.ComponentName" name="my-cool-component" var="Comp_MyCoolComponent" />
+	</components>
+
+`name` refers to the literal component tag name to use. `var` is optional, but if included, a `static inline var` reference will be created where you can use something like `<${Comp_MyCoolComponent}>` instead to avoid typos with component name literals. Of course, the danger is in declaring a variable that is already declared in the Haxe codebase (though the compiler will catch this), so you need to use some conventions on your own to ensure uniqueness of component var name references.
