@@ -30,7 +30,7 @@ Possible could use: https://lib.haxe.org/p/HtmlParser/
 
 ### Important notes regarding Expr parsing:
 
-- All direct `Expr` in string template with `CIdent` found, must be wrapped with a "this." reference, if no "this." reference is already found. This is to maintained consistency with resolving VueJS stringed identity values with the HaxeVx component instance itself, minimizing false positives. Of course, this only applies to `CIdent` names that do not match any local `var` declarations in the current/parented scope stack.
+- All direct `Expr` in string template with `CIdent` found, must be wrapped with a "this." reference, if no "this." reference is already found. This is to maintained consistency with resolving VueJS stringed identity values with the HaxeVx component instance itself, minimizing false positives. 
 
 - Some caveats like some standard JS functions such as `Math.random()` are not actually directly supported in `Expr` parsing, even though VueJS supports this natively within attributes (and it might still work with Haxe anyway since JS's `Math.random()` and Haxe's `Math.random()` is incidentally the same syntax). However, developers are advised to encapsulate such operations within the actual component methods/getters itself, hiding such implementations away from frontend designers/developers. (eg. Do NOT use `Std.` in your Vue template, Vue doesn't recognise Std library!).
 
