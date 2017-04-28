@@ -36,7 +36,7 @@ File extension attribute under `<style ext="...>` is `css` by convention (defaul
 
 ______
 
-Format is similar to `.vue` spec (at a very basic level and is intended to be cross-compatible), but the `<css>` imports part is specifically HaxeVx-feature only, to support importing CSS module singleton-cached instances as component class's `static var {{varName}}` references accordingly, which you can use in your template (something not available in regular vanilla Vue).  
+Format is similar to `.vue` spec (at a very basic level and is intended to be cross-compatible), but the `<css>` imports part is specifically HaxeVx-feature only, to support importing CSS module singleton-cached instances as component class's `static var {{varName}}` references accordingly, which you can use in your template.
 
 And of course, the Haxe codebase is still in a seperate .hx file that coders will have to view split screen in their IDEs.
 
