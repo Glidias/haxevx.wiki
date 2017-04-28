@@ -8,9 +8,9 @@ If a binding is spelled wrongly, the compiler outputs out an error immediately o
 
 https://vuejs.org/v2/guide/syntax.html
 
-Anyone up to this challenge?
-
 ____________
+
+## SPECS:
 
 ### What to parse and generate:
 
@@ -22,7 +22,7 @@ ____________
 - `:attr="Expr"`. For general case, return `Dynamic`. But, if `attr` matches a Component  Prop(`P`) field, return type signature (if any) of Prop field instead.
 - `v-XXX="Expr"`. Return `Dynamic`.
 - `{{Expr}}`  Return `Dynamic`. ~~~Return `String` with `return Std.string(Expr)`. (not much point i think)~~~
-- `${String intepolated Expr}`. Return `String`.
+- `${String intepolated Expr}`. Return `String` literal containing this string interpolated expression.
 
 Also, how to check if the string template is well-formed HTML to begin with? Replace string interpolated tags/content `${}` with empty/dummy/div strings prior to validation against some form of generic html template syntax checker. Prefably, it should produce a traversible structure as well so you can similar iterate through the nodes and scan for the relevant attributes or text content bindings `{{}}` within the dom tree, and form the relvantly scoped anonymous `function(){}`  expressions based on those strings.
 
@@ -30,9 +30,7 @@ Possible could use: https://lib.haxe.org/p/HtmlParser/
 
 ### Important notes regarding Expr parsing:
 
-- All direct `Expr` in string template with `CIdent` found, must be wrapped with a "this." reference, if no "this." reference is already found. This is to maintained consistency with resolving VueJS stringed identity values with the HaxeVx component instance itself, minimizing false positives. 
-
-- Some caveats like some standard JS functions such as `Math.random()` are not actually directly supported in `Expr` parsing, even though VueJS supports this natively within attributes (and it might still work with Haxe anyway since JS's `Math.random()` and Haxe's `Math.random()` is incidentally the same syntax). However, developers are advised to encapsulate such operations within the actual component methods/getters itself, hiding such implementations away from frontend designers/developers. (eg. Do NOT use `Std.` in your Vue template, Vue doesn't recognise Std library!).
+- All direct `Expr` in string template with `CIdent` found, must be wrapped with a "this." reference, if no "this." reference is already found. This is to maintained consistency with resolving VueJS stringed identity values with the HaxeVx component instance itself, minimizing false positives. However, the caveat with this approach is that you can no longer use common JS library methods like `Math.` within string templates itself (unlike vanilla VueJS). For HaxeVx, you are forced to encapsulate such operations containing such JS library references (eg. `Math`) and such....as actual component-specific methods.
 
 ## Filtering support:
 
