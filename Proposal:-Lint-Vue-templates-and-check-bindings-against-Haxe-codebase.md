@@ -26,6 +26,8 @@ ____________
 
 Also, how to check if the string template is well-formed HTML to begin with? Replace string interpolated tags/content `${}` with empty/dummy/div strings prior to validation against some form of generic html template syntax checker. Prefably, it should produce a traversible structure as well so you can similar iterate through the nodes and scan for the relevant attributes or text content bindings `{{}}` within the dom tree, and form the relvantly scoped anonymous `function(){}`  expressions based on those strings.
 
+Possible could use: https://lib.haxe.org/p/HtmlParser/
+
 ### Important notes regarding Expr parsing:
 
 - All direct `Expr` in string template with `CIdent` found, must be wrapped with a "this." reference, if no "this." reference is already found. This is to maintained consistency with resolving VueJS stringed identity values with the HaxeVx component instance itself, minimizing false positives. Of course, this only applies to `CIdent` names that do not match any local `var` declarations in the current/parented scope stack.
@@ -34,7 +36,7 @@ Also, how to check if the string template is well-formed HTML to begin with? Rep
 
 ## Filtering support:
 
-- `filter:` support. Needs to be done on HaxeVx roadmap first.
+- `filter:` support. Needs to be done on HaxeVx roadmap first. (for now, just truncate it off for Expr)
 - For every `"Expr"` within attribute literals, check for whole-word filter `|` bar, and type-check accordingly to see if such filters are available in actual  Component class.
 
 
