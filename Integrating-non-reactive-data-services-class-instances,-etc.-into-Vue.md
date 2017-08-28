@@ -26,7 +26,7 @@ However, if these non-reactive properties are referenced by the template at the 
 
 With `computed`, you get the caching of those returned values. Do be warned that such fields are obviously non-reactive, though, so don't expect Vue to detect changes on such lazily instantiated _private fields if such values do change.
 
-One way to handle this, is to use a watcher to watch for a reactive property like (eg. `currentServiceId`) in order to dynamically instantiate service lookups on demand or switch between them (again, wathcer isn't necessary if you are retrieving services through other means outside of the Vue itself..). There can be Vue computed property like `currentService` to retrieve the service accordingly through the reactive `currentServiceId` property.
+One way to handle this, is to use a watcher to watch for a reactive property like (eg. `currentServiceId`) in order to dynamically instantiate service lookups on demand or switch between them (again, wathcer isn't necessary if you are retrieving services through other means outside of the Vue itself..). There can be Vue computed property like `currentService` to retrieve the service accordingly through the reactive `currentServiceId` property. ( Take note that the properties *within* each service will still remain non-reactive.
 
     override function Data():D {  
         return {
@@ -48,7 +48,7 @@ One way to handle this, is to use a watcher to watch for a reactive property lik
     }
 
     @:watch function watch_currentServiceId(newValue:String, oldValue:String):Void {
-        //  set up any services on demand on 'serviceLookup', teardown any old services if needed
+        //  set up any services on demand on 'serviceLookup' and any nested services within services, etc., teardown any old services if needed
     }
 
     // global reactive case
