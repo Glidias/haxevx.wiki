@@ -19,10 +19,10 @@ One approach i've been using so far (sort of like singleton/local services or la
         return GlobalService.getInstance();
     }
 
-Remember that underscored properties can only be accessed by through the `this.$data` reference in Vue, and not through `this`. Having an underscored property will *still* make that property reactive (from what i remembered,). The key is to initialize the private field on the Vue data object only latter on,
+Remember that if you do use underscored properties (ie. like in this example), such underscored properties can only be accessed through the `this.$data` reference in Vue, and not through plain `this.` (ie. the Vue instance itself). Having an underscored property will *still* make that property reactive, though (from what i remembered). Whether underscored or not, the key is to initialize the private field on the Vue data object only latter on,
  (such as during Created() lifecycle hook),  so that Vue will not reactively detect such fields at all during initialization.   
 
-However, if these references are referenced by the template at the start, it might be a problem, unless you block off rendering with a custom `v-if` imperative flag, and only start the render latter on when those private references need to be initialized first,  to avoid null referencing.  Thus, using lazily instantatied computed storage/retrieval seems like a good way to avoid such complications (albeit lazy instantiation/instantation-on-demand also has it's disadvantages).
+However, if these non-reactive properties are referenced by the template at the start, it might be a problem, unless you block off rendering with a custom `v-if` imperative flag, and only start the render latter on when those private references need to be initialized first,  to avoid null referencing.  Thus, using lazily instantatied computed storage/retrieval seems like a good way to avoid such complications. (Albeit, lazy instantiation/instantation-on-demand also has it's inherant disadvantages).
 
 With `computed`, you get the caching of those returned values. Do be warned that such fields are obviously non-reactive, though, so don't expect Vue to detect changes on such lazily instantiated _private fields if such values do change.
 
