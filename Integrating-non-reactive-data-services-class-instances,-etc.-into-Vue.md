@@ -24,7 +24,7 @@ Remember that underscored properties can only be accessed by through the `this.$
 
 However, if these references are referenced by the template at the start, it might be a problem, unless you block off rendering with a custom `v-if` imperative flag, and only start the render latter on when those private references need to be initialized first,  to avoid null referencing.  Thus, using lazily instantatied computed storage/retrieval seems like a good way to avoid such complications (albeit lazy instantiation/instantation-on-demand also has it's disadvantages).
 
-With `computed`, you get the caching with with such a computed to some service. Do be warned that such fields are obviously non-reactive, though, so don't expect Vue to detect changes on such lazily instantiated _private fields if such values do change.
+With `computed`, you get the caching of those returned values. Do be warned that such fields are obviously non-reactive, though, so don't expect Vue to detect changes on such lazily instantiated _private fields if such values do change.
 
 One way to mitigate this, is to use a watcher to watch for a reactive property like (eg. `currentServiceId`) in order to dynamically instantiate service lookups on demand or switch between them. Then, there can be Vue computed property like `currentService` to retrieve the service accordingly through the reactive `currentServiceId` property.
 
