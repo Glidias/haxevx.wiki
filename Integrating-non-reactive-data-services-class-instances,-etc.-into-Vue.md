@@ -9,7 +9,8 @@ One approach i've been using so far (sort of like singleton/local services or la
          }
      }
  
-    @:computed function get_someService():SomeService {  // ie. in plain JS...  computed: { someService: ... }
+    // ie. in plain JS...  computed: { someService: ... }
+    @:computed function get_someService():SomeService {  
        // note: _vData is refering to "this.$data" in plain JS.
         return ( _vData._private.someService!= null ?  _vData._private.someService:  ( _vData._private.someService= new SomeService() )  ) ;
     }
