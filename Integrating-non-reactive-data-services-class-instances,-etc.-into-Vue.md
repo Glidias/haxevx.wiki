@@ -26,12 +26,13 @@ However, if these references are referenced by the template at the start, it mig
 
 With `computed`, you get the caching with with such a computed to some service. Do be warned that such fields are obviously non-reactive, though, so don't expect Vue to detect changes on such lazily instantiated _private fields if such values do change.
 
-One way to mitigate this, is to use a watcher to watch for a reactive property like (eg. `currentServiceId`) in order to dynamically instantiate service lookups on demand. Then, there can be Vue computed property like `currentService` to retrieve the service accordingly through the reactive `currentServiceId` property.
+One way to mitigate this, is to use a watcher to watch for a reactive property like (eg. `currentServiceId`) in order to dynamically instantiate service lookups on demand or switch between them. Then, there can be Vue computed property like `currentService` to retrieve the service accordingly through the reactive `currentServiceId` property.
 
     override public function Data():T {  
         return {
               // .... my stuff
-              currentServiceId: ""
+              currentServiceId: "",
+              currentGlobalServiceId: ""
              _private: {   // locally stored private services
                  serviceLookup: { 
                      // to be lazily instantaited dynamically
@@ -42,10 +43,14 @@ One way to mitigate this, is to use a watcher to watch for a reactive property l
          }
      }
 
-    @:computed function get_currentService():CoreService {
+    @:computed function get_currentService():IService {
         return untyped currentServiceId[this.currentServiceId];
     }
 
     @:watch function watch_currentServiceId(newValue:String, oldValue:String):Void {
         //  set up any services on demand, teardown any old services if needed
+    }
+
+    @:computed function get_currentGlobalService():IService {
+        return MyServiceLocator.get(this.globalServiceId);
     }
