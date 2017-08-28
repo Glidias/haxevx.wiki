@@ -11,7 +11,7 @@ One approach i've been using so far (sort of like singleton/local services or la
  
     @:computed function get_someService():SomeService {  // ie. in plain JS...  computed: { someService: ... }
        // note: _vData is refering to "this.$data" in plain JS.
-        return ( _vData._private.someRef != null ?  _vData._private.someRef :  ( _vData._private.someRef = new SomeService() )  ) ;
+        return ( _vData._private.someService!= null ?  _vData._private.someService:  ( _vData._private.someService= new SomeService() )  ) ;
     }
 
     @:computed function get_globalService():GlobalService {  
