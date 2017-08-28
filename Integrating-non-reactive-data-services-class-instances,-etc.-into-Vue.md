@@ -48,7 +48,7 @@ One way to mitigate this, is to use a watcher to watch for a reactive property l
     }
 
     @:watch function watch_currentServiceId(newValue:String, oldValue:String):Void {
-        //  set up any services on demand, teardown any old services if needed
+        //  set up any services on demand on 'serviceLookup', teardown any old services if needed
     }
 
     @:computed function get_currentGlobalService():IService {
