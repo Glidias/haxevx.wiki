@@ -1,6 +1,6 @@
 One approach i've been using so far (sort of like singleton/local services or lazily instatiated stuff..) is to resort to a public computed property that will lazily instantiate/look-up something and store it in a nested private reference on the vue instance context if not yet found. For singletons/globals, you can simply return the value directly via a global service locator or DI-reference-container or something....
 
-    override public function Data():D {  
+    override function Data():D {  
         return {
               // .... my stuff
              _private: {   // locally stored private services
@@ -28,7 +28,7 @@ With `computed`, you get the caching of those returned values. Do be warned that
 
 One way to handle this, is to use a watcher to watch for a reactive property like (eg. `currentServiceId`) in order to dynamically instantiate service lookups on demand or switch between them (again, wathcer isn't necessary if you are retrieving services through other means outside of the Vue itself..). There can be Vue computed property like `currentService` to retrieve the service accordingly through the reactive `currentServiceId` property.
 
-    override public function Data():D {  
+    override function Data():D {  
         return {
               // .... my stuff
               currentServiceId: "",
