@@ -44,6 +44,7 @@ One way to handle this, is to use a watcher to watch for a reactive property lik
      }
 
     @:computed function get_currentService():IService {
+        // better to use Reflect.field(_vData._private.serviceLookup, this.currentServiceId)
         return untyped _vData._private.serviceLookup[this.currentServiceId];
     }
 
